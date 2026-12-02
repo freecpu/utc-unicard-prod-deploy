@@ -12,7 +12,8 @@
 ## 0. 前置事实（2026-11-05 实测，动手前须复核是否仍成立）
 
 > ★ **数值事实源＝`anchors/utc-admin.env`**（2026-11-23 起）。本节任何数值与锚冲突时以锚为准。
-> 下表已于 2026-11-23 按 2026-11-18 G1 换包后的实测值回填「现役 sha／MainPID／启动时刻」三项；
+> 下表现役三项（sha／MainPID／启动时刻）已按 **2026-12-02 G9 换包后**回填；
+> 上一代 G1（`f3ddcdb7` / 993803 / 11-18 17:25:58）已降为「上一代回滚目标」。
 > 其余项（systemd 版本、Type、Restart 策略、java 命令行）换包未触及，仍为 2026-11-05 实测值。
 
 | 项 | 值 |
@@ -20,10 +21,10 @@
 | systemd | **219**（CentOS 7）。`systemctl show -p KEY --value` **不支持**，一律 `-p KEY \| cut -d= -f2-` |
 | `Type` | `forking`，`PIDFile=/data/logs/ryd-utc-admin/ryd-utc-admin.pid` |
 | `Restart` / `StartLimitBurst` | `on-failure` / `3` |
-| 现役 jar sha256 | `f3ddcdb77beabb36ae3b1dc8c98366a235a65465e67843cd54337ee5950a9060` / 108,562,566 B（2026-11-18 G1 换包后，commit `782425d`；旧值 `ba16cd65…` / 108,561,064 B 现为回滚目标） |
-| 现役 MainPID / 启动时刻 | `993803` / `2026-11-18 17:25:58`（`Started UtcAdminApp` 14.227 s；旧值 `2074989` / `Wed 2026-11-04 12:43:14 CST` 为换包前） |
+| 现役 jar sha256 | `d9e026a1454fbce28f97b17e001b57b755bd59954e63004cda26e8f3e4bed24a` / 108,563,255 B（2026-12-02 G9 换包后，commit `e15e256`；上代 `f3ddcdb7…` / 108,562,566 B 现为回滚目标，其上代 `ba16cd65…` 退为回滚的回滚） |
+| 现役 MainPID / 启动时刻 | `3924627` / `2026-12-02 21:10:31`（`Started UtcAdminApp` 14.652 s；上代 `993803` / `2026-11-18 17:25:58`） |
 | 现役 java 命令行 | `/usr/local/java/bin/java -server -Xmx4G -Xms4G -XX:+UseG1GC -XX:MaxGCPauseMillis=90 -Dspring.profiles.active=prod -jar ryd-utc-admin.jar` |
-| 启动耗时 | 约 **14.6 s**（`Started UtcAdminApp in 14.583 seconds`；2026-11-18 实测 14.227 s，同量级） |
+| 启动耗时 | 约 **14.6 s**（`Started UtcAdminApp in 14.652 seconds`；历史 14.227 s／14.583 s，同量级） |
 
 ### ★ 这个 jar 里同时装着什么（换包的真实影响面；2026-11-23 补）
 

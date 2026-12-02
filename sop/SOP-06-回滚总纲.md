@@ -64,15 +64,19 @@
   该机已于 2026-11-20 完成 G5 后端与 G6 前端首次部署、2026-11-21 完成 G7 路由修复；
   现役锚与回滚材料见 §3A.5 / §3A.6 / §3A.7。
 
-## 3A. 回滚锚补记：2026-11-18 之后七次变更（2026-11-23 补）
+## 3A. 回滚锚补记：2026-11-18 之后逐次变更（2026-11-23 起，持续追加）
 
 > §3 记的是 **2026-11-18 换包前**的 R1 基线锚。该日同一天内完成了 G1~G4 四次换包，
 > 因此 **§3 的四个锚在写完当天即成为历史值**。此后又发生 G5/G6/G7 三次变更。
-> 本节按时间顺序补齐七次变更的「现役 / 回滚目标 / 备份材料 / 证据目录」，是回答「生产现在跑什么」的唯一入口。
+> 本节按时间顺序**逐次追加**（§3A.1~§3A.4 为 11-18 G1~G4，§3A.5~§3A.7 为 agent-mp 首次部署与修复，§3A.9 为 G8 建档，§3A.10~§3A.11 为 agent-mp 后端换包与前端未登记换包，§3A.12 为 G9 utc-admin），是回答「生产现在跑什么」的唯一入口。
 > 锚值同时机读化于 `anchors/<project>.env`；两者必须一致，不一致时以本节＋台账原始记录为准，并立即修 anchors。
 > 本节历史行不改，后续变更在同一位置继续追加。
 
 ### 3A.1 G1 utc-admin jar 换包（2026-11-18，commit 782425d）
+
+> ★ 勘误（2026-12-02）：本节的「现役」**已过期**——G9 换包后 `f3ddcdb7` 降为**回滚目标**（见 §3A.12）。
+> 本行历史值不改，仅加注。UTC 机 utc-admin 的**当前现役**一律以 §3A.12 为准。
+
 - 现役：`f3ddcdb77beabb36ae3b1dc8c98366a235a65465e67843cd54337ee5950a9060`（108,562,566 B）
 - 回滚目标：`ba16cd657e6e645af24f14cc7a6fd34f802cdcbc441dd988cfc9ed055b904262`（108,561,064 B）
 - 备份材料：`/data/apps/ryd-utc-admin/ryd-utc-admin.jar.bak-20261118-pre-782425d`
@@ -161,6 +165,55 @@
   **换调度中心不动执行器；换执行器也不动调度中心；但跨大版本必须同批换**（SOP-08 §1.4）。
 - ★ 本条同时纠正一个错了三年的结论：此前记作「脚本 nohup 拉起，非 systemd」，实测为 systemd 单元。
 - 证据目录：`变更留痕/20261123-G8-xxl-job-admin基线采集/` ｜ 规程：`sop/SOP-08-xxl-job-admin-换包与回滚.md`
+
+### 3A.10 REQ-20261127-01 agent-mp 后端换包（2026-11-27）★ 后端首个完整换包流水
+
+> 本节同时**更正 §3A.5**：后者记的 `b8bbeabc…` 已在 2026-11-24 过期，且那次变更未被任何记录登记。
+
+- **现役**：`3d13c9525ae685e35d5f14a8f102798edd48f866639ba409841b9deeef53b643`（93,019,744 B）＝提交 `3e0ddcb`
+- **上一代**：`b5acae9e…`（93,015,503 B）＝提交 `e75d693`（`REQ-20261124-01`，2026-11-24 16:57 换入，当时未登记）
+- **再上一代**：`b8bbeabc…`（93,013,309 B）＝§3A.5 所记 G5/11-20 包，与测试机换前旧包逐字节同源
+- **回滚目标**：`b5acae9e…`（`e75d693`）
+- **回滚材料（双路，首建）**
+  - 镜像：`unicard-agent-mp:rollback-pre-REQ20261127-01` → `e1f47508ef00`
+  - 文件：`/data/apps/agent-mp/target/unicard-agent-mp-1.0.0.jar.bak-pre-REQ20261127-01-20261127`（sha `b5acae9e…`）
+  - 上一代文件备份仍存：`…jar.bak-pre-REQ20261124-20261124`（sha `b8bbeabc…`）
+- **回滚命令（一条）**
+  ```bash
+  docker tag unicard-agent-mp:rollback-pre-REQ20261127-01 unicard-agent-mp:1.0.0 \
+    && cd /data/apps/agent-mp && docker compose up -d app
+  ```
+- **验收**：容器内 jar `3d13c952`／93,019,744 B；healthy；`Started 39.919s`（基准 40.813s）；`RestartCount=0`；7013 仅回环；内网＋公网 `/api/web/health` 均 200 `OK`；部署后 ERROR 仅 1 条（D3 的 B4 预期 FAIL）
+- **★ 形态铁律**：本单元是 **compose build**（Dockerfile `COPY target/*.jar /app/app.jar`），换包必须 `scp → target/ → docker compose build app → up -d app`。
+  **禁用 `docker cp` 进容器**——那是测试机（baked-in 无 compose）路线，在生产上容器一 recreate 就回退。
+- **零漂移**：`agentmp-redis` id/StartedAt 未变；vhost `2e8fbc15…` 未变；nginx master 188166 未变（零 reload）；MP_verify 两枚未变；前端 dist 未动
+- 证据目录：`变更留痕/20261127-REQ-20261127-01-agent-mp后端换包/`（1 件，197 行）｜锚：`anchors/agent-mp.env` 后端段
+- ★ **本批性质＝止血**：生产 2026-11-26 16:10:07.944 已真实发生 `OrderSuccessListener.transferProcess(L156)` NPE（旧包 L156＝`cmpAccountMap.get(jasperAccount).getTransferFlowId()`），订单停 `PAYED`、卡未完成划拨、用户已付款。本批把它改为可读 `BAD_DATA` 异常。
+
+### 3A.11 agent-mp 前端 2026-11-26 未登记换包（2026-11-27 发现，**非当日批次所为**）
+
+> 本节登记的是“**曾经发生但未入账**”的变更。因未取得该批交付件与判据，**只登事实、不称已验**。
+
+- **实机现役**：`index.html`＝`e805940d037421f5b5f1dbebe09fe22de376036c335777498bb735e044adb7cf`（483 B，mtime 2026-11-26 16:01:20）；引用 `umi.ba2bd32e.js`＝`1890023d…`（1,764,724 B，16:00）；`umi.ce19fd2a.css`＝`b295b3db…`（402,076 B，未变，仍 G6 件）
+- **上一代**：`index.html`＝`f395af3a…`（G6/11-24），机上备份件 `dist/index.html.bak-G8-202611261557` 逐字节即此值 ⇒ **该次批次代号推测为 G8**
+- **未取得的四件**：无 `delivery-G8-…` 目录（交付元数据未落机）／无 evidence 目录／无判据记录／无 `anchors` 更新
+- **形态核查（唯一已验部分）**：新 index 资源引用为根路径 `/umi.ba2bd32e.js`、`window.routerBase="/"`，与 G6 版**形态完全一致**（非构建配置退化）；公网 `/umi.ba2bd32e.js` = 200／1,764,724 B 且 body 为真 JS；`/agent/index` = 200
+- **时间关联（不做因果断言）**：11-26 16:00–16:01 前端换包 → 16:10 首次出现 §3A.10 所述 L156 NPE
+- **待办**：补登记该批（需交付件与判据；否则不得将 anchors 前端段擅自改为实测值）
+- 现状以 `00-索引.md` §1 与本节为准；`anchors/agent-mp.env` 的 `CURRENT_FILES` 仍为 G6 值（未改，留待正式补登记）
+
+### 3A.12 G9 utc-admin jar 换包（2026-12-02，commit e15e256；REQ-20261124-02 CHG-01）
+
+- **现役**：`d9e026a1454fbce28f97b17e001b57b755bd59954e63004cda26e8f3e4bed24a`（108,563,255 B；e15e256 构建）
+- **上一代（回滚目标）**：`f3ddcdb77beabb36ae3b1dc8c98366a235a65465e67843cd54337ee5950a9060`（108,562,566 B；782425d）
+- **备份材料**：`/data/apps/ryd-utc-admin/ryd-utc-admin.jar.bak-20261202-pre-e15e256`（sha=`f3ddcdb7…` 逐字校验通过；**注意文件名里的 `e15e256` 是「新版本号」，内容才是 782425d**）
+- **再上一代**：`ba16cd657e6e645af24f14cc7a6fd34f802cdcbc441dd988cfc9ed055b904262`（108,561,064 B；a3d7ff8）—— 机上旧备份 `.bak-20261118-pre-782425d` 即此值，仍留作「回滚的回滚」
+- **本地字节级原件**：三代均在 `utc-server/dist-prod/archive/`（`utc-admin-prod-{782425d,a3d7ff8,6d968e6}.jar`），即使机上备份全丢也可重建
+- **验收**：MainPID 993803→`3924627`／ExecMainStartTimestamp `2026-12-02 21:10:31 CST`／Started UtcAdminApp 14.652s／8001 LISTEN 持于 3924627／`compare-utc-http RESULT: PASS`（12/12）／七项判据全绿／**执行器 5 个 handler 全部重新注册**
+- **禁动件换包前后逐位不变**：`application-prod.yml`／`.env`／`custom.env`／`service.sh`／unit（unit 字节本轮补采 = **657**）
+- **回滚时注意**：Restart=on-failure＋RestartSec=30＋StartLimitBurst=3 ⇒ **必须先 `stop` 再换包再 `start`**，否则可能触发 start-limit 锁死；重启仍须避开 `HH:00–HH:04`
+- 证据目录：`变更留痕/20261202-G9-utc-admin-CHG01换包/`（8 件）；完整台账见 `指纹台账.md` §32
+
 
 ## 4. 数据层回滚（乙案，备用）
 
