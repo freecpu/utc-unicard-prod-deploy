@@ -141,7 +141,12 @@ sed '/^[[:space:]]*#/d' pom.properties | LC_ALL=C sort | sha256sum
 | utc-sp-web | 未采 | 未建档 | ⏸ 后期纳入 |
 
 后端 jar（`ryd-utc-admin.jar` / `unicard-official-1.0.0.jar` / agent-mp 后端）**不适用本节**，
-走 §1 与 `deploy/README.md` §5 的「生产机是唯一构建环境」例外通道。
+走 §1 与各自换包 SOP 的定源：utc-admin 按 `SOP-01 §2`（本机 `build.sh prod` 构建＋scp 上传本地包）、
+threeants 按 `SOP-03 §0-5/§4`（本地交付件 scp）、agent-mp 后端按 `SOP-06 §3A.10`（scp jar→机上 compose build 镜像）。
+
+> ★ 更正注记（2026-12-13，REQ-20261207-01 T3-B）：此处原引「`deploy/README.md` §5 的
+> 『生产机是唯一构建环境』例外通道」，该通道系过期口径（G1/G3 均已改为本地构建/产物＋scp，
+> 定案三证见 Hub STATE §37 与该 README §5 同日更正注记），引注同步更正；原引文留此存照。
 
 ### 6.2 交付件三件套（缺一即不合格）
 

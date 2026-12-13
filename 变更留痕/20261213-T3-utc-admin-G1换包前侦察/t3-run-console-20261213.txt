@@ -1,0 +1,67 @@
+﻿RECON_RC=0
+PROBE_RC=0
+===== RECON OUTPUT =====
+T3_RECON_START 2026-12-13 21:03:39 CST
+== 1. 现役 jar 指纹（锚 CURRENT d9e026a1…:108563255） ==
+d9e026a1454fbce28f97b17e001b57b755bd59954e63004cda26e8f3e4bed24a  /data/apps/ryd-utc-admin/ryd-utc-admin.jar
+bytes=108563255 mtime=2026-12-02 21:08:46.025828836 +0800 owner=runyd:runyd
+== 2. 回滚备份在位性（锚 ROLLBACK f3ddcdb7…:108562566） ==
+-rw-r--r-- 1 nlxq  nlxq  108527467 Sep 28 12:36 ryd-utc-admin.bakk20260928.jar
+-rw-r--r-- 1 root  root  108528492 Sep 28 21:32 ryd-utc-admin.bakk20261026.jar
+-rw-r--r-- 1 root  root  108439010 Aug  5  2024 ryd-utc-admin.jar.bak
+-rw-r--r-- 1 nlxq  nlxq  108553312 Oct 27 16:05 ryd-utc-admin.jar.bak-20261104-pre-a3d7ff8
+-rw-r--r-- 1 root  root  108561064 Nov  4 12:42 ryd-utc-admin.jar.bak-20261118-pre-782425d
+-rw-r--r-- 1 runyd runyd 108562566 Nov 18 16:55 ryd-utc-admin.jar.bak-20261202-pre-e15e256
+f3ddcdb77beabb36ae3b1dc8c98366a235a65465e67843cd54337ee5950a9060  /data/apps/ryd-utc-admin/ryd-utc-admin.jar.bak-20261202-pre-e15e256
+bytes=108562566
+== 3. 服务面（MainPID 基线 3924627） ==
+3924627|0|Wed 2026-12-02 21:10:31 CST|active|running
+labels=MainPID|NRestarts|ExecMainStartTimestamp|ActiveState|SubState
+LISTEN 0      1000               *:8001             *:*   
+== 4. 四禁动件＋unit sha256 复采 ==
+fdd79fc082f99f087f1c46c2156f73c891a472fbba33b66dd9ffd08f092cf4bc  application-prod.yml
+bytes=629
+49d0eb8fa46423ff2592b35f891c9fdaa69ce3853f5efe0d38e6d7a572c4195b  .env
+bytes=338
+76bd9f6f635bc4f9e462c9b4b227c9550c34b95a7bd944055311201226333536  custom.env
+bytes=33
+2ffe750f0211db65bf2001edd67caf0d6bf051d5bb10a08fac4b4716a82178b9  service.sh
+bytes=12888
+d0efa566aa12421f1f2f654fd5d6d3372de668055e38f330f6cdd6dab84dbc77  /etc/systemd/system/ryd-utc-admin.service
+bytes=657
+== 5. 重启窗口（HH:00-HH:04 禁） ==
+now=2026-12-13 21:03:40 CST minute=03
+== 6. xxl-job 执行器注册状态（只读日志尾部） ==
+info_log=/data/logs/ryd-utc-admin/ryd-utc-admin/ryd-utc-admin_info.2026-12-13_0.log
+-- tail 5000 内 regist 相关行（末 12 行，截 200 字符） --
+2026-12-13 21:00:00,008 [INFO ] [ryd-utc-admin] [xxl-job, EmbedServer bizThreadPool-1692953375] com.xxl.job.core.executor.XxlJobExecutor - >>>>>>>>>>> xxl-job regist JobThread success, jobId:3, handle
+-- tail 5000 内 executor/JobThread 命中计数 --
+4
+-- info 日志末行时刻 --
+2026-12-13 21:03:40,754 
+== 7. 健康 curl GET（机内回环） ==
+health_http=500
+T3_RECON_END 2026-12-13 21:03:40 CST
+===== HTTP PROBE CONSOLE =====
+---- 结果（before）----
+# utc-http-probe
+# label=before
+# base=http://127.0.0.1:8001/manage
+# jq=1
+# cols: id  http  bytes  sha256  sha_norm  code  message  datalen  shape
+H01	200	52	7c4509c439b1d29a5dcf6da6c4e0810748de32a2756c2701043289a2faee3c7c	7c4509c439b1d29a5dcf6da6c4e0810748de32a2756c2701043289a2faee3c7c	0	OK	arr:0	code|data|message|success
+H02	200	72	0aba132dedbeb5ed4d18b649764be73205f70eabc81fa1c46ce34b3a2d98c1c2	0aba132dedbeb5ed4d18b649764be73205f70eabc81fa1c46ce34b3a2d98c1c2	-1	请求参数非法	null	code|data|message|success
+H03	200	84	741e0fd5b665e89ffc6c1afa9a57b84dcb4e16aa3d77db7978bd5bc8ed7ba83c	741e0fd5b665e89ffc6c1afa9a57b84dcb4e16aa3d77db7978bd5bc8ed7ba83c	-1	请求体或字段类型非法	null	code|data|message|success
+H04	200	52	7c4509c439b1d29a5dcf6da6c4e0810748de32a2756c2701043289a2faee3c7c	7c4509c439b1d29a5dcf6da6c4e0810748de32a2756c2701043289a2faee3c7c	0	OK	arr:0	code|data|message|success
+H05	200	72	0aba132dedbeb5ed4d18b649764be73205f70eabc81fa1c46ce34b3a2d98c1c2	0aba132dedbeb5ed4d18b649764be73205f70eabc81fa1c46ce34b3a2d98c1c2	-1	请求参数非法	null	code|data|message|success
+H06	200	84	5493c3c00d42f9100a94fc5f2b5142e9c0b4e57bc5ac6e4af1fdda6b5bebed02	5493c3c00d42f9100a94fc5f2b5142e9c0b4e57bc5ac6e4af1fdda6b5bebed02	0	OK	obj:2	code|data|data.content|data.totalElements|message|success
+H07	200	72	0aba132dedbeb5ed4d18b649764be73205f70eabc81fa1c46ce34b3a2d98c1c2	0aba132dedbeb5ed4d18b649764be73205f70eabc81fa1c46ce34b3a2d98c1c2	-1	请求参数非法	null	code|data|message|success
+H08	200	72	3273d2759348e5c633ccfdd920c8a098332090ba151fee55f8cf9a6d2c0640f0	3273d2759348e5c633ccfdd920c8a098332090ba151fee55f8cf9a6d2c0640f0	-1	准入校验失败	null	code|data|message|success
+H09	200	52	7c4509c439b1d29a5dcf6da6c4e0810748de32a2756c2701043289a2faee3c7c	7c4509c439b1d29a5dcf6da6c4e0810748de32a2756c2701043289a2faee3c7c	0	OK	arr:0	code|data|message|success
+H10	404	133	f6ff9bc7fd9eaa72e4bc78b5a1a8c846ec674417a6b90bef11a3f67d58b27a3a	38bed4e550a935a416c32b246938b0f8dadbc5a76154962aa87828b8b3c51575	-		-	error|message|path|status|timestamp
+H11	401	77	8c117322209a142a19a208108879410f8c4702a369f8614c2fdf4f3576859ac5	8c117322209a142a19a208108879410f8c4702a369f8614c2fdf4f3576859ac5	1401	Can't Find Jwt Token!	null	code|data|message|success
+H12	500	133	856c9f5b667731abc3703aa59b0ed23089827b54d368e09fa6722804e2a6b86a	36900dc836d0e6cf1d270670d987f629ecc4473f56758cefffca0a0c3262e5f5	-		-	error|message|path|status|timestamp
+---- 已写入 /tmp/utc-http-before.txt ----
+OK: 12 条探针全部返回
+OK: 归一化生效条数=2（这些条目的原文 sha 每次必变，只能按 sha_norm 对照）: H10,H12,
+T3_RUN_DONE

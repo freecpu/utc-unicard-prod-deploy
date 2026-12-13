@@ -106,13 +106,24 @@ anchor_load utc-admin          # 加载锚（白名单键）
 | R-BUILD-4 | 脚本只做**准入校验**：三件 sha/字节逐字比对锚、形态校验（`index.html` 在根、`./assets/` 相对引用、无反斜杠条目、`static/`＋`table.json` 在）、`BUILD-INFO` commit 与预期一致 | 拿错包上生产 |
 | R-BUILD-5 | 换包前做**可复现性抽检**：父提交同环境重建须与现役逐字节一致；不一致先查环境契约，不换包 | 把环境漂移当成业务改动 |
 
-### 唯一例外通道
+### 唯一例外通道（★ 2026-12-13 更正：G1/G3 均已不再走此通道）
 
-仅当**生产机是唯一可用构建环境**时（G1/G3 后端 jar 属此列），允许在同一脚本内构建，但必须：
+**现行定源**：G1/G3 后端 jar 均为**本地构建/本地产物＋scp 上传**，不在生产机构建：
 
-1. 构建前记录 `git rev-parse HEAD` 与 lock 文件 sha；
-2. 构建后**先固化 sha 清单到证据目录，再做准入校验**，通过才允许替换；
-3. 禁止 `install`；依赖变更单独走一次"依赖升级"评审。
+- **G1 utc-admin**：本机 `build.sh prod` 构建＋scp 上传本地包（`SOP-01 §2` 明写
+  `scp <本地>/utc-admin-prod-<短哈希>.jar …:/tmp/ryd-utc-admin.jar.upload`）。
+- **G3 threeants**：本地交付件 scp（`SOP-03 §0-5/§4`；2026-11-18 交付件＝测试部署仓 origin/main 提取）。
+
+> **更正注记（2026-12-13，REQ-20261207-01 T3-B）**：本节原口径「生产机是唯一可用构建环境，
+> G1/G3 属此列，允许在同一脚本内构建」已过期。定案三证（Hub STATE §37）：
+> ①本 README 开篇自设「两者冲突时以 SOP 为准」；②SOP-01 §2 明写 scp 本地包；
+> ③现役 `e15e256` 即本机 `build.sh prod` 产物（sha256 `d9e026a1…` 与 `anchors/utc-admin.env`
+> CURRENT 逐字吻合，2026-12-13 T3-A 侦察复采再证）。历史原文保留如下，不删不改：
+>
+> > 仅当**生产机是唯一可用构建环境**时（G1/G3 后端 jar 属此列），允许在同一脚本内构建，但必须：
+> > 1. 构建前记录 `git rev-parse HEAD` 与 lock 文件 sha；
+> > 2. 构建后**先固化 sha 清单到证据目录，再做准入校验**，通过才允许替换；
+> > 3. 禁止 `install`；依赖变更单独走一次"依赖升级"评审。
 
 ### 七节点适用性
 
@@ -120,8 +131,8 @@ anchor_load utc-admin          # 加载锚（白名单键）
 |---|---|---|
 | G2 admin-web | 本地（可复现） | 否 |
 | G4 official-web | 本地（umi，Node16+cross-env） | 否 |
-| G1 utc-admin | 机上 mvn（jar 108MB，class 可复现、jar 时间戳不可） | **是（例外通道）** |
-| G3 threeants | 同上 | **是（例外通道）** |
+| G1 utc-admin | 本机 `build.sh prod`（SOP-01 §2 定源；class 可复现、jar 时间戳不可） | 否（2026-12-13 更正，原「机上 mvn·例外通道」作废） |
+| G3 threeants | 本地交付件 scp（SOP-03 §0-5/§4；class 可复现、jar 时间戳不可） | 否（2026-12-13 更正，同上） |
 | G5/G6 agent-mp | 前端本地（umi）；后端已部署但无 SOP | 前端否／后端未定 |
 | G8 xxl-job-admin | **本仓无源码、无 pom → 只能部署不能构建** | 否（交付件须外部定源） |
 

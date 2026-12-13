@@ -1,0 +1,19 @@
+﻿== raw diff（预期仅 label 元行＋H10/H12 原文 sha256 时间戳抖动） ==
+2c2
+< # label=after
+---
+> # label=before
+15c15
+< H10	404	133	70893c25f1051a3f07f9ea02aa95a9cdc197f0e8cf4b2cd4e829ed6bbbeb14ea	38bed4e550a935a416c32b246938b0f8dadbc5a76154962aa87828b8b3c51575	-		-	error|message|path|status|timestamp
+---
+> H10	404	133	f6ff9bc7fd9eaa72e4bc78b5a1a8c846ec674417a6b90bef11a3f67d58b27a3a	38bed4e550a935a416c32b246938b0f8dadbc5a76154962aa87828b8b3c51575	-		-	error|message|path|status|timestamp
+17c17
+< H12	500	133	45b57cb4383ecfa3d8baf4c033ba8cd30b050f1d3e48fc3b2cec60784ac71210	36900dc836d0e6cf1d270670d987f629ecc4473f56758cefffca0a0c3262e5f5	-		-	error|message|path|status|timestamp
+---
+> H12	500	133	856c9f5b667731abc3703aa59b0ed23089827b54d368e09fa6722804e2a6b86a	36900dc836d0e6cf1d270670d987f629ecc4473f56758cefffca0a0c3262e5f5	-		-	error|message|path|status|timestamp
+RAW_DIFF_RC=1
+== 判据列对照（去 label 元行；H10/H12 用 sha_norm 替代 sha256 列） ==
+NORM_DIFF_RC=0
+VERDICT=SHA_NORM_ZERO_DIFF_12_OF_12
+== 行数核 ==
+g9_rows=12 cur_rows=12
