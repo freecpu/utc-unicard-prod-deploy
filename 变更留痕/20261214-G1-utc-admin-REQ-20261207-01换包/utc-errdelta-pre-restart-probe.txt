@@ -1,0 +1,39 @@
+# error-delta label=pre-restart-probe since=2026-12-14 00:38:30
+# log=/data/logs/ryd-utc-admin/ryd-utc-admin/ryd-utc-admin_error.2026-12-14_0.log
+# ts=2026-12-14T00:42:31+08:00
+---- timestamped_lines_per_minute_since ----
+      2 2026-12-14 00:38
+      2 2026-12-14 00:41
+---- slice_total_lines ----
+292
+---- exception_type_counts ----
+     30 com.ryd.core.exception.RydException
+     10 RydException
+      2 org.springframework.web.util.NestedServletException
+      2 com.ryd.web.advice.RydException
+---- exception_type_counts_runtime_regex ----
+     30 com.ryd.core.exception.RydException
+     10 RydException
+      2 org.springframework.web.util.NestedServletException
+      2 Exception
+      2 com.ryd.web.advice.RydException
+---- bare_exception_preceding_char ----
+      2 prev=[ ]
+---- bare_exception_line_count ----
+2
+---- timestamped_line_index ----
+2026-12-14 00:38:40	types=com.ryd.web.advice.RydException,	probe=-
+2026-12-14 00:38:40	types=-	probe=H12,
+2026-12-14 00:41:41	types=com.ryd.web.advice.RydException,	probe=-
+2026-12-14 00:41:41	types=-	probe=H12,
+---- first_last_occurrence_per_type ----
+com.ryd.core.exception.RydException	count=30	first=com.ryd.core.except	last=Caused by: com.ryd.
+com.ryd.web.advice.RydException	count=2	first=2026-12-14 00:38:40	last=2026-12-14 00:41:41
+org.springframework.web.util.NestedServletException	count=2	first=org.springframework	last=org.springframework
+RydException	count=32	first=2026-12-14 00:38:40	last=Caused by: com.ryd.
+---- probe_attribution_markers ----
+no-such-endpoint=0
+/no/such/path=2
+octet-stream=0
+JwtToken=2
+Not Found=0
