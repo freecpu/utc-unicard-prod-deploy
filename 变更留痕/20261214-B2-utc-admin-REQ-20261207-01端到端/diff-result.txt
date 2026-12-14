@@ -1,0 +1,8 @@
+# HTTP 回归 diff 结果（r35，2026-12-14）
+# 比对对象：本轮 12 项探针输出 utc-http-r35.txt（label=r35，UTF-16→UTF-8 归一后）
+#           vs 换包后基线 变更留痕/20261214-G1-utc-admin-REQ-20261207-01换包/utc-http-after.txt
+# 判据：sha_norm 列（awk 去第 4 列 sha256 后逐字 diff）
+# 执行：Git Bash 全路径运行 r35d-diff.sh（脚本内 iconv -f UTF-16 -t UTF-8 | tr -d '\r' 归一，
+#       规避 PowerShell > 重定向 UTF-16LE 致 diff 报 Binary files differ 的假阳性）
+# 实测输出（diff 无相异行）：
+HTTP_REGRESSION_IDENTICAL_EXCEPT_SHA256
