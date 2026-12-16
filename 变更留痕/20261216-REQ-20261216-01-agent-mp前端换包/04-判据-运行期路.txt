@@ -1,0 +1,112 @@
+[运行期路 6.3 — 本机 Google Chrome 158.0.8127.108 无头 + CDP（ws 7.5.9）实测，2026-12-16]
+
+[A] https://www.xhc123.work/?t=rtA#/agent/login（未登录）
+{
+  "href": "https://www.xhc123.work/?t=rtA#/agent/login",
+  "text": "账号: 密码: 登 录",
+  "inputs": 2,
+  "reqs": [
+    "https://www.xhc123.work/umi.ce19fd2a.css",
+    "https://www.xhc123.work/umi.ca593865.js",
+    "https://www.xhc123.work/api/web/wechat/mp/js/config?url=https://www.xhc123.work/?t=rtA"
+  ],
+  "bundle_loaded": ["https://www.xhc123.work/umi.ca593865.js"]
+}
+
+[B] https://www.xhc123.work/?t=rtB#/agent/home（未登录）
+{
+  "href": "https://www.xhc123.work/?t=rtB#/agent/login",
+  "text": "账号: 密码: 登 录",
+  "inputs": 2,
+  "reqs": [
+    "https://www.xhc123.work/umi.ce19fd2a.css",
+    "https://www.xhc123.work/umi.ca593865.js",
+    "https://www.xhc123.work/api/web/wechat/mp/js/config?url=https://www.xhc123.work/?t=rtB"
+  ]
+}
+（判据：未登录访问 /#/agent/home 重定向 /#/agent/login；无 open.weixin.qq.com 请求）
+
+[C] https://www.xhc123.work/?t=rtC1#/iccid（localStorage.clear() 后未登录）
+{
+  "href": "https://open.weixin.qq.com/connect/oauth2/authorize?appid=wxb325ceaec334362e&redirect_uri=https%3A%2F%2Fwww.xhc123.work%2Fapi%2Fweb%2Fwechat%2Fmp%2Foauth%2Fcallback&response_type=code&scope=snsapi_base&state=7k2yiruq6ltu396j6jalwtaa6&connect_redirect=1#wechat_redirect",
+  "text": "请在微信客户端打开链接",
+  "inputs": 0,
+  "reqs": [
+    "https://www.xhc123.work/umi.ce19fd2a.css",
+    "https://www.xhc123.work/umi.ca593865.js",
+    "https://www.xhc123.work/api/web/wechat/mp/oauth/redirect?state=https%3A%2F%2Fwww.xhc123.work%2F%3Ft%3DrtC1%23%2Ficcid",
+    "https://www.xhc123.work/api/web/wechat/mp/js/config?url=https://www.xhc123.work/?t=rtC1",
+    "https://open.weixin.qq.com/connect/oauth2/authorize?appid=wxb325ceaec334362e&redirect_uri=https%3A%2F%2Fwww.xhc123.work%2Fapi%2Fweb%2Fwechat%2Fmp%2Foauth%2Fcallback&response_type=code&scope=snsapi_base&state=7k2yiruq6ltu396j6jalwtaa6&connect_redirect=1",
+    "https://open.weixin.qq.com/favicon.ico"
+  ]
+}
+
+[D] 模拟已登录（注入 localStorage wechat-data=@{"openid":"oRuntimeTest0123"}）
+D0_inject: @{"openid":"oRuntimeTest0123"}
+https://www.xhc123.work/?t=rtD1#/iccid：
+{
+  "href": "https://www.xhc123.work/?t=rtD1#/iccid",
+  "text": "查 询",
+  "inputs": 1,
+  "reqs": [
+    "https://www.xhc123.work/umi.ce19fd2a.css",
+    "https://www.xhc123.work/umi.ca593865.js",
+    "https://www.xhc123.work/api/web/wechat/mp/js/config?url=https://www.xhc123.work/?t=rtD1",
+    "https://www.xhc123.work/api/web/user/oRuntimeTest0123"
+  ],
+  "oauth_requests": []
+}
+（判据：已登录态不跳转、直接渲染；零 /oauth/redirect 与零 open.weixin 请求）
+
+[F] 首页 /#/（模拟已登录）
+{
+  "href": "https://www.xhc123.work/?t=rtH1#/",
+  "title": "牛量星球",
+  "text_len": 29,
+  "has_niuliang_html": true,
+  "text_slice": "今天天气好晴朗，处处放阳光，每天都保持好心情，心情美美哒!",
+  "oauth_requests": []
+}
+（注：页面正文首屏为问候语；document.title=牛量星球、HTML 含牛量星球；无 OAUTH 请求）
+
+[G] L3 后半段：清除 wechat-data 后强刷 /#/iccid
+{
+  "href": "https://open.weixin.qq.com/connect/oauth2/authorize?appid=wxb325ceaec334362e&redirect_uri=https%3A%2F%2Fwww.xhc123.work%2Fapi%2Fweb%2Fwechat%2Fmp%2Foauth%2Fcallback&response_type=code&scope=snsapi_base&state=9eulx76ugvgrk1ciu04e9xeg6&connect_redirect=1#wechat_redirect",
+  "oauth_reqs": [
+    "https://www.xhc123.work/api/web/wechat/mp/oauth/redirect?state=https%3A%2F%2Fwww.xhc123.work%2F%3Ft%3DrtG1%23%2Ficcid",
+    "https://open.weixin.qq.com/connect/oauth2/authorize?appid=wxb325ceaec334362e&redirect_uri=https%3A%2F%2Fwww.xhc123.work%2Fapi%2Fweb%2Fwechat%2Fmp%2Foauth%2Fcallback&response_type=code&scope=snsapi_base&state=9eulx76ugvgrk1ciu04e9xeg6&connect_redirect=1",
+    "https://open.weixin.qq.com/favicon.ico"
+  ]
+}
+（判据：清 wechat-data 后强刷重新触发同源 /oauth/redirect，回到 L1）
+
+[E] 换域反证 L2：https://xhc123.work/ （Chrome 参数 --host-resolver-rules=MAP xhc123.work 223.4.12.235 --no-proxy-server --ignore-certificate-errors）
+E0_login：
+{
+  "href": "https://xhc123.work/?t=rtE0#/agent/login",
+  "text": "账号: 密码: 登 录",
+  "reqs": [
+    "https://xhc123.work/umi.ce19fd2a.css",
+    "https://xhc123.work/umi.ca593865.js",
+    "https://xhc123.work/api/web/wechat/mp/js/config?url=https://xhc123.work/?t=rtE0"
+  ]
+}
+E1_iccid（localStorage.clear() 后未登录）：
+{
+  "href": "https://open.weixin.qq.com/connect/oauth2/authorize?appid=wxb325ceaec334362e&redirect_uri=https%3A%2F%2Fwww.xhc123.work%2Fapi%2Fweb%2Fwechat%2Fmp%2Foauth%2Fcallback&response_type=code&scope=snsapi_base&state=1glocm6eogqkobtebuxtsmdfw&connect_redirect=1#wechat_redirect",
+  "text": "请在微信客户端打开链接",
+  "reqs": [
+    "https://xhc123.work/umi.ce19fd2a.css",
+    "https://xhc123.work/umi.ca593865.js",
+    "https://xhc123.work/api/web/wechat/mp/oauth/redirect?state=https%3A%2F%2Fxhc123.work%2F%3Ft%3DrtE1%23%2Ficcid",
+    "https://xhc123.work/api/web/wechat/mp/js/config?url=https://xhc123.work/?t=rtE1",
+    "https://open.weixin.qq.com/connect/oauth2/authorize?appid=wxb325ceaec334362e&redirect_uri=https%3A%2F%2Fwww.xhc123.work%2Fapi%2Fweb%2Fwechat%2Fmp%2Foauth%2Fcallback&response_type=code&scope=snsapi_base&state=1glocm6eogqkobtebuxtsmdfw&connect_redirect=1",
+    "https://open.weixin.qq.com/favicon.ico"
+  ]
+}
+（判据：首跳请求 Host=xhc123.work，OAUTH 入口随访问域名变化；bundle 内 xhc123.work 命中 0；后端 redirect_uri 来自实例 env，仍为配置的 www.xhc123.work 回调）
+
+[备注]
+- 本机首次直接用 Chrome 访问 xhc123.work 出现 ERR_CONNECTION_CLOSED（系统代理/本机网络层原因）；改用 --host-resolver-rules + --no-proxy-server 后复测通过；机内 curl --resolve xhc123.work:443:127.0.0.1 亦 200/483 B 新 sha。
+- 全程仅浏览器本地 localStorage 构造与只读 GET，未对生产做额外写操作。
+- L1 末端（微信内真实授权回跳写入真实 wechat-data）与 L3a 真实路径需用户手机微信复核，步骤见 00 件 §6.4。

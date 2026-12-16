@@ -1,0 +1,32 @@
+[前置只读复核 — 2026-12-16，runyd-223-4-12-235]
+$ ssh runyd-223-4-12-235 "whoami; id -un; cd /data/apps/agent-mp/dist && sha256sum index.html umi.ba2bd32e.js umi.ce19fd2a.css static/help.c0d849ee.jpeg static/menu.429358a6.png; sha256sum /etc/nginx/sites-available/agentmp.conf; wc -c /data/apps/agent-mp/MP_verify_SoTNuLQw5OgweaCg.txt /data/apps/agent-mp/MP_verify_KDA52QyFQzUsiMnR.txt; df -h /data | tail -1; curl -s -m 10 http://127.0.0.1:7013/api/web/health; echo; pgrep -o nginx; ls -ld /data/apps/agent-mp/dist; ls -la /data/apps/agent-mp/dist | head -20"
+
+runyd
+runyd
+e805940d037421f5b5f1dbebe09fe22de376036c335777498bb735e044adb7cf  index.html
+1890023d5a519c22aa9f0de7e6520c7c709a17297b63a64b5273f2d9f340bd90  umi.ba2bd32e.js
+b295b3dbc8e53a6cdb4a4f7312e9eb0cf6c95b1c72963a130019ac0ebee35af6  umi.ce19fd2a.css
+397e6f7e40f965cbff94c6b375445d5d177753089238937c699e8907ff95ae29  static/help.c0d849ee.jpeg
+d12a11acd658c99bfe8c91fadb4a04146c6a07158a0acca244ecd75cdd653bdc  static/menu.429358a6.png
+2e8fbc15e0ef0bf88c6ac7f4fcc44bdce3d4cbb9c9215df492cba6159dac40a8  /etc/nginx/sites-available/agentmp.conf
+16 /data/apps/agent-mp/MP_verify_SoTNuLQw5OgweaCg.txt
+16 /data/apps/agent-mp/MP_verify_KDA52QyFQzUsiMnR.txt
+32 total
+/dev/vda3        40G  6.7G   31G  18% /
+OK
+2983970
+drwxrwxr-x 3 runyd runyd 4096 Nov 26 16:00 /data/apps/agent-mp/dist
+
+[注] 现役 index.html=e805940d… 属 00-索引.md §1 L26/L36-43 与 SOP-06 §3A.11 已查明的 G8 未登记实机值；锚文件 CURRENT 为过期 G6 值（f395af3a…），本次回写收口。
+
+[备份 — SOP-07 §4]
+$ ssh runyd-223-4-12-235 "cd /data/apps/agent-mp && cp -a dist dist.pre-REQ-20261216-01-20261216 && ls -ld dist.pre-REQ-20261216-01-20261216 && sha256sum dist.pre-REQ-20261216-01-20261216/index.html dist.pre-REQ-20261216-01-20261216/umi.ba2bd32e.js dist.pre-REQ-20261216-01-20261216/umi.ce19fd2a.css && find dist.pre-REQ-20261216-01-20261216 -type f | wc -l && df -h /data | tail -1"
+
+drwxrwxr-x 3 runyd runyd 4096 Nov 26 16:00 dist.pre-REQ-20261216-01-20261216
+e805940d037421f5b5f1dbebe09fe22de376036c335777498bb735e044adb7cf  dist.pre-REQ-20261216-01-20261216/index.html
+1890023d5a519c22aa9f0de7e6520c7c709a17297b63a64b5273f2d9f340bd90  dist.pre-REQ-20261216-01-20261216/umi.ba2bd32e.js
+b295b3dbc8e53a6cdb4a4f7312e9eb0cf6c95b1c72963a130019ac0ebee35af6  dist.pre-REQ-20261216-01-20261216/umi.ce19fd2a.css
+11
+/dev/vda3        40G  6.8G   31G  19% /
+
+[注] 备份 index sha == before（e805940d…）；备份 11 文件，含 index.html.bak-G8-202611261557、umi.ba2bd32e.js 及 G7/G6 旧件。

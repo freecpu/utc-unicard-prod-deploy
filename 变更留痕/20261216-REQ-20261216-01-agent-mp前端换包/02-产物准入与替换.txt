@@ -1,0 +1,76 @@
+[产物准入 — 本地 delivery-REQ-20261216-01（R2 完成单 43661e0 附件）]
+tree:
+BUILD-INFO | 195
+SHA256SUMS.txt | 567
+dist-d3ac756\index.html | 483
+dist-d3ac756\umi.ca593865.js | 1764886
+dist-d3ac756\umi.ce19fd2a.css | 402076
+dist-d3ac756\static\help.c0d849ee.jpeg | 42392
+dist-d3ac756\static\menu.429358a6.png | 10140
+
+$ sha256sum -c SHA256SUMS.txt
+dist-d3ac756/index.html: OK
+dist-d3ac756/umi.ca593865.js: OK
+dist-d3ac756/umi.ce19fd2a.css: OK
+dist-d3ac756/static/help.c0d849ee.jpeg: OK
+dist-d3ac756/static/menu.429358a6.png: OK
+BUILD-INFO: OK
+EXIT=0
+
+dist\ 与 delivery\dist-d3ac756 逐字节一致 (5/5 match=True)；dist-d3ac756 仅 5 件站内文件（无 BUILD-INFO/SHA256SUMS.txt）。
+
+[staging 上传与机内准入 — SOP-07 §5]
+$ scp -r delivery-REQ-20261216-01 runyd-223-4-12-235:/data/apps/agent-mp/dist-staging-REQ-20261216-01
+$ ssh runyd-223-4-12-235 "cd /data/apps/agent-mp/dist-staging-REQ-20261216-01 && sha256sum -c SHA256SUMS.txt; echo VERIFY_EXIT=\$?; find . -type f | sort"
+
+dist-d3ac756/index.html: OK
+dist-d3ac756/umi.ca593865.js: OK
+dist-d3ac756/umi.ce19fd2a.css: OK
+dist-d3ac756/static/help.c0d849ee.jpeg: OK
+dist-d3ac756/static/menu.429358a6.png: OK
+BUILD-INFO: OK
+./BUILD-INFO
+./SHA256SUMS.txt
+./dist-d3ac756/index.html
+./dist-d3ac756/static/help.c0d849ee.jpeg
+./dist-d3ac756/static/menu.429358a6.png
+./dist-d3ac756/umi.ca593865.js
+./dist-d3ac756/umi.ce19fd2a.css
+ADMISSION_OK
+
+[替换 — 先非 index 资源、后 index]
+$ ssh runyd-223-4-12-235 "cd /data/apps/agent-mp && mkdir -p delivery-REQ-20261216-01 && cp -a dist-staging-REQ-20261216-01/BUILD-INFO dist-staging-REQ-20261216-01/SHA256SUMS.txt delivery-REQ-20261216-01/ && (cd dist-staging-REQ-20261216-01/dist-d3ac756 && find . -type f ! -name index.html -exec cp -a --parents {} /data/apps/agent-mp/dist/ \;) && cp -a dist-staging-REQ-20261216-01/dist-d3ac756/index.html dist/index.html && echo SWAP_DONE && cd dist && sha256sum index.html umi.ca593865.js umi.ce19fd2a.css static/help.c0d849ee.jpeg static/menu.429358a6.png && ls -la index.html umi.ca593865.js umi.ce19fd2a.css static/help.c0d849ee.jpeg static/menu.429358a6.png && echo OLD_ALIVE: && ls -l umi.ba2bd32e.js umi.ce19fd2a.css index.html.bak-G8-202611261557"
+
+SWAP_DONE
+96577dfc3be26f5b15e72b104c2eb0a0352a5e43e6f9f80d2b2e0610369199ed  index.html
+51cac6a3903c2fca28a9a4f8753ae2978c19b073c80314d265dfcdbfd325be9e  umi.ca593865.js
+b295b3dbc8e53a6cdb4a4f7312e9eb0cf6c95b1c72963a130019ac0ebee35af6  umi.ce19fd2a.css
+397e6f7e40f965cbff94c6b375445d5d177753089238937c699e8907ff95ae29  static/help.c0d849ee.jpeg
+d12a11acd658c99bfe8c91fadb4a04146c6a07158a0acca244ecd75cdd653bdc  static/menu.429358a6.png
+-rw-rw-r-- 1 runyd runyd     483 Dec 16 22:47 index.html
+-rw-rw-r-- 1 runyd runyd   42392 Dec 16 22:47 static/help.c0d849ee.jpeg
+-rw-rw-r-- 1 runyd runyd   10140 Dec 16 22:47 static/menu.429358a6.png
+-rw-rw-r-- 1 runyd runyd 1764886 Dec 16 22:47 umi.ca593865.js
+-rw-rw-r-- 1 runyd runyd  402076 Dec 16 22:47 umi.ce19fd2a.css
+OLD_ALIVE:
+-rw-r--r-- 1 runyd runyd     483 Nov 24 14:14 index.html.bak-G8-202611261557
+-rw-rw-r-- 1 runyd runyd 1764724 Nov 26 16:00 umi.ba2bd32e.js
+-rw-rw-r-- 1 runyd runyd  402076 Dec 16 22:47 umi.ce19fd2a.css
+
+[staging 清理与收尾读数]
+staging_exists=NO
+delivery_files:
+delivery-REQ-20261216-01/BUILD-INFO
+delivery-REQ-20261216-01/SHA256SUMS.txt
+backup_index_sha=e805940d037421f5b5f1dbebe09fe22de376036c335777498bb735e044adb7cf
+live_sha:
+96577dfc3be26f5b15e72b104c2eb0a0352a5e43e6f9f80d2b2e0610369199ed  dist/index.html
+51cac6a3903c2fca28a9a4f8753ae2978c19b073c80314d265dfcdbfd325be9e  dist/umi.ca593865.js
+b295b3dbc8e53a6cdb4a4f7312e9eb0cf6c95b1c72963a130019ac0ebee35af6  dist/umi.ce19fd2a.css
+vhost_sha=2e8fbc15e0ef0bf88c6ac7f4fcc44bdce3d4cbb9c9215df492cba6159dac40a8
+nginx_master_pid=2983970
+health=OK
+who: (空)
+df: /dev/vda3        40G  6.8G   31G  19% /
+tmp_probe_left=0
+dist_count=12 (index.html, index.html.bak-G8-202611261557, static/2, umi.478b4bfc.css, umi.65bb8d50.js, umi.730fc955.css, umi.8f0720bb.js, umi.956701c8.js, umi.ba2bd32e.js, umi.ca593865.js, umi.ce19fd2a.css)
