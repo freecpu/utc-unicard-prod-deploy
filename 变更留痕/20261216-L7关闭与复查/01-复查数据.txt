@@ -1,0 +1,76 @@
+197 复查原始摘录（2026-12-16 15:03 CST，只读；源＝/data/logs/ryd-utc-admin/stdout.log 头行计数，临时件用后已删）
+
+== 进程 ==
+MainPID=2285763
+NRestarts=0
+ExecMainStartTimestamp=Mon 2026-12-14 15:42:47 CST
+
+== ERROR 头行计数 ==
+2026-12-15 全天=530
+2026-12-16 至 15:03=315
+
+== 12-15 分类（logger 计数）==
+270 com.ryd.utc.unicome.mq.CardFlowQueryConsumer
+235 com.ryd.components.iot.support.unicome.CellSafetyClient
+ 17 com.ryd.web.advice.RydExceptionAdvices
+  4 org.springframework.amqp.rabbit.connection.CachingConnectionFactory
+  4 com.ryd.utc.unicome.mq.CardStatusUpdateConsumer
+
+== 12-16 分类（logger 计数）==
+160 com.ryd.utc.unicome.mq.CardFlowQueryConsumer
+137 com.ryd.components.iot.support.unicome.CellSafetyClient
+ 14 com.ryd.web.advice.RydExceptionAdvices
+  2 org.springframework.amqp.rabbit.connection.CachingConnectionFactory
+  2 com.ryd.utc.unicome.mq.CardStatusUpdateConsumer
+
+== 逐时 ERROR 头行（cut -c1-13 | sort | uniq -c）==
+17 2026-12-15 00
+30 2026-12-15 01
+11 2026-12-15 02
+28 2026-12-15 03
+28 2026-12-15 04
+18 2026-12-15 05
+23 2026-12-15 06
+12 2026-12-15 07
+16 2026-12-15 08
+12 2026-12-15 09
+42 2026-12-15 10
+14 2026-12-15 11
+19 2026-12-15 12
+25 2026-12-15 13
+19 2026-12-15 14
+31 2026-12-15 15
+12 2026-12-15 16
+35 2026-12-15 17
+23 2026-12-15 18
+19 2026-12-15 19
+24 2026-12-15 20
+21 2026-12-15 21
+28 2026-12-15 22
+23 2026-12-15 23
+15 2026-12-16 00
+21 2026-12-16 01
+29 2026-12-16 02
+14 2026-12-16 03
+15 2026-12-16 04
+24 2026-12-16 05
+35 2026-12-16 06
+21 2026-12-16 07
+19 2026-12-16 08
+16 2026-12-16 09
+19 2026-12-16 10
+27 2026-12-16 11
+ 7 2026-12-16 12
+17 2026-12-16 13
+34 2026-12-16 14
+ 2 2026-12-16 15
+
+== 12-16 00:30 流量包每日周期任务（INFO 原文）==
+2026-12-16 00:30:00,008 [INFO ] [ryd-utc-admin] [xxl-job, EmbedServer bizThreadPool-961818865] com.xxl.job.core.executor.XxlJobExecutor - >>>>>>>>>>> xxl-job regist JobThread success, jobId:2, handler:com.ryd.utc.job.handler.CycleUpdatedHandler@4cafa9aa
+2026-12-16 00:30:00,008 [INFO ] [ryd-utc-admin] [xxl-job, JobThread-2-1797352200008] com.ryd.utc.job.handler.CycleUpdatedHandler - 初始化 cycleUpdatedHandler
+2026-12-16 00:30:00,030 [INFO ] [ryd-utc-admin] [xxl-job, JobThread-2-1797352200008] com.ryd.utc.job.handler.CycleUpdatedHandler - [周期更新] 扫到到期包 2 个
+2026-12-16 00:30:00,050 [INFO ] [ryd-utc-admin] [xxl-job, JobThread-2-1797352200008] com.ryd.utc.job.handler.CycleUpdatedHandler - [周期更新] 扫到可生效账户 0 个
+2026-12-16 00:30:00,050 [INFO ] [ryd-utc-admin] [xxl-job, JobThread-2-1797352200008] com.ryd.utc.job.handler.CycleUpdatedHandler - [周期更新] 待失效 2 条, 待生效 0 条
+2026-12-16 00:30:00,050 [INFO ] [ryd-utc-admin] [xxl-job, JobThread-2-1797352200008] com.ryd.utc.job.handler.CycleUpdatedHandler - [周期更新] 只失效 2 条, 只生效 0 条, 失效&生效 0 / 0 条
+2026-12-16 00:30:00,070 [INFO ] [ryd-utc-admin] [xxl-job, JobThread-2-1797352200008] com.ryd.utc.job.handler.CycleUpdatedHandler - [周期更新] 完成
+2026-12-16 00:31:33,073 [INFO ] [ryd-utc-admin] [xxl-job, JobThread-2-1797352200008] com.ryd.utc.job.handler.CycleUpdatedHandler - 销毁 cycleUpdatedHandler
