@@ -113,7 +113,7 @@
 
 ### 3A.5 G5 agent-mp 后端首次部署（2026-11-20）
 - 现役 jar：`b8bbeabc…`（93,013,309 B）—— 首次部署，**无旧包可回**（该机此前无部署史）
-- 备份材料：无。回滚语义＝停容器＋保留现场（见 anchors/agent-mp.env，待随 G6/G7 一并转正）
+- 备份材料：无。回滚语义＝停容器＋保留现场（见 anchors/xhc/agent-mp.env，待随 G6/G7 一并转正）
 - 证据目录：`变更留痕/20261119-G5G6首次部署方案/`（部署方案 v1.1 §二十三）
 - 基准值：`Started` 耗时 40.813s，后续任何重启以此为对照
 
@@ -156,7 +156,7 @@
 
 - 现役 jar：`4c94e30ab99dd5719f21b204ea831326ebaa1d205088f50c858fd30df8543d71`（46,859,824 B，mtime 2023-02-18 21:30:08）
 - **回滚目标：无。** 机上 `jar_count=1`，自 2023-02-18 上线以来从未换过包，无任何 `.bak`。
-  → `anchors/xxl-job-admin.env` 的 `ROLLBACK_FILES` **显式留空**、`STATUS=BLOCKED`（空值是有意的，不得用现役值填）。
+  → `anchors/xhc/xxl-job-admin.env` 的 `ROLLBACK_FILES` **显式留空**、`STATUS=BLOCKED`（空值是有意的，不得用现役值填）。
   → 解阻＝建备份（SOP-08 §3），属生产写、须单独授权。
 - 服务面：`xxl-job-admin.service`（`Type=forking`，`ExecStart=…/service.sh start`，`User=root`，`Restart=on-failure`），
   8082／`*:8082`，日志根 `/data/logs/xxl-job-admin`（不在应用目录下）。
@@ -187,7 +187,7 @@
 - **★ 形态铁律**：本单元是 **compose build**（Dockerfile `COPY target/*.jar /app/app.jar`），换包必须 `scp → target/ → docker compose build app → up -d app`。
   **禁用 `docker cp` 进容器**——那是测试机（baked-in 无 compose）路线，在生产上容器一 recreate 就回退。
 - **零漂移**：`agentmp-redis` id/StartedAt 未变；vhost `2e8fbc15…` 未变；nginx master 188166 未变（零 reload）；MP_verify 两枚未变；前端 dist 未动
-- 证据目录：`变更留痕/20261127-REQ-20261127-01-agent-mp后端换包/`（1 件，197 行）｜锚：`anchors/agent-mp.env` 后端段
+- 证据目录：`变更留痕/20261127-REQ-20261127-01-agent-mp后端换包/`（1 件，197 行）｜锚：`anchors/xhc/agent-mp.env` 后端段
 - ★ **本批性质＝止血**：生产 2026-11-26 16:10:07.944 已真实发生 `OrderSuccessListener.transferProcess(L156)` NPE（旧包 L156＝`cmpAccountMap.get(jasperAccount).getTransferFlowId()`），订单停 `PAYED`、卡未完成划拨、用户已付款。本批把它改为可读 `BAD_DATA` 异常。
 
 ### 3A.11 agent-mp 前端 2026-11-26 未登记换包（2026-11-27 发现，**非当日批次所为**）
@@ -200,7 +200,7 @@
 - **形态核查（唯一已验部分）**：新 index 资源引用为根路径 `/umi.ba2bd32e.js`、`window.routerBase="/"`，与 G6 版**形态完全一致**（非构建配置退化）；公网 `/umi.ba2bd32e.js` = 200／1,764,724 B 且 body 为真 JS；`/agent/index` = 200
 - **时间关联（不做因果断言）**：11-26 16:00–16:01 前端换包 → 16:10 首次出现 §3A.10 所述 L156 NPE
 - **待办**：补登记该批（需交付件与判据；否则不得将 anchors 前端段擅自改为实测值）
-- 现状以 `00-索引.md` §1 与本节为准；`anchors/agent-mp.env` 的 `CURRENT_FILES` 仍为 G6 值（未改，留待正式补登记）
+- 现状以 `00-索引.md` §1 与本节为准；`anchors/xhc/agent-mp.env` 的 `CURRENT_FILES` 仍为 G6 值（未改，留待正式补登记）
 
 ### 3A.12 G9 utc-admin jar 换包（2026-12-02，commit e15e256；REQ-20261124-02 CHG-01）
 

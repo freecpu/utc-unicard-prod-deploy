@@ -3,7 +3,7 @@
 > **版本** v1.0 ｜ **建档** 2026-11-23（G8 只读基线采集轮）
 > **状态** `BLOCKED` —— **不是"未部署"，是"已稳定运行 1373 天但无回滚材料"**。
 > 机上只有一份现役 jar，零历史副本，因此**当前不具备可执行的回滚能力**；§3 是解阻的唯一动作。
-> **机读锚** `anchors/xxl-job-admin.env` ｜ **基线证据** `变更留痕/20261123-G8-xxl-job-admin基线采集/`
+> **机读锚** `anchors/xhc/xxl-job-admin.env` ｜ **基线证据** `变更留痕/20261123-G8-xxl-job-admin基线采集/`
 > **授权** 本文档的存在不构成执行许可。换包＝生产写，须按**动作**取得授权串（形如 `XXLJOB-swap-<YYYYMMDD>`）。
 
 ---
@@ -131,7 +131,7 @@ sha256sum xxl-job-admin.jar xxl-job-admin.jar.bak-<...>
 **验收判据**：备份件 sha256 必须 **逐字等于** `4c94e30ab99dd5719f21b204ea831326ebaa1d205088f50c858fd30df8543d71`，
 字节 `46,859,824`。不等说明备份过程被干扰，**停手**。
 
-完成后同一次提交内：把该值写入 `anchors/xxl-job-admin.env` 的 `ROLLBACK_FILES`，
+完成后同一次提交内：把该值写入 `anchors/xhc/xxl-job-admin.env` 的 `ROLLBACK_FILES`，
 并把 `STATUS` 由 `BLOCKED` 改为 `READY`、删除 `BLOCKED_REASON`。
 
 > ★ 为什么强调"备份 sha 必须等于现役锚"：SOP-01 §3 已经踩过一次这个坑——
@@ -274,7 +274,7 @@ sudo systemctl start xxl-job-admin
 判据＝§5.1 全过，且 jar sha256 **逐字等于** `4c94e30ab99dd5719f21b204ea831326ebaa1d205088f50c858fd30df8543d71`。
 **回滚只认 sha256，不认文件名**（同机可能有多种命名风格的历史件）。
 
-★ 回滚后必须补做：`anchors/xxl-job-admin.env` 的 CURRENT 改回旧值、`变更留痕/00-索引.md` 登记回滚批次。
+★ 回滚后必须补做：`anchors/xhc/xxl-job-admin.env` 的 CURRENT 改回旧值、`变更留痕/00-索引.md` 登记回滚批次。
 ★ **禁止**在回滚后删除失败的新包 —— 它是事故分析的唯一材料。
 
 ---
@@ -300,7 +300,7 @@ sudo systemctl start xxl-job-admin
 ## 8. 收尾
 
 1. 归档本次证据到 `变更留痕/<日期>-<批次>-xxl-job-admin-<动作>/`。
-2. 回写三处（README 铁律 4）：`sop/SOP-08` 按实际执行修订、`anchors/xxl-job-admin.env` 的 CURRENT/ROLLBACK 移位、
+2. 回写三处（README 铁律 4）：`sop/SOP-08` 按实际执行修订、`anchors/xhc/xxl-job-admin.env` 的 CURRENT/ROLLBACK 移位、
    `变更留痕/00-索引.md` 追加一行。
 3. 更新 `指纹台账.md` 的 xxl-job-admin 段（新建或追加）。
 4. 机上清理 staging 残留（`rm` 属写操作，须在授权串内）；**备份件与日志 zip 禁删**。

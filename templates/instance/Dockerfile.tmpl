@@ -1,0 +1,10 @@
+# templates/instance/Dockerfile.tmpl — 新实例 agent-mp 后端镜像模板（G1 2026-12-17）
+# 蓝本：G5 实测 Dockerfile（compose build 路线；变更留痕/20261119-G5G6首次部署方案/）
+# 落机位置：/data/apps/agent-mp/Dockerfile（权限 600）
+# ★ 形态铁律：换包 = compose build（COPY target/*.jar /app/app.jar）；
+#   严禁 docker cp 进容器（容器 recreate 即回退）。落机前对照 G5 实测 Dockerfile 复核。
+FROM eclipse-temurin:8-jre
+WORKDIR /app
+COPY target/unicard-agent-mp-1.0.0.jar /app/app.jar
+EXPOSE 7013
+ENTRYPOINT ["java", "-jar", "/app/app.jar"]

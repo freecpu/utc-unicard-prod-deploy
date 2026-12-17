@@ -26,7 +26,15 @@ utc-unicard-prod-deploy/
 │   ├── SOP-05-agent-mp-生产换包-占位.md ← ★占位件已过期：G5/G6 于 2026-11-20、G7 于 2026-11-21 执行完毕（文首已加状态勘误）
 │   ├── SOP-06-回滚总纲.md          ← 跨 G 停链/逆序回滚/锚汇总（D3）
 │   ├── SOP-07-agent-mp-静态dist替换.md ← agent-mp umi dist 换包（S6）＋三路判据＋四条判例
-│   └── SOP-08-xxl-job-admin-换包与回滚.md ← 调度中心换包（G8）＋执行器耦合关系＋无回滚副本阻断
+│   ├── SOP-08-xxl-job-admin-换包与回滚.md ← 调度中心换包（G8）＋执行器耦合关系＋无回滚副本阻断
+│   ├── SOP-09-新实例开通-多经销商.md ← 一经销商一实例开通清单（G1；含 G4 绑定登记与 L2 回调项）
+│   └── SOP-10-实例下线与换机移交.md ← 实例下线／换机移交的停链与回写（G1）
+├── anchors/
+│   ├── 00-实例总表.md              ← 实例总表（T1）：实例 ID／经销商／域名／锚目录／L2 回调／G4 绑定
+│   ├── 00-worktree归属表.md        ← 一个 worktree = 一个项目 = 一个锚
+│   └── <实例>/<项目>.env           ← 每实例每项目一份锚（现仅实例 xhc：anchors/xhc/ 六份）
+├── templates/instance/    ← 新实例模板五件（锚／backend-env／nginx／compose／Dockerfile 占位件）
+├── deploy/                ← 机读基础设施：deploy/_lib.sh ＋ 逐项目脚本（详见 deploy/README.md）
 ├── scripts/               ← 全部只读探针与验证脚本（可复跑）
 └── 变更留痕/               ← 每次变更一个目录，内含原始输出与验证记录
 ```
@@ -75,7 +83,7 @@ utc-unicard-prod-deploy/
    本仓所有比对脚本都带空结果 FATAL 守卫；告警类脚本必须带正控 selftest
    （`scripts/audit-tmp-creds.sh` 就是被 selftest 抓出过真缺陷的）。
 4. **执行完必须回写，否则视为未完成。** 每次生产变更验收闭合后，必须在**同一次提交内**完成三件回写：
-   （a）`sop/` 对应规程按实际执行修订；（b）`anchors/<project>.env` 的 CURRENT 移入 ROLLBACK、新值写入 CURRENT；
+   （a）`sop/` 对应规程按实际执行修订；（b）`anchors/<实例>/<项目>.env` 的 CURRENT 移入 ROLLBACK、新值写入 CURRENT；
    （c）`变更留痕/00-索引.md` 登记本次批次。三者缺一，本次变更状态记 `未完成`，不得声称已上线。
    > 立此条的由来（2026-11-23）：本仓 `sop/` 记的是「某一次怎么做」，而事实一直在往前跑；
    > `变更留痕/` 记着真相，却没人从它反哺 `sop/` 与 `anchors/`。结果是 2026-11-18 同日完成 G1~G4 四次换包后，
@@ -117,15 +125,19 @@ utc-unicard-prod-deploy/
 
 | 路径 | 作用 |
 |---|---|
-| `anchors/<project>.env` | 每项目一份：CURRENT（现役）／ROLLBACK（回滚目标）／IMMUTABLE（禁动件）／服务面／判据／GAP |
+| `anchors/00-实例总表.md` | 实例总表（T1）：实例 ID／经销商／状态／域名／锚目录／L2 回调／G4 绑定；**先登记后建锚**（SOP-09 §2） |
+| `anchors/<实例>/<项目>.env` | 每实例每项目一份：INSTANCE／CURRENT（现役）／ROLLBACK（回滚目标）／IMMUTABLE（禁动件）／服务面／判据／GAP |
+| `templates/instance/` | 新实例模板五件：锚／backend-env／nginx／compose／Dockerfile（占位值 `MASKED`／`__占位__`） |
 | `deploy/_lib.sh` | 唯一共享件：锚解析、lint、selftest、只读 ssh、写授权闸门、证据目录；**不含项目业务步骤** |
 | `deploy/<project>-<gx>.sh` | 逐项目脚本（待建；与 SOP 章节一一对应） |
 
-- 校验：`bash deploy/_lib.sh lint all`；自检：`bash deploy/_lib.sh selftest`。
+- 校验：`bash deploy/_lib.sh lint all`（顶层残留 `anchors/*.env` 判失败）；单锚 `lint <实例>/<项目>`；自检：`bash deploy/_lib.sh selftest`。
   无 selftest 的 CLEAN 视为假阴性（同 §5 凭据门禁口径）。
+- 命令需带实例：`show xhc/utc-admin`、`evi G1 xhc/utc-admin`；写阶段授权串含实例 ID：`APPLY=1 CONFIRM=<GROUP>-<INSTANCE>-<phase>-<YYYYMMDD>`（`wr_guard` 强制，禁跨实例复用）。
 - ★ **锚分两组**：2026-11-18 四组换包后，SOP-06 §3 登记的只是"回滚锚"，现役值在台账 §22.x。
-  `anchors/*.env` 同持两组；锚值以它为准，且随每次换包在同一次提交内更新。
+  `anchors/<实例>/<项目>.env` 同持两组；锚值以它为准，且随每次换包在同一次提交内更新。
 - 未采字段写 `?` 并计入 GAP：**不阻断 dry-run，阻断 apply**。
+- **G1 多经销商实例治理已落地（2026-12-17）**：锚由 `anchors/<project>.env` 迁为 `anchors/<实例>/<项目>.env`（现行唯一实例 `xhc`）；`INSTANCE` 键须＝目录名；一经销商一实例（SOP-09），下线/换机移交见 SOP-10；G4（经销商↔utc-server 既有绑定）并入 SOP-09 开通清单，L2 每实例自身回调/网页授权域名写入模板与 SOP-09。证据见 `变更留痕/20261217-G1-多经销商实例治理/`，台账 §39。
 - 阶段：A（锚＋基础设施）已完成；B 起一项目一批，顺序 G4 → G2 → G1 → G3 → G5/G6（末项阻塞）。
 
 ## 5. 提交纪律
@@ -153,6 +165,6 @@ utc-unicard-prod-deploy/
   （G1~G4 于 2026-11-18；G5/G6 于 2026-11-20；G7 于 2026-11-21）。批次计划正本在 Hub
   `需求/归档/REQ-20261113-01/`；侦察与基线证据见 `变更留痕/20261118-R0R1R2-M5侦察与基线/`；
   逐次变更的锚与目录对照见 `变更留痕/00-索引.md`。
-- ★ **xxl-job-admin 已建档但不可换包**（2026-11-23，`SOP-08` ＋ `anchors/xxl-job-admin.env`）：现行 jar
+- ★ **xxl-job-admin 已建档但不可换包**（2026-11-23，`SOP-08` ＋ `anchors/xhc/xxl-job-admin.env`）：现行 jar
   `4c94e30a…`／46,859,824 B，机内**只有这一份、零历史副本** → 锚 `STATUS=BLOCKED`。解阻动作＝SOP-08 §3 建备份，
   属生产写、须单独授权。另：8082 绑 `*:8082` 且机内 `firewalld` inactive、`iptables` 无 8082 规则 → 暴露面全赖云安全组。

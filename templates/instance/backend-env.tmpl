@@ -1,0 +1,99 @@
+# =============================================================================
+# templates/instance/backend-env.tmpl — 新实例 agent-mp 后端 .env 模板（G1 2026-12-17）
+#
+# 蓝本：变更留痕/20261119-G5G6首次部署方案/02-env生产模板.env（xhc 实测 58 键）
+# 落机位置：/data/apps/agent-mp/.env（权限 600；仅机内存在，严禁拉回 git/Hub/文书）
+# 用法：复制到机内 /data/apps/agent-mp/.env，全量替换 __...__ 占位符与 MASKED 占位。
+#
+# 填值纪律：
+#   - 敏感键值本模板一律 MASKED（占位、非真值）；真值由用户经 SSH 自填或受控通道注入。
+#   - 每实例独立：域名、库、公众号/商户号、UTC 账号绑定（G4）、OAuth 回调（L2）均不得复用他实例。
+#   - 新实例开通清单与验收见 sop/SOP-09-新实例开通-多经销商.md。
+# =============================================================================
+
+# --- 类1：本实例数据库（外置 DBA 库）---
+AGENTMP_UNICARD_URL=jdbc:mysql://__DBA_HOST__:__DBA_PORT__/__DBA_DBNAME__?useUnicode=true&characterEncoding=utf-8&useSSL=false&serverTimezone=GMT%2B8
+AGENTMP_UNICARD_USER=__DBA_APP_USER__
+AGENTMP_UNICARD_PWD=MASKED
+AGENTMP_KUAIFU_URL=jdbc:mysql://__DBA_HOST__:__DBA_PORT__/__DBA_DBNAME__?useUnicode=true&characterEncoding=utf-8&useSSL=false&serverTimezone=GMT%2B8
+AGENTMP_KUAIFU_USER=__DBA_APP_USER__
+AGENTMP_KUAIFU_PWD=MASKED
+
+# --- 类2：UTC 通道（库指本实例库；HTTP 指向本经销商对应 UTC 实例）---
+AGENTMP_UTC_URL=jdbc:mysql://__DBA_HOST__:__DBA_PORT__/__DBA_DBNAME__?useUnicode=true&characterEncoding=utf-8&useSSL=false&serverTimezone=GMT%2B8
+AGENTMP_UTC_USER=__DBA_APP_USER__
+AGENTMP_UTC_PWD=MASKED
+AGENTMP_UTC_SERVER_URL=__UTC_SERVER_URL__
+
+# --- 类3：UTC 身份绑定（G4 既有绑定：经销商 ↔ utc-server 经销商账号/登录信息）---
+# ★ 开通时按该经销商在 UTC 的既有绑定取证后填入；不得搬用他实例或测试值。
+AGENTMP_UTC_AGENT_ID=__UTC_AGENT_ID__
+AGENTMP_UTC_AGENT_NAME=agentmp-level1
+AGENTMP_UTC_AGENT_FLOW_ID=__UTC_AGENT_FLOW_ID__
+AGENTMP_UTC_TRANSFER_ACCOUNT_ID=0
+AGENTMP_UTC_TRANSFER_ACCOUNT_NAME=agentmp-cmp
+AGENTMP_UNICOM_KUAIFU_AGENT_USER_ID=__KUAIFU_AGENT_USER_ID__
+AGENTMP_UNICOM_KUAIFU_AGENT_USERNAME=agentmp-level1
+
+# --- 类4：公众号（每实例自身服务号；L2 回调与网页授权域名必须为本实例）---
+AGENTMP_WECHAT_MP_APP_ID=MASKED
+AGENTMP_WECHAT_MP_APP_SECRET=MASKED
+AGENTMP_WECHAT_MP_API_URL=https://api.weixin.qq.com/
+AGENTMP_WECHAT_MP_MEDIA_URL=https://api.weixin.qq.com/cgi-bin/media/get?access_token={access_token}&media_id={media_id}
+AGENTMP_WECHAT_MP_QRCODE_URL=https://mp.weixin.qq.com/cgi-bin/showqrcode?ticket={ticket}
+AGENTMP_WECHAT_MP_OAUTH_URL="https://open.weixin.qq.com/connect/oauth2/authorize?appid={appid}&redirect_uri={redirect_uri}&response_type=code&scope={scope}&state={state}&connect_redirect=1#wechat_redirect"
+AGENTMP_WECHAT_MP_OAUTH_REDIRECT=https://__SITE_DOMAIN__/api/web/wechat/mp/oauth/callback
+
+# --- 类5：微信支付（每实例自身商户号）---
+AGENTMP_WXPAY_APP_ID=MASKED
+AGENTMP_WXPAY_MCH_ID=MASKED
+AGENTMP_WXPAY_API_SECRET=MASKED
+AGENTMP_WXPAY_NOTIFY_URL=https://__SITE_DOMAIN__/api/web/pay/notify/wx
+AGENTMP_WXPAY_CERT=./etc/apiclient_cert.p12
+AGENTMP_WXPAY_API_URL=https://api.mch.weixin.qq.com
+
+# --- 类6：Redis（compose 服务名；同机多实例属 G2 二期，须参数化 namespace）---
+AGENTMP_REDIS_HOST=redis
+AGENTMP_REDIS_PORT=6379
+AGENTMP_REDIS_DB=0
+
+# --- 类7：端口（仅绑 127.0.0.1，由 compose ports 控制；端口须在 T1/开通清单登记）---
+AGENTMP_SERVER_PORT=__BACKEND_PORT__
+
+# --- 补充A：快付 SDK（凭据运行期零消费；APP_USER_ID/USERNAME 属类3须取证真值）---
+AGENTMP_UNICOM_KUAIFU_URL=http://127.0.0.1:10106
+AGENTMP_UNICOM_KUAIFU_APPID=MASKED
+AGENTMP_UNICOM_KUAIFU_APPSECRET=MASKED
+AGENTMP_UNICOM_KUAIFU_TRANSFER_USER=agentmp-cmp
+AGENTMP_UNICOM_KUAIFU_DATA_POOL_ID=0
+AGENTMP_UNICOM_KUAIFU_ADMIN_USERNAME=agentmp-admin
+AGENTMP_UNICOM_KUAIFU_ADMIN_PWD=MASKED
+AGENTMP_UNICOM_KUAIFU_CAPTCHA_PATH=./var/tmp/captch.jpg
+
+# --- 补充B：SMZ 物联卡平台（占位维持）---
+AGENTMP_SMZ_APPID=MASKED
+AGENTMP_SMZ_APPSECRET=MASKED
+AGENTMP_SMZ_API_URL=https://smz.cuiot.cn
+
+# --- 补充C：Captcha（登录链路零消费）---
+AGENTMP_CAPTCHA_URL=http://127.0.0.1/create.json
+AGENTMP_CAPTCHA_USER=MASKED
+AGENTMP_CAPTCHA_PWD=MASKED
+
+# --- 补充D：卡费/头像（头像 URL 用本实例域名）---
+AGENTMP_CARD_FEE=9.9
+AGENTMP_AVATAR_PATH=./var/tmp/
+AGENTMP_AVATAR_URL_SUFFIX=https://__SITE_DOMAIN__/image/
+AGENTMP_AVATAR_DEFAULT=https://__SITE_DOMAIN__/image/agent.jpg
+
+# --- 补充E：充值结算系数（业务默认）---
+AGENTMP_UTC_RECHARGE_DEDUCT_RATIO=0.04
+
+# --- 补充F：层级判据（结构性）---
+AGENTMP_TOP_LEVEL=1
+AGENTMP_MAX_LEVEL=3
+
+# --- 补充G：预划拨两系数＋N4 token（空默认 fail-closed；开通时按本实例取证注入）---
+AGENTMP_UTC_AGENT_FLOW_COEFFICIENT=__UTC_AGENT_FLOW_COEFFICIENT__
+AGENTMP_UTC_AGENT_FLOW_RECHARGE_MIN=__UTC_AGENT_FLOW_RECHARGE_MIN__
+AGENTMP_UTC_OPENAPI_TOKEN=__UTC_OPENAPI_TOKEN__

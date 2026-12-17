@@ -1,0 +1,31 @@
+# templates/instance/docker-compose.yml.tmpl — 新实例 agent-mp 后端 compose 模板（G1 2026-12-17）
+# 蓝本：G5 实测 compose（变更留痕/20261119-G5G6首次部署方案/00-部署方案-v1.1-已裁.md 与 G5 证据）
+# 落机位置：/data/apps/agent-mp/docker-compose.yml（权限 600）
+#
+# ★ 使用前必须对照 G5 实测 compose 逐项复核（本件为骨架，不得未核直接照抄落机）：
+#   ① 生产化四改之 1：去掉 mysql 服务与 depends_on（库为外置 DBA 库）
+#   ② 生产化四改之 2：app 端口只绑回环 127.0.0.1:__BACKEND_PORT__:7013（禁 0.0.0.0）
+#   ③ 生产化四改之 3：redis appendonly yes ＋ maxmemory=128mb
+#   ④ 生产化四改之 4：支付证书挂载放行（./etc:/app/etc:ro，p12 机内 600 不入 git）
+# ★ 容器名带实例 ID 防同机多实例冲突；现有 xhc 实例沿用历史固定名
+#   agentmp-app / agentmp-redis（属历史实机形态，禁改）。
+# ★ 同机多实例 redis namespace 参数化属 G2 二期；本期默认一实例独占机。
+services:
+  app:
+    build: .
+    image: unicard-agent-mp:1.0.0
+    container_name: __INSTANCE_ID__-agentmp-app
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      - "127.0.0.1:__BACKEND_PORT__:7013"
+    volumes:
+      - ./etc:/app/etc:ro
+  redis:
+    image: redis:6.2
+    container_name: __INSTANCE_ID__-agentmp-redis
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes", "--maxmemory", "128mb", "--maxmemory-policy", "allkeys-lru"]
+    volumes:
+      - ./redis-data:/data

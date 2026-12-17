@@ -1,0 +1,64 @@
+=== 2026-12-17 G1 验证输出（部署仓 utc-unicard-prod-deploy）===
+[命令] cd utc-unicard-prod-deploy && bash deploy/_lib.sh lint all; bash deploy/_lib.sh selftest
+
+== lint all ==
+== lint: xhc/admin-web ==
+[WARN]   IMMUTABLE_FILES 显式为空（允许：由单项字段或 VHOST_SHA 等替代）
+  GAP 条目=7  未采字段=? 项=0  硬错=0
+[OK]   xhc/admin-web 形状通过（GAP 7 条待补采：不阻断 dry-run，阻断 apply）
+== lint: xhc/agent-mp ==
+  GAP 条目=6  未采字段=? 项=0  硬错=0
+[OK]   xhc/agent-mp 形状通过（GAP 6 条待补采：不阻断 dry-run，阻断 apply）
+== lint: xhc/official-web ==
+[WARN]   IMMUTABLE_FILES 显式为空（允许：由单项字段或 VHOST_SHA 等替代）
+  GAP 条目=4  未采字段=? 项=0  硬错=0
+[OK]   xhc/official-web 形状通过（GAP 4 条待补采：不阻断 dry-run，阻断 apply）
+== lint: xhc/threeants ==
+[WARN]   IMMUTABLE_FILES 显式为空（允许：由单项字段或 VHOST_SHA 等替代）
+  GAP 条目=3  未采字段=? 项=0  硬错=0
+[OK]   xhc/threeants 形状通过（GAP 3 条待补采：不阻断 dry-run，阻断 apply）
+== lint: xhc/utc-admin ==
+  GAP 条目=2  未采字段=? 项=0  硬错=0
+[OK]   xhc/utc-admin 形状通过（GAP 2 条待补采：不阻断 dry-run，阻断 apply）
+== lint: xhc/xxl-job-admin ==
+[WARN]   ROLLBACK_FILES 为空（STATUS=BLOCKED，允许）
+[WARN]   STATUS=BLOCKED：无回滚材料：机上 jar_count=1 无任何历史副本；解阻＝SOP-08 §3 建备份后回填 ROLLBACK_FILES 并转 READY
+  GAP 条目=9  未采字段=? 项=0  硬错=0
+[OK]   xhc/xxl-job-admin 形状通过（GAP 9 条待补采：不阻断 dry-run，阻断 apply）
+==============================================
+LINT_RESULT total=6 pass=6 fail=0
+LINT_EXIT=0
+
+== selftest ==
+== selftest：锚校验正控/负控（实例目录） ==
+[OK] 负控 PASS：合法锚 tt/ok 被判通过
+[OK] 正控 PASS：tt/bad_sha 被判不通过
+[OK] 正控 PASS：tt/bad_bytes 被判不通过
+[OK] 正控 PASS：tt/ready_empty 被判不通过
+[OK] 正控 PASS：tt/bad_inst 被判不通过
+[OK] 正控 PASS：旧式无实例目标被拒
+[OK] 正控 PASS：非法实例 ID 被拒
+[OK] 负控 PASS：纯实例目录树 lint_all 通过
+[OK] 正控 PASS：顶层残留 legacy.env 被拒
+== selftest：anchor_load 实例隔离 ==
+[OK] 负控 PASS：anchor_load tt ok 通过
+[OK] 正控 PASS：anchor_load 缺项目被拒
+[OK] 正控 PASS：INSTANCE 目录不一致被拒
+[OK] 正控 PASS：非法实例 ID 被拒
+== selftest：wr_guard 实例授权串 ==
+[OK] 负控 PASS：含实例 ID 授权串通过
+[OK] 正控 PASS：旧式无实例授权串被拒
+[OK] 正控 PASS：跨实例授权串被拒
+[OK] 正控 PASS：缺 INSTANCE 被拒
+[OK] 正控 PASS：未 APPLY=1 被拒
+== selftest：只读通道黑名单正控/负控 ==
+[OK] 正控 PASS：mv 被拒
+[OK] 正控 PASS：systemctl restart 被拒
+[OK] 负控 PASS：只读命令被放行
+== selftest：失败语义（分级退出码 / step / 留证） ==
+[OK] 正控 PASS：fail 退出码=20
+[OK] 正控 PASS：step 失败退出码=30
+[OK] 正控 PASS：step 成功返回 0
+[OK] 正控 PASS：strict 未捕获错误 exit=40 且已留证
+SELFTEST_OK
+SELFTEST_EXIT=0

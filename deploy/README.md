@@ -2,7 +2,7 @@
 
 - 建立：2026-11-23（阶段 A：仅锚文件＋基础设施，**尚无任何项目脚本**）
 - 定位：`sop/` 是人读的权威步骤序列；本目录是它的**机读副本**。两者冲突时以 SOP 为准，
-  但锚值（版本/字节/禁动件指纹）以 `anchors/*.env` 为准——它随每次换包在同一次提交内更新。
+  但锚值（版本/字节/禁动件指纹）以 `anchors/<实例>/<项目>.env` 为准——它随每次换包在同一次提交内更新。
 - ★ 不追求"通用化"：每个项目一套脚本、一套判据，互不继承。
   `_lib.sh` 只共享四类基础设施，**不含任何项目业务步骤**。
 
@@ -11,14 +11,17 @@
 ## 1. 目录
 
 ```
-anchors/00-worktree归属表.md      一个 worktree = 一个项目 = 一个锚（防按仓名混为一谈）
-anchors/<project>.env        每项目一份：锚 + 坐标 + 禁动件 + 判据 + GAP
-deploy/_lib.sh               基础设施：锚解析/lint/selftest/只读 ssh/写闸门/证据目录
-deploy/<project>-<gx>.sh     项目脚本（阶段 B 起逐个落地；与 SOP 章节号一一对应）
-变更留痕/<日期>-<GX>-<项目>/  脚本产出的证据目录（由 evi_new 创建）
+anchors/00-实例总表.md        实例总表（T1）：实例 ID / 经销商 / 状态 / 域名 / L2 回调 / G4 绑定
+anchors/00-worktree归属表.md   一个 worktree = 一个项目 = 一个锚（防按仓名混为一谈）
+anchors/<实例>/<项目>.env      每实例每项目一份：锚 + 坐标 + 禁动件 + 判据 + GAP（INSTANCE＝目录名）
+templates/instance/           新实例模板五件（锚 / backend-env / nginx / compose / Dockerfile）
+deploy/_lib.sh                基础设施：锚解析/lint/selftest/只读 ssh/写闸门/证据目录
+deploy/<project>-<gx>.sh      项目脚本（阶段 B 起逐个落地；与 SOP 章节号一一对应）
+变更留痕/<日期>-<GX>-<项目>/   脚本产出的证据目录（由 evi_new 创建）
 ```
 
-已建锚（6 份，截至 2026-11-23）：`utc-admin(G1)` `admin-web(G2)` `threeants(G3)` `official-web(G4)` `agent-mp(G5-G7)` `xxl-job-admin(G8·BLOCKED)`。
+已建锚（6 份，均在实例 `anchors/xhc/` 下，2026-12-17 G1 迁移）：`utc-admin(G1)` `admin-web(G2)` `threeants(G3)` `official-web(G4)` `agent-mp(G5-G7)` `xxl-job-admin(G8·BLOCKED)`。
+实例规则：一经销商一实例（ID 由主管分配、先登记 T1 后建锚、不可改名复用）；锚内 `INSTANCE=` 必须等于目录名；顶层残留 `anchors/*.env` 会被 `lint all` 判失败；新实例开通见 `sop/SOP-09`，下线/换机移交见 `sop/SOP-10`。
 
 ★ 两处易误读：
 - `agent-mp` 的 `MODE=static-dist-swap` **只覆盖前端 dist**；后端 jar 由 G5 首次部署，尚无独立 SOP，且其 `PROBE=none`。
@@ -31,7 +34,7 @@ deploy/<project>-<gx>.sh     项目脚本（阶段 B 起逐个落地；与 SOP �
 | 机制 | 做法 | 拦住的错误 |
 |---|---|---|
 | 默认 dry-run | 不加 `APPLY=1` 只打印"将要执行什么 + 当前锚 vs 期望锚"，一行不写 | 误在未核锚的情况下动手 |
-| 授权串 | 写阶段要求 `APPLY=1 CONFIRM=<GROUP>-<phase>-<YYYYMMDD>` | 授权跨次复用、靠记性守纪律 |
+| 授权串 | 写阶段要求 `APPLY=1 CONFIRM=<GROUP>-<INSTANCE>-<phase>-<YYYYMMDD>` | 授权跨次/跨实例复用、靠记性守纪律 |
 | 只读通道 | `ro_ssh` 固定 `-n -o BatchMode=yes`，并对 `mv/rm/cp/chmod/chown/systemctl restart/nginx -s/docker run/sed -i/>` 黑名单拦截 | 脚本写错时误写生产；ssh 吞后续脚本行 |
 | 禁动守卫 | 换包前后对 `IMMUTABLE_FILES` 与 `UNIT_SHA`/`VHOST_SHA` 各采一次 sha，逐字比对 | "光说没改"——没改要有哈希证明 |
 
@@ -42,6 +45,8 @@ deploy/<project>-<gx>.sh     项目脚本（阶段 B 起逐个落地；与 SOP �
 
 | 字段 | 含义 | 谁维护 |
 |---|---|---|
+| `INSTANCE` | 实例 ID（`^[a-z][a-z0-9-]{1,15}$`），**必须等于锚所在目录名**（lint 强制）；新实例先登记 T1 再建锚 | 开通时写定，不可改名/复用 |
+| `DEALER`/`INSTANCE_STATUS`/`SITE_DOMAIN`/`OAUTH_REDIRECT_URI` | 经销商名／实例状态（开通中·现役·已下线）／本实例站点域名／L2 OAuth 回调（须本实例域名） | 开通时写定，变更同次提交 |
 | `CURRENT_FILES` | **现役**产物锚，precheck 判"无漂移"用 | 每次成功换包后更新 |
 | `ROLLBACK_FILES` | **回滚目标**（上一已验证版本） | 换包时旧 CURRENT 移入 |
 | `IMMUTABLE_FILES` | 禁动件（配置/启动脚本/.env） | 只增不改；改动须另立授权 |
@@ -62,19 +67,20 @@ deploy/<project>-<gx>.sh     项目脚本（阶段 B 起逐个落地；与 SOP �
 ## 4. 使用
 
 ```bash
-bash deploy/_lib.sh lint all        # 锚形状校验（只读）
-bash deploy/_lib.sh selftest        # 正控/负控：证明 lint 与只读黑名单不是瞎的
-bash deploy/_lib.sh show utc-admin  # 打印现役/回滚锚
-bash deploy/_lib.sh evi G1 utc-admin  # 建本次证据目录
+bash deploy/_lib.sh lint all            # 锚形状校验（只读；含拒顶层残留 anchors/*.env）
+bash deploy/_lib.sh lint xhc/utc-admin  # 单锚校验（<实例>/<项目>）
+bash deploy/_lib.sh selftest            # 正控/负控：证明 lint 与只读黑名单不是瞎的
+bash deploy/_lib.sh show xhc/utc-admin  # 打印现役/回滚锚
+bash deploy/_lib.sh evi G1 xhc/utc-admin # 建本次证据目录（目录名把 / 换成 -）
 ```
 
 项目脚本约定：
 
 ```bash
 source "$(dirname "$0")/_lib.sh"
-anchor_load utc-admin          # 加载锚（白名单键）
+anchor_load xhc utc-admin      # 加载锚（<实例> <项目>；白名单键，INSTANCE 须＝目录名）
 # 只读阶段：ro_ssh "$HOST_ALIAS" 'sha256sum ...'
-# 写阶段前：wr_guard precheck|swap|verify|rollback
+# 写阶段前：wr_guard precheck|swap|verify|rollback（授权串 <GROUP>-<INSTANCE>-<phase>-<YYYYMMDD>）
 ```
 
 ## 5. 构建与部署的边界（硬规则）
@@ -117,7 +123,7 @@ anchor_load utc-admin          # 加载锚（白名单键）
 > **更正注记（2026-12-13，REQ-20261207-01 T3-B）**：本节原口径「生产机是唯一可用构建环境，
 > G1/G3 属此列，允许在同一脚本内构建」已过期。定案三证（Hub STATE §37）：
 > ①本 README 开篇自设「两者冲突时以 SOP 为准」；②SOP-01 §2 明写 scp 本地包；
-> ③现役 `e15e256` 即本机 `build.sh prod` 产物（sha256 `d9e026a1…` 与 `anchors/utc-admin.env`
+> ③现役 `e15e256` 即本机 `build.sh prod` 产物（sha256 `d9e026a1…` 与 `anchors/xhc/utc-admin.env`
 > CURRENT 逐字吻合，2026-12-13 T3-A 侦察复采再证）。历史原文保留如下，不删不改：
 >
 > > 仅当**生产机是唯一可用构建环境**时（G1/G3 后端 jar 属此列），允许在同一脚本内构建，但必须：
@@ -156,7 +162,7 @@ anchor_load utc-admin          # 加载锚（白名单键）
 
 ```bash
 source "$(dirname "$0")/_lib.sh"
-anchor_load admin-web
+anchor_load xhc admin-web
 step "$EX_PRE"   "核对现役锚"  -- precheck_anchor
 step "$EX_BACKUP" "备份现役"   -- do_backup
 step "$EX_SWAP"   "原子替换"   -- do_swap
@@ -170,6 +176,7 @@ step "$EX_VERIFY" "判据验证"   -- do_verify
 | 阶段 | 范围 | 状态 |
 |---|---|---|
 | A | 锚文件 6 份 ＋ `_lib.sh`（lint/selftest/ro_ssh/wr_guard/evi） | ✅ 2026-11-23 |
+| A1 | **G1 多经销商实例治理**：锚迁 `anchors/xhc/`、`INSTANCE` 键与白名单、`wr_guard` 授权串含实例 ID、T1 实例总表、`templates/instance/` 五件、SOP-09/10 | ✅ 2026-12-17 |
 | B | G4 official-web 脚本（最安全，先验证骨架） | 待做，需 DP-RO 只读实测 |
 | C | G2 admin-web（同形态，验证"骨架复用、逻辑不共享"边界） | 待做 |
 | D | G1 utc-admin（首个涉及 restart 的项目） | 待做 |

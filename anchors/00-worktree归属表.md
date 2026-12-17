@@ -6,7 +6,8 @@
 > 进而得出「两仓都要先推」的错误结论）。本表是防止该错误复发的唯一入口。
 >
 > ★ **铁律：一个 worktree 对应一个锚，不得一对多、不得多对一。**
-> ★ 本表只登记归属，不代替 `anchors/<project>.env`。锚值以各自 `.env` 为准。
+> ★ 本表只登记归属，不代替 `anchors/<实例>/<项目>.env`。锚值以各自 `.env` 为准。
+> （G1 2026-12-17 起锚改为实例目录；本表各项目均属实例 `xhc`，实例清单见 `anchors/00-实例总表.md`。）
 
 核实命令（三个 worktree 共享同一个 `.git`，任一处执行结果相同）：
 
@@ -21,8 +22,8 @@ git -C <任一 worktree 目录> rev-parse --git-common-dir
 
 | # | worktree 目录 | 分支 | HEAD（11-23） | 部署单元 | 锚文件 | 目标机 / 静态根 |
 |---|---|---|---|---|---|---|
-| **W1** | `hhrgit/unicard-official-nodejs` | `feature/1.2.0-threeants` | `05724b5` | **G4** official-web | `anchors/official-web.env` | threeants `runyd-47-111-157-5` ／ `/usr/local/ryd-unicard/bin/dist` |
-| **W2** | `hhrgit/unicard-agent-mp-nodejs` | `feature/agent-mp` | `7747178` | **G6/G7** agent-mp 前端 | `anchors/agent-mp.env` | `runyd-223-4-12-235` ／ `/data/apps/agent-mp/dist` |
+| **W1** | `hhrgit/unicard-official-nodejs` | `feature/1.2.0-threeants` | `05724b5` | **G4** official-web | `anchors/xhc/official-web.env` | threeants `runyd-47-111-157-5` ／ `/usr/local/ryd-unicard/bin/dist` |
+| **W2** | `hhrgit/unicard-agent-mp-nodejs` | `feature/agent-mp` | `7747178` | **G6/G7** agent-mp 前端 | `anchors/xhc/agent-mp.env` | `runyd-223-4-12-235` ／ `/data/apps/agent-mp/dist` |
 | **W3** | `hhrgit/unicard-nlxq` | `feat/deps-migration` | `869a561` | **无部署单元** | 无 | — |
 
 ### W3 为何不纳入（用户 2026-11-23 裁定：不纳入，只登记说明）
@@ -39,7 +40,7 @@ git -C <任一 worktree 目录> rev-parse --git-common-dir
 
 | 目录 | 分支 | HEAD | 部署单元 | 锚文件 | 目标机 / 静态根 |
 |---|---|---|---|---|---|
-| `utc/utc-admin-web` | `master` | `dcf86e0` | **G2** admin-web | `anchors/admin-web.env` | UTC `runyd-47-96-163-197` ／ `/data/html/ryd-utc-admin/dist` |
+| `utc/utc-admin-web` | `master` | `dcf86e0` | **G2** admin-web | `anchors/xhc/admin-web.env` | UTC `runyd-47-96-163-197` ／ `/data/html/ryd-utc-admin/dist` |
 
 后端三项（`utc/utc-server`→G1、`hhrgit/unicard-java-threeants`→G3、`utc/xxl-job-admin`→G8）不属前端，
 各自锚文件已含源坐标，不在本表重复。
@@ -126,4 +127,4 @@ yarn.lock           | 19957 ++++++++++++++++++++----------------
 1. 新增/删除 worktree → 同一次提交内更新本表。
 2. 锚文件新增 → 必须在本表登记，否则视为未建档。
 3. 本表与 `git worktree list` 实测不一致时，**以实测为准**并立即修表。
-4. 本表只写归属与纪律，**不写锚值**（锚值唯一源＝`anchors/<project>.env`，避免两处日后分叉）。
+4. 本表只写归属与纪律，**不写锚值**（锚值唯一源＝`anchors/<实例>/<项目>.env`，避免两处日后分叉）。

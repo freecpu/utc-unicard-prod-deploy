@@ -1,0 +1,73 @@
+# templates/instance/nginx-agentmp.conf.tmpl — 新实例 agent-mp nginx vhost 模板（G1 2026-12-17）
+# 蓝本：变更留痕/20261119-G5G6首次部署方案/agentmp-g6-20261120.conf（2830 B，xhc 实测）
+# 落机位置：/etc/nginx/sites-available/agentmp.conf（启用后 nginx -t 通过再 reload）
+# 用法：全量替换 __...__ 占位符；若只有 0 或 1 枚 MP_verify 文件，删除对应 location 段。
+# ★ 每实例独立域名与证书；__SITE_APEX__ 为去掉 www. 的主域名（若同用其他别名请按 T1 登记）。
+# ============================================================
+server {
+    listen 80;
+    server_name www.__SITE_APEX__ __SITE_APEX__;
+
+    location = /__MP_VERIFY_FILE_1__ {
+        alias /data/apps/agent-mp/__MP_VERIFY_FILE_1__;
+        default_type text/plain;
+    }
+    location = /__MP_VERIFY_FILE_2__ {
+        alias /data/apps/agent-mp/__MP_VERIFY_FILE_2__;
+        default_type text/plain;
+    }
+    location / {
+        return 301 https://$host$request_uri;
+    }
+}
+
+server {
+    listen 443 ssl;
+    server_name www.__SITE_APEX__ __SITE_APEX__;
+    ssl_certificate     /data/ssl/__SSL_CERT_NAME__.pem;
+    ssl_certificate_key /data/ssl/__SSL_CERT_NAME__.key;
+
+    root /data/apps/agent-mp/dist;
+    index index.html;
+
+    add_header X-Frame-Options "SAMEORIGIN" always;
+    add_header X-Content-Type-Options "nosniff" always;
+
+    # 微信 MP 校验（精确 location 优先于正则；HTTPS 侧同承接）
+    location = /__MP_VERIFY_FILE_1__ {
+        alias /data/apps/agent-mp/__MP_VERIFY_FILE_1__;
+        default_type text/plain;
+    }
+    location = /__MP_VERIFY_FILE_2__ {
+        alias /data/apps/agent-mp/__MP_VERIFY_FILE_2__;
+        default_type text/plain;
+    }
+
+    # 点文件一律拒绝（.env 不在 dist 内，防御性兜底）
+    location ~ /\. {
+        return 404;
+    }
+
+    # API 反向代理 → 本实例 agent-mp 后端（仅回环；端口须与 T1/backend-env.tmpl 一致）
+    location /api/ {
+        proxy_pass http://127.0.0.1:__BACKEND_PORT__;
+        proxy_set_header Host              $host;
+        proxy_set_header X-Real-IP         $remote_addr;
+        proxy_set_header X-Forwarded-For   $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_read_timeout 120s;
+    }
+
+    # SPA 前端（umi hash 路由·index.html 兜底）
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+
+    # 静态资源缓存（location 内 add_header 会覆盖 server 级，安全头须重申）
+    location ~* \.(js|css|png|jpg|jpeg|gif|ico|svg|woff|woff2|ttf)$ {
+        expires 7d;
+        add_header Cache-Control "public, immutable";
+        add_header X-Frame-Options "SAMEORIGIN" always;
+        add_header X-Content-Type-Options "nosniff" always;
+    }
+}

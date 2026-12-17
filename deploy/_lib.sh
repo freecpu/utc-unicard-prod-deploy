@@ -3,25 +3,28 @@
 # deploy/_lib.sh — 部署脚本公共基础设施（★ 不含任何项目业务步骤）
 #
 # 这里只提供四类能力：
-#   1) 锚文件读取与形状校验（anchors/*.env）
+#   1) 锚文件读取与形状校验（anchors/<实例>/<项目>.env；2026-12-17 G1 起按实例目录）
 #   2) 只读 ssh 通道 ro_ssh（内置写动作黑名单 + 强制 -n）
-#   3) 写动作闸门 wr_guard（APPLY=1 + 按动作授权串）
-#   4) 证据目录 evi_new（变更留痕/<日期>-<GROUP>-<project>/）
+#   3) 写动作闸门 wr_guard（APPLY=1 + 按实例+动作授权串 <GROUP>-<INSTANCE>-<phase>-<YYYYMMDD>）
+#   4) 证据目录 evi_new（变更留痕/<日期>-<GROUP>-<实例>-<项目>/）
 #
 # 设计取舍：
-#   ★ anchors/*.env 一律「逐行解析」，绝不 source。
+#   ★ anchors/<实例>/<项目>.env 一律「逐行解析」，绝不 source。
 #     原因：值里存在 <date>、含空格的 GAP= 行、-Dkey=value 这类内容，
 #     source 会被 shell 当成重定向符／命令分隔，轻则变量被截断，重则执行意外命令。
+#   ★ 实例隔离：一个经销商实例 = 一个锚目录 anchors/<实例>/；锚内 INSTANCE 必须与目录名一致。
+#     授权串必须含实例 ID，防止拿甲实例的授权串写到乙实例。
 #   ★ ssh 一律 -n：脚本经管道传入时（tr -d '\r' < x.sh | bash），
 #     首次 ssh 会吞掉后续脚本行，表现为「备份后静默中断、后续步骤未执行」。
 #   ★ 只读与写动作分两个函数：ro_ssh 带黑名单，写动作必须过 wr_guard。
 #     这样即使脚本写错，也不可能在没有授权串时写到生产。
 #
 # 用法：
-#   bash deploy/_lib.sh lint [project|all]      # 锚形状校验（只读）
-#   bash deploy/_lib.sh show <project>          # 打印锚（脱敏：本仓锚无凭据）
-#   bash deploy/_lib.sh evi <GROUP> <project>   # 建本次证据目录
-#   source deploy/_lib.sh                       # 在项目脚本里复用函数
+#   bash deploy/_lib.sh lint [<实例>/<项目>|all]  # 锚形状校验（只读）
+#   bash deploy/_lib.sh show <实例>/<项目>        # 打印锚（脱敏：本仓锚无凭据）
+#   bash deploy/_lib.sh evi <GROUP> <实例>/<项目> # 建本次证据目录
+#   source deploy/_lib.sh                         # 在项目脚本里复用函数
+#   anchor_load <实例> <项目>                     # 加载锚（导出 INSTANCE 与白名单键）
 # ============================================================================
 set -uo pipefail
 
@@ -110,18 +113,28 @@ anchor_present() {
 }
 
 # 把白名单键导出为 shell 变量（供项目脚本使用）
+# 2026-12-17 G1：锚改为按实例目录 anchors/<实例>/<项目>.env，须传 <实例> <项目>，
+# 并导出 INSTANCE（wr_guard 授权串以它为命名空间）。
+INSTANCE_RE='^[a-z][a-z0-9-]{1,15}$'
+instance_ok() { printf '%s' "${1:-}" | grep -Eq "$INSTANCE_RE"; }
+
 anchor_load() {
-  local p="${1:-}" f k v line
-  [ -n "$p" ] || die "anchor_load 需要项目名"
-  f="$ANCHOR_DIR/$p.env"
+  local inst="${1:-}" proj="${2:-}" f k v line
+  [ -n "$inst" ] && [ -n "$proj" ] || die "anchor_load 需要 <实例> <项目>（如：anchor_load xhc agent-mp）"
+  instance_ok "$inst" || die "anchor_load 实例 ID 非法：$inst（须匹配 $INSTANCE_RE）"
+  f="$ANCHOR_DIR/$inst/$proj.env"
   [ -f "$f" ] || die "锚文件不存在：$f"
+  INSTANCE="$inst"
+  export INSTANCE
   while IFS= read -r line; do
     case "$line" in ''|\#*) continue ;; esac
     k="${line%%=*}"
     v="${line#*=}"
     v="${v#\"}"; v="${v%\"}"
     # 2026-11-23 新增键：G2 只读实测补齐项 + 候选锚 + 构建口径
+    # 2026-12-17 G1 新增键：实例目录（INSTANCE/DEALER/INSTANCE_STATUS/SITE_DOMAIN/OAUTH_REDIRECT_URI）
     case "$k" in
+      INSTANCE|DEALER|INSTANCE_STATUS|SITE_DOMAIN|OAUTH_REDIRECT_URI|\
       PROJECT|GROUP|SOP|MODE|HOST_ALIAS|HOST_ROLE|STATUS|DEPLOY_ROOT|PRIMARY_FILE|\
 UNIT|UNIT_FILE|UNIT_SHA|UNIT_BYTES|PORT|RESTART|BACKUP_DIR|BACKUP_NAMING|\
 PROBE|LOG_FILE|VHOST_FILE|VHOST_SHA|CURRENT_FILES|ROLLBACK_FILES|IMMUTABLE_FILES|\
@@ -135,13 +148,15 @@ CANDIDATE_DIFF|REPRO_PROOF|CANDIDATE_DELIVERY_VERIFIED|CANDIDATE_TESTENV_VERIFIE
         export "$k=$v" ;;
     esac
   done < "$f"
+  [ "$(anchor_present "$f" INSTANCE)" = "1" ] || die "锚缺少 INSTANCE 键：$f"
+  [ "${INSTANCE:-}" = "$inst" ] || die "锚内 INSTANCE（${INSTANCE:-空}）与目录实例 $inst 不一致：$f"
 }
 
 # ---------------------------------------------------------------------------
 # 2) 锚形状校验
 # ---------------------------------------------------------------------------
 SHA_RE='^[0-9a-f]{64}$'
-REQUIRED_KEYS='PROJECT GROUP SOP MODE HOST_ALIAS STATUS DEPLOY_ROOT PRIMARY_FILE CURRENT_FILES ROLLBACK_FILES IMMUTABLE_FILES RESTART PROBE JUDGE_REQUIRED'
+REQUIRED_KEYS='INSTANCE PROJECT GROUP SOP MODE HOST_ALIAS STATUS DEPLOY_ROOT PRIMARY_FILE CURRENT_FILES ROLLBACK_FILES IMMUTABLE_FILES RESTART PROBE JUDGE_REQUIRED'
 
 # 三元组字段：空格分隔的 name=sha:bytes；bytes 可为 ? （=未采，计 GAP）
 check_triples() {
@@ -165,13 +180,24 @@ check_triples() {
 }
 
 lint_one() {
-  local p="${1:-}" f k v status gap=0 bad=0 n n_unset
-  [ -n "$p" ] || die "lint 需要项目名或 all"
-  f="$ANCHOR_DIR/$p.env"
-  [ -f "$f" ] || { err "$p：锚文件不存在 $f"; return 1; }
+  local ref="${1:-}" inst="" proj="" f k v status gap=0 bad=0 n n_unset
+  case "$ref" in
+    */*) inst="${ref%%/*}"; proj="${ref#*/}" ;;
+    *) die "lint 目标须为 <实例>/<项目>（如 xhc/agent-mp）或 all" ;;
+  esac
+  [ -n "$inst" ] && [ -n "$proj" ] || die "lint 目标须为 <实例>/<项目>（如 xhc/agent-mp）"
+  instance_ok "$inst" || { err "$ref：实例 ID 非法（须匹配 $INSTANCE_RE）"; return 1; }
+  f="$ANCHOR_DIR/$inst/$proj.env"
+  [ -f "$f" ] || { err "$ref：锚文件不存在 $f"; return 1; }
   status="$(anchor_val "$f" STATUS)"
 
-  log "== lint: $p =="
+  log "== lint: $ref =="
+  # 实例目录约束：锚内 INSTANCE 必须存在且与目录名一致
+  if [ "$(anchor_present "$f" INSTANCE)" = "0" ]; then
+    err "  INSTANCE 键缺失（不得无实例归档）"; bad=$((bad+1))
+  elif [ "$(anchor_val "$f" INSTANCE)" != "$inst" ]; then
+    err "  INSTANCE=$(anchor_val "$f" INSTANCE) 与目录实例 $inst 不一致"; bad=$((bad+1))
+  fi
   # 必填＝键必须出现在文件里；值允许为空（显式声明无该项，如静态 dist 无禁动文件）
   for k in $REQUIRED_KEYS; do
     if [ "$(anchor_present "$f" "$k")" = "0" ]; then
@@ -208,18 +234,29 @@ lint_one() {
     warn "  STATUS=BLOCKED：$(anchor_val "$f" BLOCKED_REASON)"
   fi
   log "  GAP 条目=$n  未采字段=? 项=$gap  硬错=$bad"
-  if [ "$bad" -eq 0 ]; then ok "  $p 形状通过（GAP $n 条待补采：不阻断 dry-run，阻断 apply）"; else err "  $p 形状不过：$bad 处"; fi
+  if [ "$bad" -eq 0 ]; then ok "  $ref 形状通过（GAP $n 条待补采：不阻断 dry-run，阻断 apply）"; else err "  $ref 形状不过：$bad 处"; fi
   return $bad
 }
 
 lint_all() {
-  local f p total=0 pass=0 fail=0
-  for f in "$ANCHOR_DIR"/*.env; do
-    [ -f "$f" ] || die "anchors/ 下无 .env"
-    p="$(basename "$f" .env)"
+  local f inst proj total=0 pass=0 fail=0 legacy x
+  # 顶层残留的旧式 anchors/<project>.env 一律判失败（强制实例目录）
+  legacy="$(find "$ANCHOR_DIR" -maxdepth 1 -type f -name '*.env' 2>/dev/null)"
+  if [ -n "$legacy" ]; then
+    err "anchors/ 顶层存在未归入实例目录的 .env（G1 起须为 anchors/<实例>/<项目>.env）："
+    while IFS= read -r x; do [ -n "$x" ] && err "  $x"; done <<EOF
+$legacy
+EOF
+    fail=$((fail+1))
+  fi
+  for f in "$ANCHOR_DIR"/*/*.env; do
+    [ -f "$f" ] || continue
+    inst="$(basename "$(dirname "$f")")"
+    proj="$(basename "$f" .env)"
     total=$((total+1))
-    if lint_one "$p"; then pass=$((pass+1)); else fail=$((fail+1)); fi
+    if lint_one "$inst/$proj"; then pass=$((pass+1)); else fail=$((fail+1)); fi
   done
+  if [ "$total" -eq 0 ]; then err "anchors/<实例>/ 下无 .env"; fail=$((fail+1)); fi
   log "=============================================="
   log "LINT_RESULT total=$total pass=$pass fail=$fail"
   [ "$fail" -eq 0 ] || return 1
@@ -252,22 +289,25 @@ ro_ssh() {
 # ---------------------------------------------------------------------------
 # 4) 写动作闸门 + 证据目录
 # ---------------------------------------------------------------------------
-# 写阶段必须同时满足：APPLY=1 且 CONFIRM=<GROUP>-<phase>-<YYYYMMDD>
-# 授权串与当次动作/日期绑定，无法跨次复用，替代「靠记性守纪律」。
+# 写阶段必须同时满足：APPLY=1 且 CONFIRM=<GROUP>-<INSTANCE>-<phase>-<YYYYMMDD>
+# 2026-12-17 G1：授权串加入实例 ID（须先 anchor_load 导出 INSTANCE），
+# 防止拿甲实例的授权串写到乙实例；授权串与当次实例/动作/日期绑定，不可跨次复用。
 WR_REQUIRED_ENV='APPLY CONFIRM'
 
 wr_guard() {
   local phase="${1:-}" want
-  [ -n "${GROUP:-}" ] || die "wr_guard 前必须先 anchor_load <project>"
+  [ -n "${GROUP:-}" ] || die "wr_guard 前必须先 anchor_load <实例> <项目>"
+  [ -n "${INSTANCE:-}" ] || die "wr_guard 前必须先 anchor_load <实例> <项目>（缺 INSTANCE）"
   [ "${APPLY:-0}" = "1" ] || die "默认只读：未设 APPLY=1，不执行任何写动作（先跑 dry-run）"
-  want="${GROUP}-${phase}-${TODAY}"
-  [ "${CONFIRM:-}" = "$want" ] || die "写动作需授权串 CONFIRM=$want（按动作授权，不可复用）"
+  want="${GROUP}-${INSTANCE}-${phase}-${TODAY}"
+  [ "${CONFIRM:-}" = "$want" ] || die "写动作需授权串 CONFIRM=$want（按实例+动作授权，不可复用）"
   ok "写授权通过：$want"
 }
 
 evi_new() {
   local group="${1:-}" project="${2:-}" dir
-  [ -n "$group" ] && [ -n "$project" ] || die "evi_new 需要 GROUP 与 project"
+  [ -n "$group" ] && [ -n "$project" ] || die "evi_new 需要 GROUP 与 <实例>/<项目>"
+  project="${project//\//-}"
   dir="$ROOT/变更留痕/${TODAY}-${group}-${project}"
   [ -e "$dir" ] && dir="${dir}-b"
   mkdir -p "$dir" || die "证据目录创建失败：$dir"
@@ -279,14 +319,17 @@ evi_new() {
 # ---------------------------------------------------------------------------
 _A64='0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef'
 
-_mk_anchor() { # $1=目标文件 $2=模式：ok|bad_sha|bad_bytes|ready_empty
-  local f="$1" mode="$2" sha="$_A64" cur='index.html='"$_A64"':1'
+_mk_anchor() { # $1=目标文件 $2=模式：ok|bad_sha|bad_bytes|ready_empty|bad_inst $3=目录实例（默认 tt）
+  local f="$1" mode="$2" inst="${3:-tt}" sha="$_A64" cur='index.html='"$_A64"':1'
+  local inst_val="$inst"
   case "$mode" in
     bad_sha)     sha='0123456789abcdef0123456789abcdef01234567' ;;
     bad_bytes)   cur='index.html='"$_A64"':xyz' ;;
     ready_empty) cur='' ;;
+    bad_inst)    inst_val='other' ;;
   esac
   cat > "$f" <<EOF
+INSTANCE=$inst_val
 PROJECT=t
 GROUP=GX
 SOP=sop/x.md
@@ -306,24 +349,61 @@ EOF
 }
 
 selftest() {
-  local d rc=0 old_anchor
+  local d rc=0 old_anchor okdir
   d="$(mktemp -d)" || die "mktemp 失败"
   old_anchor="$ANCHOR_DIR"
-  _mk_anchor "$d/ok.env" ok
-  _mk_anchor "$d/bad_sha.env" bad_sha
-  _mk_anchor "$d/bad_bytes.env" bad_bytes
-  _mk_anchor "$d/ready_empty.env" ready_empty
+  mkdir -p "$d/tt"
+  _mk_anchor "$d/tt/ok.env" ok
+  _mk_anchor "$d/tt/bad_sha.env" bad_sha
+  _mk_anchor "$d/tt/bad_bytes.env" bad_bytes
+  _mk_anchor "$d/tt/ready_empty.env" ready_empty
+  _mk_anchor "$d/tt/bad_inst.env" bad_inst
   ANCHOR_DIR="$d"
 
-  log "== selftest：锚校验正控/负控 =="
+  log "== selftest：锚校验正控/负控（实例目录） =="
   # 负控：合法锚必须通过（证明工具不是无脑报错）
-  if lint_one ok >/dev/null 2>&1; then ok "负控 PASS：合法锚被判通过"; else err "负控 FAIL：合法锚被误判"; rc=1; fi
-  # 正控 1~3：三类形状错误必须各自被判不通过
+  if lint_one tt/ok >/dev/null 2>&1; then ok "负控 PASS：合法锚 tt/ok 被判通过"; else err "负控 FAIL：合法锚被误判"; rc=1; fi
+  # 正控 1~4：形状错误与实例不一致必须各自被判不通过
   local n
-  for n in bad_sha bad_bytes ready_empty; do
-    if lint_one "$n" >/dev/null 2>&1; then err "正控 FAIL：$n 未被检出（工具瞎了）"; rc=1
-    else ok "正控 PASS：$n 被判不通过"; fi
+  for n in bad_sha bad_bytes ready_empty bad_inst; do
+    if lint_one "tt/$n" >/dev/null 2>&1; then err "正控 FAIL：tt/$n 未被检出（工具瞎了）"; rc=1
+    else ok "正控 PASS：tt/$n 被判不通过"; fi
   done
+  # 正控 5：旧式单参数 lint 目标必须被拒（不得绕过实例目录）
+  if ( lint_one ok ) >/dev/null 2>&1; then err "正控 FAIL：旧式无实例目标 ok 未被拒"; rc=1; else ok "正控 PASS：旧式无实例目标被拒"; fi
+  # 正控 6：目录实例 ID 非法须被拒
+  if ( lint_one "BAD/ok" ) >/dev/null 2>&1; then err "正控 FAIL：非法实例 ID 未被拒"; rc=1; else ok "正控 PASS：非法实例 ID 被拒"; fi
+  # 负控 + 正控 7：纯实例目录树 lint_all 通过；顶层残留旧式 .env 须被拒
+  okdir="$(mktemp -d)"
+  mkdir -p "$okdir/tt"
+  _mk_anchor "$okdir/tt/ok.env" ok
+  if ( ANCHOR_DIR="$okdir"; lint_all ) >/dev/null 2>&1; then ok "负控 PASS：纯实例目录树 lint_all 通过"; else err "负控 FAIL：合法实例目录树 lint_all 失败"; rc=1; fi
+  _mk_anchor "$okdir/legacy.env" ok
+  if ( ANCHOR_DIR="$okdir"; lint_all ) >/dev/null 2>&1; then err "正控 FAIL：顶层残留 legacy.env 未被 lint_all 检出"; rc=1; else ok "正控 PASS：顶层残留 legacy.env 被拒"; fi
+  rm -rf "$okdir"
+
+  log "== selftest：anchor_load 实例隔离 =="
+  if ( anchor_load tt ok ) >/dev/null 2>&1; then ok "负控 PASS：anchor_load tt ok 通过"; else err "负控 FAIL：anchor_load tt ok 失败"; rc=1; fi
+  if ( anchor_load tt ) >/dev/null 2>&1; then err "正控 FAIL：anchor_load 缺项目未拒"; rc=1; else ok "正控 PASS：anchor_load 缺项目被拒"; fi
+  if ( anchor_load tt bad_inst ) >/dev/null 2>&1; then err "正控 FAIL：INSTANCE 与目录不一致未被拒"; rc=1; else ok "正控 PASS：INSTANCE 目录不一致被拒"; fi
+  if ( anchor_load BAD ok ) >/dev/null 2>&1; then err "正控 FAIL：非法实例 ID 未被拒"; rc=1; else ok "正控 PASS：非法实例 ID 被拒"; fi
+
+  log "== selftest：wr_guard 实例授权串 =="
+  if ( GROUP=GX INSTANCE=tt APPLY=1 CONFIRM="GX-tt-swap-$TODAY" wr_guard swap ) >/dev/null 2>&1; then
+    ok "负控 PASS：含实例 ID 授权串通过"
+  else err "负控 FAIL：含实例 ID 授权串被误拒"; rc=1; fi
+  if ( GROUP=GX INSTANCE=tt APPLY=1 CONFIRM="GX-swap-$TODAY" wr_guard swap ) >/dev/null 2>&1; then
+    err "正控 FAIL：旧式无实例授权串未被拒"; rc=1
+  else ok "正控 PASS：旧式无实例授权串被拒"; fi
+  if ( GROUP=GX INSTANCE=tt APPLY=1 CONFIRM="GX-other-swap-$TODAY" wr_guard swap ) >/dev/null 2>&1; then
+    err "正控 FAIL：跨实例授权串未被拒"; rc=1
+  else ok "正控 PASS：跨实例授权串被拒"; fi
+  if ( GROUP=GX INSTANCE= APPLY=1 CONFIRM="GX--swap-$TODAY" wr_guard swap ) >/dev/null 2>&1; then
+    err "正控 FAIL：缺 INSTANCE 未被拒"; rc=1
+  else ok "正控 PASS：缺 INSTANCE 被拒"; fi
+  if ( GROUP=GX INSTANCE=tt CONFIRM="GX-tt-swap-$TODAY" wr_guard swap ) >/dev/null 2>&1; then
+    err "正控 FAIL：未 APPLY=1 未被拒"; rc=1
+  else ok "正控 PASS：未 APPLY=1 被拒"; fi
 
   log "== selftest：只读通道黑名单正控/负控 =="
   # 正控 4~5：写动作必须被拦
@@ -370,11 +450,15 @@ selftest() {
 # CLI
 # ---------------------------------------------------------------------------
 main() {
-  local sub="${1:-}"
+  local sub="${1:-}" ref inst proj
   case "$sub" in
     lint)  shift; if [ "${1:-all}" = "all" ]; then lint_all; else lint_one "${1:-}"; fi ;;
     selftest) selftest ;;
-    show)  shift; anchor_load "${1:-}"; anchor_val "$ANCHOR_DIR/${1}.env" CURRENT_FILES; anchor_val "$ANCHOR_DIR/${1}.env" ROLLBACK_FILES ;;
+    show)  shift; ref="${1:-}"
+           case "$ref" in */*) inst="${ref%%/*}"; proj="${ref#*/}" ;; *) die "show 需要 <实例>/<项目>（如 xhc/agent-mp）" ;; esac
+           anchor_load "$inst" "$proj"
+           anchor_val "$ANCHOR_DIR/$inst/$proj.env" CURRENT_FILES
+           anchor_val "$ANCHOR_DIR/$inst/$proj.env" ROLLBACK_FILES ;;
     evi)   shift; evi_new "${1:-}" "${2:-}" ;;
     "")    sed -n '2,30p' "$0" ;;
     *)     die "未知子命令：$sub（可用 lint|selftest|show|evi）" ;;

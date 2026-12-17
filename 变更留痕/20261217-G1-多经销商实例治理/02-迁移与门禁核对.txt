@@ -1,0 +1,54 @@
+=== 2026-12-17 G1 迁移与门禁核对（部署仓 utc-unicard-prod-deploy）===
+
+== 1. 锚迁移（index 暂存态；agent-mp 工作树 pending 段不触）==
+[命令] git diff --cached --stat
+ anchors/{ => xhc}/admin-web.env     | 3 ++-
+ anchors/{ => xhc}/agent-mp.env      | 3 ++-
+ anchors/{ => xhc}/official-web.env  | 3 ++-
+ anchors/{ => xhc}/threeants.env     | 3 ++-
+ anchors/{ => xhc}/utc-admin.env     | 5 +++--
+ anchors/{ => xhc}/xxl-job-admin.env | 5 +++--
+ 6 files changed, 14 insertions(+), 8 deletions(-)
+
+- agent-mp.env 暂存内容＝HEAD 原文＋头部路径改 anchors/xhc/agent-mp.env＋INSTANCE=xhc（blob 09e1b2db0a2313875482b68a1cd18ab87c0a03cf）；
+  既有未提交 REQ-20261127-01 后端段保留在工作树未暂存（git status 呈 RM）。
+
+== 2. 关键产物 sha256 ==
+43f2b4b7dd1858276f7e4ad372a4bdf57e90b61fe4a0cc3bf5c5b968fc393d69  deploy/_lib.sh
+c8bd950a235aaf618131b62ff95b97517ad1991b4759ab1931b7a5d5da2eb0e7  anchors/00-实例总表.md
+691a2e48eb84fa3a17874afd866c1560137d102f3cebcc8aa21a58de8ccb33fc  templates/instance/anchor-agent-mp.env.tmpl
+75cb0a293bac67ab98987ddb7fae1b38e8dae1e888e4d64616368b9a890bb016  templates/instance/backend-env.tmpl
+d7838dca78e0eb38f2217293549896d4acf71557302af55c65786a3003674918  templates/instance/docker-compose.yml.tmpl
+756e1a33d035c8f10b5e75608b46f67626996b8c9d65259e221bcc8ecdf0a97e  templates/instance/Dockerfile.tmpl
+5a9da5af441249d4d345a7c3dad46f1bbe8045167c02321e1ac0f5b0fb0b857f  templates/instance/nginx-agentmp.conf.tmpl
+599db2352a0d4059dec0b1853ad042c01f2bb945bf29ba33168580af5fb6eeda  sop/SOP-09-新实例开通-多经销商.md
+dd0c210f84a51189f2c62428a04376dcf4f73ba9a2a7cefccb1951eba9949251  sop/SOP-10-实例下线与换机移交.md
+18da86b728cbd6cfe416343002947d3df81393f57a042aa114ea0f34ad7eaaa8  anchors/xhc/admin-web.env
+41a7ab9f44c6f6fdaabfbe822dd1916f007935794515833e31124d38a701effb  anchors/xhc/agent-mp.env
+71cec54b62afcf3f9a4dec540a2ba22f47f3f54fac03559560352fd86eda2add  anchors/xhc/official-web.env
+68e083854cd9ded9109b49a72b9b15dafd597081993def5a9d4e888f3c2dba63  anchors/xhc/threeants.env
+2fd2c051e064a3c9b4fc1f8e44f70f140fce3184dbb7c06d164bb9c948be27ac  anchors/xhc/utc-admin.env
+8bc9d3de499099836f0e489e82905d803e967e2c02abcd9fa63ba9a9cce56fd4  anchors/xhc/xxl-job-admin.env
+
+== 3. 凭据门禁 ==
+[命令] bash scripts/audit-tmp-creds.sh selftest
+SELFTEST_OK: 2 组正控（明文 + 编码）+ 3 组负控全部通过，CLEAN / CLEAN_PARTIAL / ACTION_REQUIRED 结论均可信
+
+[命令] AUDIT_DEPTH=99 bash scripts/audit-tmp-creds.sh .
+扫描文件数=248  命中总数=142
+  HARDCODED=7（须处置）  VAR_REF=20  QUOTED=14  REDACTED=18  REGEX_FRAG=82  EMPTY=1
+  UNSCANNABLE=12  结论 ACTION_REQUIRED
+说明：7 处 HARDCODED 全部落在历史既存文件 变更留痕/20261216-REQ-20261216-01-agent-mp前端换包/03-判据-机内路与公网路.txt 与 04-判据-运行期路.txt，
+      命中形态为 key=appid value_len=192/196/212（长句/URL 片段误报，非凭据正文），系上一批次（#28，commit 9472b1d）既有登记；
+      本轮新增/修改文件（_lib.sh、anchors/xhc/*、T1、templates/instance/*、SOP-09/10、README 等）命中新增=0，未改动历史证据。
+
+== 4. PII 门禁 ==
+[命令] powershell -NoProfile -ExecutionPolicy Bypass -File scripts/audit-pii.ps1 -Path <仓根>
+TOTAL=253  SCANNED=252  SELF_SKIPPED=1  UNSCANNABLE=0
+SYNTHETIC=10  EVIDENCE_COPY=0  REDACTED=3  REAL=7
+结论 PII_FOUND: REAL=7 —— 全部落于历史既存文件（指纹台账.md:1000-1001、20261118-R0R1R2…、20261123-G2…、20261202-G9…），
+     与上一批次基线一致；本轮新增/修改文件 REAL 命中新增=0。
+
+== 5. 证据与索引计数 ==
+变更留痕目录数：28 → 29（新增 20261217-G1-多经销商实例治理）
+变更留痕文件数：187 → 190（本目录 3 件：00/01/02）

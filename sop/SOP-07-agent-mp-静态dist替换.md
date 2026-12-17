@@ -42,7 +42,7 @@
 - 凭据交付件目录：`/data/apps/agent-mp-cred/`（目录 700 / 文件 600，属主 runyd）。
   **这是唯一合法位置；任何凭据文件不得出现在 web root 内。**
 
-### 0.1 现役五件（G7 后；`CURRENT_FILES` 事实源＝`anchors/agent-mp.env`）
+### 0.1 现役五件（G7 后；`CURRENT_FILES` 事实源＝`anchors/xhc/agent-mp.env`）
 
 | 文件 | sha256 | 字节 |
 |---|---|---|
@@ -222,7 +222,7 @@ ssh runyd-223-4-12-235 -n 'cd /data/apps/agent-mp && \
 ```
 
 回滚后 sha 必须 == §0.1 原值（逐字）。失败现场 `dist.failed-<批次>` 保留供归因。
-**回滚后须把实测到的真值回填 `anchors/agent-mp.env`**（`README.md` §3 铁律 4）。
+**回滚后须把实测到的真值回填 `anchors/xhc/agent-mp.env`**（`README.md` §3 铁律 4）。
 
 ---
 
@@ -246,7 +246,7 @@ ssh runyd-223-4-12-235 -n 'cd /data/apps/agent-mp && \
 
 1. 证据归档 `变更留痕/<日期>-G7-<批次>-agent-mp-web/`（或按批次命名），含：前置十项读数、备份坐标与 sha、
    `sha256sum -c` 输出、三路判据原始输出、外部响应头。
-2. `anchors/agent-mp.env`：CURRENT 移入 ROLLBACK、新值写入 CURRENT（**同一提交内**）。
+2. `anchors/xhc/agent-mp.env`：CURRENT 移入 ROLLBACK、新值写入 CURRENT（**同一提交内**）。
 3. `变更留痕/00-索引.md` §1「生产现役速查」同步更新该行。
 4. `dist-staging-*` 清理；`dist.failed-*` 留待归因后按授权清理。
 5. Hub STATE 留痕一行。
