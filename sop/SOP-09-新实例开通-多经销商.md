@@ -58,6 +58,8 @@
 - 端口规划：后端默认回环 `127.0.0.1:7013`（同机多实例须重新分配并在 T1 登记）；nginx 443/80 按本实例域名。
 - 确认 `.env`（600）、`etc/apiclient_cert.p12`（600）、`docker-compose.yml`/`Dockerfile`（600）权限；**凭据只落机内，禁入 git/Hub/文书**。
 
+> **首次实作回填（2026-12-17，mjd2025 环境安装批，Ubuntu 26.04.1 resolute）**：Ubuntu 26.04 源已含与 xhc 一致的 `docker.io 29.1.3-0ubuntu4.1`、`docker-compose-v2 2.40.3+ds1-0ubuntu1`，并可装 `docker-buildx 0.30.1-0ubuntu1`；nginx 为 `1.28.3-2ubuntu1.16`。该机直连 `download.docker.com`/`registry-1.docker.io` 不可达（curl 000），改用 Ubuntu 源＋配置 `/etc/docker/daemon.json` 的 `registry-mirrors`（实测可达：`https://docker.m.daocloud.io`、`https://docker.1ms.run`）后拉取成功；按 digest 拉取 `repo:tag@sha256:...` 后 Docker 列表 TAG 可能显示 `<none>`，须 `docker tag <image-id> <repo>:<tag>` 补绑（两镜像 digest 对齐 xhc：`eclipse-temurin:8-jre=1ddd5cc9…`、`redis:6.2=a08354a6…`）。1.7Gi 内存无 swap 主机在系统层建 1G `/swapfile` 并写入 fstab；`runyd` 需加 `docker` 组并重新登录验证。证据见 `变更留痕/20261217-mjd2025-环境安装批/`、台账 §40。
+
 ### B. 外置 DBA 库
 
 - 本实例独立库与独立应用账号（库名/账号入 T1 或证据引用，口令由受控通道注入 `backend-env`）。

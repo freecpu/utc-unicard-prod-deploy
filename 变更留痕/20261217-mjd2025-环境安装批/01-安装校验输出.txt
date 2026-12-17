@@ -1,0 +1,79 @@
+mjd2025 环境安装批校验输出（2026-12-17，runyd@121.41.96.5）
+============================================================
+
+[一] 安装后实测（ssh 新会话）
+
+== tag pinned images ==
+(sudo docker tag 1ddd5cc9ac1d eclipse-temurin:8-jre; sudo docker tag a08354a6199c redis:6.2)
+
+== versions ==
+Docker version 29.1.3, build 29.1.3-0ubuntu4.1
+Docker Compose version 2.40.3+ds1-0ubuntu1
+nginx version: nginx/1.28.3 (Ubuntu)
+
+== images ==
+REPOSITORY        TAG       DIGEST                                                                    IMAGE ID       CREATED       SIZE
+eclipse-temurin   8-jre     sha256:1ddd5cc9ac1dac409c938e97db3e39553e89355632cd93ef3bd2604c42a2adc2   1ddd5cc9ac1d   4 weeks ago   418MB
+redis             6.2       sha256:a08354a6199cf1008897c893e1a679e6cf7ee803ee9f34a50b991b8200a0e8dc   a08354a6199c   6 weeks ago   154MB
+
+== services ==
+active
+active
+enabled
+enabled
+
+== listeners ==
+LISTEN 0 4096 127.0.0.1:41255 0.0.0.0:*
+LISTEN 0 4096 0.0.0.0:22 0.0.0.0:*
+LISTEN 0 511 0.0.0.0:80 0.0.0.0:*
+LISTEN 0 4096 127.0.0.54:53 0.0.0.0:*
+LISTEN 0 4096 127.0.0.53%lo:53 0.0.0.0:*
+LISTEN 0 4096 127.0.0.1:33581 0.0.0.0:*
+LISTEN 0 4096 [::]:22 [::]:*
+LISTEN 0 511 [::]:80 [::]:*
+
+== dirs ==
+drwxr-xr-x 4 runyd runyd 4096 Dec 17 21:25 /data
+drwxr-xr-x 3 runyd runyd 4096 Dec 17 21:25 /data/apps
+drwxrwxr-x 6 runyd runyd 4096 Dec 17 21:25 /data/apps/agent-mp
+drwxrwxr-x 2 runyd runyd 4096 Dec 17 21:25 /data/apps/agent-mp/dist
+drwxrwxr-x 2 runyd runyd 4096 Dec 17 21:25 /data/apps/agent-mp/etc
+drwxrwxr-x 2 runyd runyd 4096 Dec 17 21:25 /data/apps/agent-mp/redis-data
+drwxrwxr-x 2 runyd runyd 4096 Dec 17 21:25 /data/apps/agent-mp/target
+drwxr-x--- 2 runyd runyd 4096 Dec 17 21:25 /data/ssl
+
+== swap/mem/disk ==
+NAME      TYPE SIZE USED PRIO
+/swapfile file 1024M 0B -1
+( /etc/fstab追加：/swapfile none swap sw 0 0 )
+Mem:  1.7Gi total / 713Mi used / 75Mi free / 1.1Gi buff/cache / 1.0Gi available
+Swap: 1.0Gi total / 0B used / 1.0Gi free
+/dev/vda3 40G 5.0G 33G 14% /
+
+== docker config (/etc/docker/daemon.json) ==
+{
+  "registry-mirrors": [
+    "https://docker.m.daocloud.io",
+    "https://docker.1ms.run"
+  ]
+}
+
+== group (fresh login) ==
+uid=1000(runyd) gid=1000(runyd) groups=1000(runyd),27(sudo),107(docker)
+
+== docker info summary ==
+ServerVersion=29.1.3 Driver=overlayfs DockerRootDir=/var/lib/docker
+RegistryMirrors=[https://docker.m.daocloud.io/ https://docker.1ms.run/]
+
+
+[二] 安装前只读基线摘要
+OS=Ubuntu 26.04.1 LTS (Resolute Raccoon, codename resolute), kernel 7.0.0-44-generic
+CPU=2 vCPU, Mem=1.7Gi total (1.1Gi available, swap 0), disk /=40G used 3.0G avail 35G
+sudo -n = OK; docker/nginx/java/node 未装; git/curl/openssl 已装
+监听仅有 22 + 127.0.0.53/54:53; /data 不存在; ufw inactive
+网络探测：download.docker.com=000(不可达) / registry-1.docker.io=000(不可达) / mirrors.aliyun.com docker-ce=200
+xhc 参照：Docker 29.1.3, Compose 2.40.3；daemon.json registry-mirrors 同为 Docker Hub 代理；
+           eclipse-temurin:8-jre=1ddd5cc9… / redis:6.2=a08354a6…（本实例按同 digest 拉取，校验一致）
+
+[三] 未做事项
+未落 .env / jar / dist / Dockerfile / compose / nginx vhost / 证书；未启动业务容器；未触 xhc 生产机。
