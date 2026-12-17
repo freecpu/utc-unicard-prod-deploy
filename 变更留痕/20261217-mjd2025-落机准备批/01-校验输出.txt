@@ -1,0 +1,65 @@
+mjd2025 落机准备批校验输出（2026-12-17，runyd@121.41.96.5）
+============================================================
+
+[一] 用户输入参数只读核验
+
+== DNS ==
+$ getent hosts www.meijiada.work
+121.41.96.5     www.meijiada.work
+$ getent hosts meijiada.work
+（无输出：apex 当前无 A 记录）
+
+== /data/ssl 目录 ==
+total 40
+drwxr-x--- 2 runyd runyd 4096 Dec 17 22:30 .
+drwxr-xr-x 4 runyd runyd 4096 Dec 17 21:25 ..
+-rw-r--r-- 1 runyd runyd 6618 Dec 17 22:29 1010121594_20261217_cert.zip
+-rw-r--r-- 1 runyd runyd 7441 Dec 17 22:29 29192013_www.meijiada.work_nginx.zip
+-rw-r--r-- 1 runyd runyd 1679 Dec 16 12:06 www.meijiada.work.key
+-rw-r--r-- 1 runyd runyd 8814 Dec 16 12:06 www.meijiada.work.pem
+
+== 证书解析 ==
+subject=CN=www.meijiada.work
+issuer=C=CN, O=WoTrus CA Limited, CN=WoTrus RSA DV SSL CA 2
+notBefore=Dec 16 00:00:00 2026 GMT
+notAfter=Jul  2 23:59:59 2027 GMT
+X509v3 Subject Alternative Name:
+    DNS:www.meijiada.work, DNS:meijiada.work
+
+== 证书与私钥公钥指纹 ==
+f3f757159b75d6e1964846cf401fa1efa789ee510f605062edc5f99a45e2b7e2  -  (cert pubkey)
+f3f757159b75d6e1964846cf401fa1efa789ee510f605062edc5f99a45e2b7e2  -  (key pubkey)
+（一致）
+
+== zip 清单 ==
+29192013_www.meijiada.work_nginx.zip: www.meijiada.work.pem 8814 / www.meijiada.work.key 1679
+1010121594_20261217_cert.zip: apiclient_cert.p12 2830 / apiclient_cert.pem 1586 / apiclient_key.pem 1704 / README_CN.txt 1774
+
+== RDS 连通性（仅 TCP，不登录） ==
+$ getent hosts rm-th8kv82qq699376z6bo.mysql.rds.aliyuncs.com
+121.199.127.88  rm-th8kv82qq699376z6bo.mysql.rds.aliyuncs.com
+$ timeout 5 bash -c 'echo > /dev/tcp/rm-th8kv82qq699376z6bo.mysql.rds.aliyuncs.com/3306'; echo rc=$?
+rc=0
+
+== nginx 现状 ==
+sites-enabled 仅 default（发行版默认站点）；监听 80；443/7013 未监听。
+
+[二] 落机 .env 骨架复核
+
+$ ls -la /data/apps/agent-mp/.env
+-rw------- 1 runyd runyd 5260 Dec 17 22:51 /data/apps/agent-mp/.env
+$ file /data/apps/agent-mp/.env
+Unicode text, UTF-8 text（无 CRLF；CR=0，LF=97）
+$ wc -l -c /data/apps/agent-mp/.env
+97 5260
+$ grep -c "^AGENTMP_" /data/apps/agent-mp/.env
+58
+$ grep -n "meijiada" /data/apps/agent-mp/.env
+43:AGENTMP_WECHAT_MP_OAUTH_REDIRECT=https://www.meijiada.work/api/web/wechat/mp/oauth/callback
+50:AGENTMP_WXPAY_NOTIFY_URL=https://www.meijiada.work/api/web/pay/notify/wx
+84:AGENTMP_AVATAR_URL_SUFFIX=https://www.meijiada.work/image/
+85:AGENTMP_AVATAR_DEFAULT=https://www.meijiada.work/image/agent.jpg
+占位计数：MASKED 13 处；DB 口令占位 REPLACE_WITH_DB_PASSWORD 共 4 处（含注释 1 处、键 3 处）；DB 账号占位 __DBA_APP_USER__ 共 4 处（含注释 1 处、键 3 处）
+
+[三] 未做事项
+未解压 p12；未写 Dockerfile/compose/vhost；未落 jar/dist/MP_verify；未起容器；未建库/表/账号；未动 ssl key 权限；未触 xhc 生产机。
