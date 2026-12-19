@@ -1,0 +1,132 @@
+# 01-终态取证输出.txt（mjd2025 agent-mp，2026-12-17）
+# 说明：仅脱敏/无凭据结果；凭据类值不出现（只含布尔/长度/哈希/计数）。
+
+[nginx]
+vhost=/etc/nginx/sites-available/agentmp.conf
+vhost_sha256=5ecee4180a9dd47e81454e3ae9af971fd6e19235b78ca945f91250705f602472
+vhost_bytes=2559
+nginx_pt_mode=root:root 644
+nginx_test=successful
+nginx_master_pid_before=30486
+nginx_master_pid_after=30486
+mp_verify_file=/data/apps/agent-mp/MP_verify_4R3dtMxN2GXr7FGs.txt
+mp_verify_sha256=85ec92d69454e3820af3e2a36cb0197e62887f69d9733c0bbc696967350fb2d0
+mp_verify_bytes=16
+mp_verify_mode=644 root:root
+mp_verify_http80=200 16B text/plain (Aliyun host side only)
+mp_verify_https443=200 16B text/plain (Aliyun host side only)
+mp_verify_external_http80=403 Server:Beaver 640B Non-compliance ICP Filing (2026-12-18 external network)
+mp_verify_external_https443=TLS reset (Recv failure: Connection was reset)
+external_control_xhc123_work_http80=200 16B
+external_control_xhc123_work_https443=200 16B
+
+[artifacts]
+Dockerfile_sha256=f2207bbdec47baeaa8efdb29a088645ed2f165d4a724eeefb17904e09bafcbec
+Dockerfile_bytes=1878
+docker-compose.yml_sha256=e480e7bf6bbe260044e1e935069452024b388f3cdafb985bdc48ccc01c4af531
+docker-compose.yml_bytes=2114
+jar_sha256=542a8f15827d7940963dfbf3f65677b5086cbb4ce07b48f534bf88df6c4930f1
+jar_bytes=93022782
+image_app_jar_sha256=542a8f15827d7940963dfbf3f65677b5086cbb4ce07b48f534bf88df6c4930f1 (Gate2 image)
+dist_index.html=96577dfc3be26f5b15e72b104c2eb0a0352a5e43e6f9f80d2b2e0610369199ed 483
+dist_umi.ca593865.js=51cac6a3903c2fca28a9a4f8753ae2978c19b073c80314d265dfcdbfd325be9e 1764886
+dist_umi.ce19fd2a.css=b295b3dbc8e53a6cdb4a4f7312e9eb0cf6c95b1c72963a130019ac0ebee35af6 402076
+dist_static_help.c0d849ee.jpeg=397e6f7e40f965cbff94c6b375445d5d177753089238937c699e8907ff95ae29 42392
+dist_static_menu.429358a6.png=d12a11acd658c99bfe8c91fadb4a04146c6a07158a0acca244ecd75cdd653bdc 10140
+etc_apiclient_cert.p12_mode=600 runyd:runyd 2830
+ssl_key_mode=600
+
+[env]
+path=/data/apps/agent-mp/.env
+mode=600 runyd:runyd
+bytes=5292 (user filled WECHAT MP APP_ID/SECRET after align; pre-cred 5254; pre-align 5285)
+keys=59 (after 2026-12-18 align xhc; prev 60)
+backup_file=.env.bak-align-xhc-20261218 600 runyd:runyd 5285
+db_name=mjd_agentmp (3 places)
+utc_server_url=http://47.96.163.197:8001
+utc_user=mjd2025 (fixed from Mjd2025)
+finance_refund_enabled=true (aligned xhc 2026-12-18)
+finance_refund_recovery_enabled=true (aligned xhc 2026-12-18)
+openapi_token_len=64 (injected controlled pipe, not echoed)
+transfer_account_id=705405707362762754 (set 2026-12-18 per user authorization)
+dead_key_transfer_account_name=removed (aligned xhc 2026-12-18)
+masked_remaining=7 (KUAIFU_APPID/APPSECRET/ADMIN_PWD, SMZ_APPID/APPSECRET, CAPTCHA_USER/PWD; WECHAT_MP_APP_ID/SECRET set by user 2026-12-18)
+wechat_mp_creds_in_env=set (len 18/32, not echoed)
+container_recreate_20261218=app force-recreated twice (align env 11:21; WeChat creds 12:04), healthy, container env verified (transfer id/finance flags/APP_ID/SECRET len 18/32), health 200
+
+[containers]
+project=agent-mp
+app=mjd2025-agentmp-app image=unicard-agent-mp:1.0.0 id=ae8e72b26f9e status=healthy restarts=0 ports=127.0.0.1:7013->7013/tcp (recreated 2026-12-18 16:14 after t_cmp_account row1 write; prev id 6fa52666fece)
+redis=mjd2025-agentmp-redis image=redis:6.2 status=healthy restarts=0 ports=none
+volumes=agent-mp_agentmp-app-var, agent-mp_agentmp-redis-data
+
+[boot]
+started_line=Started AgentMpApplication in 17.075 seconds (2026-12-18 16:14 recreate)
+boot_check.B1.t_cmp_account=OK(1)
+boot_check.B2.transfer_flow_id=OK
+boot_check.B3.flow_account_id=OK
+boot_check.B4.jasper_in_t_iccid=FAIL (t_iccid 中不存在的 jasper 账号: [NEc0MW5dH9]; t_iccid=0 新实例尚无卡，过渡态，待首卡入库后转 OK)
+boot_check.B5.openapi_token_nonempty=OK
+boot_check.strict=false
+boot_check.summary=1 FAIL (B4 pending first card)
+boot_check.transition=2026-12-18 before row1 write: B1 FAIL(0), B2-B5 OK; after row1 write: B1 OK, B4 FAIL (t_iccid=0)
+
+[public]
+external_public_20261218=BLOCKED BY ICP (HTTP 403 Server:Beaver Non-compliance ICP Filing; HTTPS TLS reset)
+https_root=200 ssl_verify=0 served_index_sha=96577dfc3be26f5b15e72b104c2eb0a0352a5e43e6f9f80d2b2e0610369199ed (Aliyun host side only, not external)
+api_web_health=200
+dot_env=404
+dot_git_config=404
+spa_unknown_route=200
+http80=301 -> https
+header_X-Frame-Options=SAMEORIGIN
+header_X-Content-Type-Options=nosniff
+js_css_public_sha=match dist
+
+[database mjd_agentmp]
+base_tables=49
+procedures=1
+t_sys_dictionary=11
+t_agent_rows=1 (id=AGENTMP-L1-0001, username=agentmp-level1, level=1, pwd_len=64 SHA256 upper hex set 2026-12-18; was 43-char placeholder; value not echoed)
+t_agent_pwd_inject=2026-12-18 user-authorized simple initial password (user will change later); UPDATE rows=1; before pwd_len=43 placeholder=1; after pwd_len=64 sql_match=1 py_sha256_upper_match=True; no xhc password copied; not echoed
+t_cmp_account=1 (id=1, jasper_username=NEc0MW5dH9, transfer_flow_id=704376908802162690, flow_account_id=NULL; written 2026-12-18 per user confirmation of shared jasper account)
+t_cmp_account_transition=2026-12-18 before write: 0 rows; after write: 1 row; table id varchar(40), transfer_flow_id bigint, flow_account_id varchar(255)
+t_cmp_comm_plan=0
+t_iccid=0
+init_script_selfchecks=16/16 PASS (init-agentmp-db.sh)
+
+[xhc_db readonly compare 2026-12-18]
+xhc_t_cmp_account_rows=8 (transfer_flow_id=714787275122409474 for all, flow_account_id all NULL)
+xhc_t_iccid_total=7 (all jasper_account=NEc0MW5dH9)
+xhc_t_agent_rows=2 (level1 AGENTMP-L1-0001/agentmp-level1 pwd_len=64; level2 913799528665825281/测试 pwd_len=64)
+mjd_t_cmp_account_rows=0; mjd_t_iccid_total=0; mjd_t_agent_rows=1 (level1 placeholder pwd_len=43)
+rule=row set must equal this instance cards' jasper accounts; whole-table copy forbidden
+
+[utc readonly verify 2026-12-18]
+t_account_704367520943177730=type AGENT, parent_id 192119028208
+t_account_705405707362762754=type USER, parent_id 704367520943177730 (only child of mjd2025)
+t_agent_flow_704376908802162690=account_id 704367520943177730, enabled 1, coefficient 50, recharge_min 4
+method=197 host python3 pymysql (pip --user, uninstalled after use), read-only SELECT, no sensitive columns
+
+[xhc readonly compare 223.4.12.235]
+xhc_env_keys=59 (mjd=59 after 2026-12-18 align; prev mjd=60 with dead key)
+xhc_transfer_account_id=715582657922334721 (mjd=705405707362762754 per user)
+xhc_finance_refund=true/true (mjd aligned true/true)
+xhc_utc_user=xhc2025 (mjd=mjd2025)
+xhc MP APPID 与 xhc WXPAY APPID 同值（wxb325ceaec334362e）
+xhc_wxpay_mch_id=1751616907
+xhc_container=healthy jar=542a8f15... compose=b6e8302a...
+xhc_vhost=2e8fbc15... 2830B (two MP_verify locations: SoTNuLQw5OgweaCg / KDA52QyFQzUsiMnR)
+xhc_host_to_rds_3306=TCP_FAIL (observed, not investigated)
+
+[sop09_3f]
+1_anchor_lint=PASS (BLOCKED legal)
+2_backend_health=PASS
+3_frontend_current=PASS
+4_L2_oauth=FAIL (APP_ID/SECRET set by user 2026-12-18 and recreate applied; auth domain not set; external ICP blocked)
+5_G4_binding=PARTIAL (transfer_account_id 705405707362762754 set and UTC verified; t_cmp_account row1 written so B1 OK; B4 FAIL pending first card in t_iccid; level1 pwd injected 2026-12-18 non-placeholder 64-char SHA256)
+t_cmp_account_candidate=NEc0MW5dH9 (user confirmed 2026-12-18: shared with xhc is OK — jasper_username is carrier-side ICCID-type classification identifier / carrier-side appid value; multiple dealers using same card type is normal; written id=1 transfer_flow_id=704376908802162690 flow_account_id=NULL)
+6_nginx=FAIL (MP_verify file and vhost ready; external public blocked by Aliyun ICP 403/reset)
+7_container=PASS
+8_isolation=PARTIAL (pending 4/5)
+verdict=NOT ALL GREEN -> anchor BLOCKED, T1 开通中
