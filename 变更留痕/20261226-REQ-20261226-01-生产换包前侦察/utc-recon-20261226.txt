@@ -1,0 +1,71 @@
+# recon tag=20261226 at 2026-12-26 16:40:33 +0800
+## host
+iZbp14dercyoxmdg9y61idZ
+ 16:40:33 up 1416 days,  5:59,  1 user,  load average: 0.06, 0.03, 0.00
+## jar (expect d78ff168... 108579003)
+d78ff168b7d2b40e813c608fc814326d96fb54c88a169f1e8dd93dd36f7246f7  /data/apps/ryd-utc-admin/ryd-utc-admin.jar
+108579003 runyd:runyd 644 2026-12-14 00:39:17.628786729 +0800
+## immutable4 (expect fdd79fc0/49d0eb8f/76bd9f6f/2ffe750f)
+fdd79fc082f99f087f1c46c2156f73c891a472fbba33b66dd9ffd08f092cf4bc  /data/apps/ryd-utc-admin/application-prod.yml
+629 root:root 644
+49d0eb8fa46423ff2592b35f891c9fdaa69ce3853f5efe0d38e6d7a572c4195b  /data/apps/ryd-utc-admin/.env
+338 root:root 644
+76bd9f6f635bc4f9e462c9b4b227c9550c34b95a7bd944055311201226333536  /data/apps/ryd-utc-admin/custom.env
+33 root:root 644
+2ffe750f0211db65bf2001edd67caf0d6bf051d5bb10a08fac4b4716a82178b9  /data/apps/ryd-utc-admin/service.sh
+12888 root:root 755
+## unit (expect 33f0c5d7... 657)
+33f0c5d7d5de0c425efe535280e47e2e10d11d6d148267c9b73da4ec95a63d56  /etc/systemd/system/ryd-utc-admin.service
+657
+## service state
+MainPID=2285763
+NRestarts=0
+ExecMainStartTimestamp=Mon 2026-12-14 15:42:47 CST
+ActiveState=active
+SubState=running
+## port8001
+State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess                             
+LISTEN 0      1000               *:8001            *:*    users:(("java",pid=2285763,fd=234))
+## appdir jar inventory (names only)
+-rwxr-xr-x 1 root  root  108372316 Mar 12  2023 ryd-utc-admin_20230312.jar
+-rwxr-xr-x 1 root  root  108387536 Mar 26  2023 ryd-utc-admin_20230326.jar
+-rwxr-xr-x 1 root  root  108399925 Jul 23  2023 ryd-utc-admin_20230723.jar
+-rw-r--r-- 1 root  root  108528301 Sep 28 21:31 ryd-utc-admin.20260928-2.jar
+-rw-r--r-- 1 root  root  108529018 Oct 26 15:41 ryd-utc-admin.20261027.jar
+-rw-r--r-- 1 nlxq  nlxq  108527467 Sep 28 12:36 ryd-utc-admin.bakk20260928.jar
+-rw-r--r-- 1 root  root  108528492 Sep 28 21:32 ryd-utc-admin.bakk20261026.jar
+-rw-r--r-- 1 runyd runyd 108579003 Dec 14 00:39 ryd-utc-admin.jar
+-rw-r--r-- 1 root  root  108520392 Apr 13  2026 ryd-utc-admin.jar20260928
+-rw-r--r-- 1 root  root  108439010 Aug  5  2024 ryd-utc-admin.jar.bak
+-rw-r--r-- 1 nlxq  nlxq  108553312 Oct 27 16:05 ryd-utc-admin.jar.bak-20261104-pre-a3d7ff8
+-rw-r--r-- 1 root  root  108561064 Nov  4 12:42 ryd-utc-admin.jar.bak-20261118-pre-782425d
+-rw-r--r-- 1 runyd runyd 108562566 Nov 18 16:55 ryd-utc-admin.jar.bak-20261202-pre-e15e256
+-rw-r--r-- 1 runyd runyd 108563255 Dec  2 21:08 ryd-utc-admin.jar.bak-20261214-pre-64bdc00
+## web current (expect ee3eec79/40c1fece/293e09e1)
+ee3eec792c503d3f8fcdf0f7fae01d560aaf085a306807fa95304e593d089185  /data/html/ryd-utc-admin/dist/index.html
+40c1fece06ee3fb56a8446c95d2f32e82a54ac867ed5e8010eb355d5db3794e8  /data/html/ryd-utc-admin/dist/assets/index.0e0cb01e.js
+293e09e129cfcdad9dcb6f1dd13e88871a0e0ff548b92abfba17efcfdd9734b2  /data/html/ryd-utc-admin/dist/assets/index.293e09e1.css
+685 nlxq:nlxq 644
+## web live file count (expect 146)
+146
+## web backup dirs
+drwxr-xr-x 4 nlxq nlxq 70 Oct 26 15:29 /data/html/ryd-utc-admin/dist.old-G2
+drwxr-xr-x 4 nlxq nlxq 70 Nov 18 17:34 /data/html/ryd-utc-admin/dist.old-G2-20261124
+drwxr-xr-x 4 nlxq nlxq 70 Oct 26 15:29 /data/html/ryd-utc-admin/dist.pre-G2-20261118
+drwxr-xr-x 4 nlxq nlxq 70 Nov 18 17:34 /data/html/ryd-utc-admin/dist.pre-G2-20261124
+## vhost (expect db1a0c12... 1507)
+db1a0c12470d79d3845fb4a584cbad50dccf9c082cc4e10a48f28e90522c3133  /usr/local/openresty/nginx/conf/servers/ryd-utc.conf
+1507
+## nginx master (expect pid 93674 since 2023-02-18)
+  93674 Sat Feb 18 23:07:00 2023 nginx: master process /usr/local/openresty/nginx/sbin/nginx
+## disk
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vdb1       200G   18G  182G   9% /data
+/dev/vda3        40G   11G   30G  26% /
+## tmp existing utc/ryd files
+-rw-r--r--   1 runyd runyd 8457 Dec 26 16:40 probe-utc-http.sh
+-rw-r--r--   1 runyd runyd 9745 Dec 26 16:40 probe-utc-runtime.sh
+-rw-r--r--   1 runyd runyd 6458 Dec 26 16:40 probe-utc-traffic.sh
+-rw-r--r--   1 runyd runyd 2511 Dec 26 16:40 recon-utc-precheck.sh
+-rw-r--r--   1 runyd runyd 3814 Dec 26 16:40 utc-recon-20261226.txt
+# recon done
