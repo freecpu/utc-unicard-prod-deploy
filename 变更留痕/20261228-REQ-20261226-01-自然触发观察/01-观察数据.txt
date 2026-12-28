@@ -1,0 +1,73 @@
+probe_label=obs-20261228
+probe_ts=2026-12-28T12:37:57+08:00
+host=iZbp14dercyoxmdg9y61idZ
+main_pid=697940
+nrestarts=0
+active_state=active
+exec_start=Sat 2026-12-26 17:05:21 CST
+info_log_1226=/data/logs/ryd-utc-admin/ryd-utc-admin/ryd-utc-admin_info.2026-12-26_0.log.gz
+w1800_slice_lines=6452
+w1800_xxl_lines=4
+w1800_xxl_minutes=      2 2026-12-26 18:00;      2 2026-12-26 18:01;
+w1800_error_lines=6
+
+---- 12-26 18:00~18:04 regist JobThread 原文（jobId/handler，无 PII）----
+2026-12-26 18:00:00,061 [INFO ] [ryd-utc-admin] [xxl-job, EmbedServer bizThreadPool-691710821] com.xxl.job.core.executor.XxlJobExecutor - >>>>>>>>>>> xxl-job regist JobThread success, jobId:3, handler:com.ryd.utc.job.handler.FlowUpdatedHandler@3a627c80
+
+---- 12-26 18:00~18:04 xxl 行按 logger 计数 ----
+      2 com.ryd.utc.job.handler.FlowUpdatedHandler
+      1 com.xxl.job.core.thread.JobThread
+      1 com.xxl.job.core.executor.XxlJobExecutor
+info_log_2026-12-27=/data/logs/ryd-utc-admin/ryd-utc-admin/ryd-utc-admin_info.2026-12-27_0.log.gz
+w0030_2026-12-27_slice_lines=117
+w0030_2026-12-27_cycle_lines=8
+w0030_2026-12-27_error_lines=22
+
+2026-12-27
+----  00:30~00:32 CycleUpdatedHandler 原文（计数行，无 PII）----
+2026-12-27 00:30:00,011 [INFO ] [ryd-utc-admin] [xxl-job, EmbedServer bizThreadPool-1732545940] com.xxl.job.core.executor.XxlJobExecutor - >>>>>>>>>>> xxl-job regist JobThread success, jobId:2, handler:com.ryd.utc.job.handler.CycleUpdatedHandler@20ed3303
+2026-12-27 00:30:00,012 [INFO ] [ryd-utc-admin] [xxl-job, JobThread-2-1798302600011] com.ryd.utc.job.handler.CycleUpdatedHandler - 初始化 cycleUpdatedHandler
+2026-12-27 00:30:00,032 [INFO ] [ryd-utc-admin] [xxl-job, JobThread-2-1798302600011] com.ryd.utc.job.handler.CycleUpdatedHandler - [周期更新] 扫到到期包 69 个
+2026-12-27 00:30:00,072 [INFO ] [ryd-utc-admin] [xxl-job, JobThread-2-1798302600011] com.ryd.utc.job.handler.CycleUpdatedHandler - [周期更新] 扫到可生效账户 64 个
+2026-12-27 00:30:00,072 [INFO ] [ryd-utc-admin] [xxl-job, JobThread-2-1798302600011] com.ryd.utc.job.handler.CycleUpdatedHandler - [周期更新] 待失效 69 条, 待生效 64 条
+2026-12-27 00:30:00,073 [INFO ] [ryd-utc-admin] [xxl-job, JobThread-2-1798302600011] com.ryd.utc.job.handler.CycleUpdatedHandler - [周期更新] 只失效 6 条, 只生效 1 条, 失效&生效 63 / 63 条
+2026-12-27 00:30:00,684 [INFO ] [ryd-utc-admin] [xxl-job, JobThread-2-1798302600011] com.ryd.utc.job.handler.CycleUpdatedHandler - [周期更新] 完成
+2026-12-27 00:31:33,687 [INFO ] [ryd-utc-admin] [xxl-job, JobThread-2-1798302600011] com.ryd.utc.job.handler.CycleUpdatedHandler - 销毁 cycleUpdatedHandler
+2026-12-27
+----  00:30~00:32 xxl regist 行 ----
+2026-12-27 00:30:00,011 [INFO ] [ryd-utc-admin] [xxl-job, EmbedServer bizThreadPool-1732545940] com.xxl.job.core.executor.XxlJobExecutor - >>>>>>>>>>> xxl-job regist JobThread success, jobId:2, handler:com.ryd.utc.job.handler.CycleUpdatedHandler@20ed3303
+errlog_2026-12-27_0030_count=22
+info_log_2026-12-28=/data/logs/ryd-utc-admin/ryd-utc-admin/ryd-utc-admin_info.2026-12-28_0.log
+w0030_2026-12-28_slice_lines=17
+w0030_2026-12-28_cycle_lines=8
+w0030_2026-12-28_error_lines=0
+
+2026-12-28
+----  00:30~00:32 CycleUpdatedHandler 原文（计数行，无 PII）----
+2026-12-28 00:30:00,008 [INFO ] [ryd-utc-admin] [xxl-job, EmbedServer bizThreadPool-89452419] com.xxl.job.core.executor.XxlJobExecutor - >>>>>>>>>>> xxl-job regist JobThread success, jobId:2, handler:com.ryd.utc.job.handler.CycleUpdatedHandler@20ed3303
+2026-12-28 00:30:00,008 [INFO ] [ryd-utc-admin] [xxl-job, JobThread-2-1798389000008] com.ryd.utc.job.handler.CycleUpdatedHandler - 初始化 cycleUpdatedHandler
+2026-12-28 00:30:00,115 [INFO ] [ryd-utc-admin] [xxl-job, JobThread-2-1798389000008] com.ryd.utc.job.handler.CycleUpdatedHandler - [周期更新] 扫到到期包 2 个
+2026-12-28 00:30:00,120 [INFO ] [ryd-utc-admin] [xxl-job, JobThread-2-1798389000008] com.ryd.utc.job.handler.CycleUpdatedHandler - [周期更新] 扫到可生效账户 0 个
+2026-12-28 00:30:00,121 [INFO ] [ryd-utc-admin] [xxl-job, JobThread-2-1798389000008] com.ryd.utc.job.handler.CycleUpdatedHandler - [周期更新] 待失效 2 条, 待生效 0 条
+2026-12-28 00:30:00,121 [INFO ] [ryd-utc-admin] [xxl-job, JobThread-2-1798389000008] com.ryd.utc.job.handler.CycleUpdatedHandler - [周期更新] 只失效 2 条, 只生效 0 条, 失效&生效 0 / 0 条
+2026-12-28 00:30:00,140 [INFO ] [ryd-utc-admin] [xxl-job, JobThread-2-1798389000008] com.ryd.utc.job.handler.CycleUpdatedHandler - [周期更新] 完成
+2026-12-28 00:31:33,143 [INFO ] [ryd-utc-admin] [xxl-job, JobThread-2-1798389000008] com.ryd.utc.job.handler.CycleUpdatedHandler - 销毁 cycleUpdatedHandler
+2026-12-28
+----  00:30~00:32 xxl regist 行 ----
+2026-12-28 00:30:00,008 [INFO ] [ryd-utc-admin] [xxl-job, EmbedServer bizThreadPool-89452419] com.xxl.job.core.executor.XxlJobExecutor - >>>>>>>>>>> xxl-job regist JobThread success, jobId:2, handler:com.ryd.utc.job.handler.CycleUpdatedHandler@20ed3303
+errlog_2026-12-28_0030_count=0
+errlog_1226_1800_count=6
+
+---- 12-26 18:00~18:04 ERROR 按 logger 计数 ----
+      3 com.ryd.utc.unicome.mq.CardFlowQueryConsumer
+      3 com.ryd.components.iot.support.unicome.CellSafetyClient
+12-26 18:00~18:04
+----  ERROR 首行异常类名（前 8）----
+
+---- 12-27 00:30~00:32 ERROR 按 logger 计数 ----
+      8 com.ryd.components.iot.support.unicome.CellSafetyClient
+      6 org.springframework.amqp.rabbit.connection.CachingConnectionFactory
+      6 com.ryd.utc.unicome.mq.CardDelayTaskConsumer
+      2 com.ryd.utc.unicome.mq.CardStatusUpdateConsumer
+12-27 00:30~00:32
+----  ERROR 首行异常类名（前 8）----
