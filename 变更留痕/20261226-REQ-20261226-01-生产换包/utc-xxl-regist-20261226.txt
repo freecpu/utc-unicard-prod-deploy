@@ -1,0 +1,6 @@
+﻿---- xxl 执行器重注册证据（今日 info，regist 序列）----
+2026-12-26 17:05:48,362 [INFO ] [ryd-utc-admin] [main] com.xxl.job.core.executor.XxlJobExecutor - >>>>>>>>>>> xxl-job register jobhandler success, name:cycleUpdatedHandler, jobHandler:com.ryd.utc.job.
+2026-12-26 17:05:48,362 [INFO ] [ryd-utc-admin] [main] com.xxl.job.core.executor.XxlJobExecutor - >>>>>>>>>>> xxl-job register jobhandler success, name:flowPackagePersistHandler, jobHandler:com.ryd.ut
+2026-12-26 17:05:48,362 [INFO ] [ryd-utc-admin] [main] com.xxl.job.core.executor.XxlJobExecutor - >>>>>>>>>>> xxl-job register jobhandler success, name:flowUpdatedHandler, jobHandler:com.ryd.utc.job.h
+2026-12-26 17:05:48,362 [INFO ] [ryd-utc-admin] [main] com.xxl.job.core.executor.XxlJobExecutor - >>>>>>>>>>> xxl-job register jobhandler success, name:smsSyncHandler, jobHandler:com.ryd.utc.job.handl
+2026-12-26 17:05:48,362 [INFO ] [ryd-utc-admin] [main] com.xxl.job.core.executor.XxlJobExecutor - >>>>>>>>>>> xxl-job register jobhandler success, name:terminalFlowUnicomHandler, jobHandler:com.ryd.ut

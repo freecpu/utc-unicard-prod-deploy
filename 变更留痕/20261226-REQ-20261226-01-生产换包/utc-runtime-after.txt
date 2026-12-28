@@ -1,0 +1,48 @@
+probe_label=after
+probe_ts=2026-12-26T17:05:49+08:00
+host=iZbp14dercyoxmdg9y61idZ
+unit_is_active=active
+unit_main_pid=697940
+unit_exec_start=Sat 2026-12-26 17:05:21 CST
+unit_type=forking
+unit_pid_file=/data/logs/ryd-utc-admin/ryd-utc-admin.pid
+port_listen_count=1
+port_listen_pid=697940
+probe_pid_match=YES
+proc_cmdline_len=137
+proc_cmdline_profile=spring.profiles.active=prod
+proc_cmdline_jar=ryd-utc-admin.jar
+proc_etimes_sec=28
+proc_owner=root
+jar_path=/data/apps/ryd-utc-admin/ryd-utc-admin.jar
+jar_bytes=108581900
+jar_mtime=2026-12-26 16:56:13.250556681 +0800
+jar_sha256=e81c25d15619e8672f0fd824cfc37fc09a368b47de2061e2ed87031d57d15343
+jar_md5=a0cf82fd8ffc83ba2ee9587d7ab310b0
+class_count_outer_classes=51
+inner_lib_bytes=BOOT-INF/lib/utc-common-1.0.0-SNAPSHOT.jar=128340;BOOT-INF/lib/utc-system-1.0.0-SNAPSHOT.jar=17491;BOOT-INF/lib/utc-stock-1.0.0-SNAPSHOT.jar=41530;BOOT-INF/lib/utc-mall-1.0.0-SNAPSHOT.jar=102322;BOOT-INF/lib/utc-unicome-1.0.0-SNAPSHOT.jar=35938;BOOT-INF/lib/utc-job-1.0.0-SNAPSHOT.jar=17255;
+cline_class_FlowAccountCancelListener=1
+cline_class_FlowAccountRemoveTerminalListener=1
+cline_class_CycleUpdatedHandler=1
+cline_class_FlowAccountEvent=1
+cline_class_CacheInitRunner=1
+cline_class_TerminalStatusListener=1
+inner_lib_files_seen=6
+log_root=/data/logs/ryd-utc-admin
+info_log=/data/logs/ryd-utc-admin/ryd-utc-admin/ryd-utc-admin_info.2026-12-26_0.log
+error_log=/data/logs/ryd-utc-admin/ryd-utc-admin/ryd-utc-admin_error.2026-12-26_0.log
+started_marker_count=1
+started_last_line=2026-12-26 17:05:36,402 [INFO ] [ryd-utc-admin] [main] com.ryd.utc.UtcAdminApp - Started UtcAdminApp in 14.079 seconds (JVM running for 14.888)
+active_profiles_line=profiles are active: prod
+info_log_lines=144410
+info_log_last_ts=2026-12-26 17:05:50,602 
+error_total_lines=10798
+error_exception_count=526
+error_distinct_types=com.ryd.components.iot.IoTGatewayException,com.ryd.core.exception.RydException,com.ryd.web.advice.RydException,java.lang.RuntimeException,org.springframework.web.util.NestedServletException,RydException,
+error_last_line=	at java.lang.Thread.run(Thread.java:748)
+disk_avail=183G
+job_tail_hits=14
+job_tail_last=xxl-job
+---- 运行态探针（after）----
+cat: /tmp/utc-runtime-after.txt: input file is output file
+---- 已写入 /tmp/utc-runtime-after.txt ----

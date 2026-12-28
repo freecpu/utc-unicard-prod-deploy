@@ -1,0 +1,23 @@
+=== apply-swap-fe 2026-12-26T17:09:06+08:00 ===
+precheck: index/js/css/vhost MATCH; nginx_master=93674; live_files=146 (expect 146)
+backup: dist.pre-G2-20261226 index_sha MATCH
+staging: 65/65 OK; index_sha MATCH (e0675d75d7b411dfc7d22ada5340c78da8dbf1f2d4b30333fd9e453fe0ef55c2)
+merged: dist.new files=186 (expect 146+65-同名)
+drwxr-xr-x 4 nlxq nlxq 70 Dec 26 16:56 dist
+drwxr-xr-x 4 nlxq nlxq 70 Nov 24 12:22 dist.old-G2-20261226
+drwxr-xr-x 4 nlxq nlxq 70 Nov 24 12:22 dist.pre-G2-20261226
+---- judge 1: served index sha ----
+served_index_sha=e0675d75d7b411dfc7d22ada5340c78da8dbf1f2d4b30333fd9e453fe0ef55c2
+---- judge 2: new js/css 200 + sha ----
+new_js http=200 sha=016b65c9134bfe074e1a6e80de86711b7c19ce22d1ca3fd8299f84bbd45a3a16
+new_css http=200 sha=293e09e129cfcdad9dcb6f1dd13e88871a0e0ff548b92abfba17efcfdd9734b2
+---- judge 3: old js 200 + sha（缓存期不 404）----
+old_js http=200 sha=40c1fece06ee3fb56a8446c95d2f32e82a54ac867ed5e8010eb355d5db3794e8
+---- judge 4: vhost sha 不变 ----
+vhost_sha=db1a0c12470d79d3845fb4a584cbad50dccf9c082cc4e10a48f28e90522c3133
+---- judge 5: nginx 零动作 ----
+nginx_master_pid=93674
+Sat Feb 18 23:07:00 2023
+---- live file count ----
+186
+=== apply-swap-fe done 2026-12-26T17:09:06+08:00 ===

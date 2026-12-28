@@ -1,0 +1,23 @@
+﻿==== compare-utc-http ====
+before = d:/Freecpu/vscode/utc/utc-unicard-prod-deploy/变更留痕/20261226-REQ-20261226-01-生产换包/utc-http-before2.txt
+after  = d:/Freecpu/vscode/utc/utc-unicard-prod-deploy/变更留痕/20261226-REQ-20261226-01-生产换包/utc-http-after.txt
+volatile_whitelist = H10 H12
+
+probe_count: before=12 after=12 (expect 12/12)
+probe_id_set: MATCH (H01 H02 H03 H04 H05 H06 H07 H08 H09 H10 H11 H12 )
+
+id      verdict  differing_columns
+H01	PASS	-
+H02	PASS	-
+H03	PASS	-
+H04	PASS	-
+H05	PASS	-
+H06	PASS	-
+H07	PASS	-
+H08	PASS	-
+H09	PASS	-
+H10	PASS	(sha256_raw_differs_expected_timestamp)
+H11	PASS	-
+H12	PASS	(sha256_raw_differs_expected_timestamp)
+
+RESULT: PASS —— 除原文 sha256（H10/H12 时间戳）外，全部探针的全部列逐字相同
