@@ -1,0 +1,89 @@
+== guard2 natural-flow observation guard2-20261228 ==
+2026-12-28 13:17:21 CST
+pymysql lib: /tmp/pylibs-guard2 (temporary, removed after run)
+--- Q1 recharge total since swap ---
+{'n': 26}
+(1 rows)
+--- Q2 recharge by cycle_type/status ---
+{'cycle_type': 'FIXED', 'status': 'CANCELLED', 'n': 1}
+{'cycle_type': 'FIXED', 'status': 'PASS', 'n': 1}
+{'cycle_type': 'FLEXIBLE', 'status': 'PASS', 'n': 24}
+(3 rows)
+--- Q3 FLEXIBLE start-day=26 since swap (guard2 scenario) ---
+{'n': 4}
+(1 rows)
+--- Q4 FLEXIBLE detail (masked id tail4) ---
+{'id_tail': '8209', 'start_time': datetime.datetime(2026, 12, 26, 0, 0), 'package_start_time': datetime.datetime(2026, 12, 26, 0, 0), 'type': 'FUTURE', 'status': 'PASS', 'months': 12, 'created_date': datetime.datetime(2026, 12, 26, 17, 11, 2, 831000)}
+{'id_tail': '4594', 'start_time': datetime.datetime(2026, 12, 26, 0, 0), 'package_start_time': datetime.datetime(2026, 12, 26, 0, 0), 'type': 'FUTURE', 'status': 'PASS', 'months': 12, 'created_date': datetime.datetime(2026, 12, 26, 18, 14, 18, 732000)}
+{'id_tail': '4065', 'start_time': datetime.datetime(2026, 12, 26, 0, 0), 'package_start_time': datetime.datetime(2026, 12, 26, 0, 0), 'type': 'FUTURE', 'status': 'PASS', 'months': 6, 'created_date': datetime.datetime(2026, 12, 26, 18, 21, 3, 625000)}
+{'id_tail': '1393', 'start_time': datetime.datetime(2026, 12, 26, 0, 0), 'package_start_time': datetime.datetime(2026, 12, 26, 0, 0), 'type': 'FUTURE', 'status': 'PASS', 'months': 12, 'created_date': datetime.datetime(2026, 12, 26, 21, 42, 27, 307000)}
+{'id_tail': '0097', 'start_time': datetime.datetime(2026, 12, 27, 0, 0), 'package_start_time': datetime.datetime(2026, 12, 27, 0, 0), 'type': 'FUTURE', 'status': 'PASS', 'months': 12, 'created_date': datetime.datetime(2026, 12, 27, 10, 36, 12, 783000)}
+{'id_tail': '1921', 'start_time': datetime.datetime(2026, 12, 27, 0, 0), 'package_start_time': datetime.datetime(2026, 12, 27, 0, 0), 'type': 'FUTURE', 'status': 'PASS', 'months': 12, 'created_date': datetime.datetime(2026, 12, 27, 10, 37, 37, 414000)}
+{'id_tail': '7714', 'start_time': datetime.datetime(2026, 12, 27, 0, 0), 'package_start_time': datetime.datetime(2026, 12, 27, 0, 0), 'type': 'FUTURE', 'status': 'PASS', 'months': 12, 'created_date': datetime.datetime(2026, 12, 27, 10, 38, 37, 888000)}
+{'id_tail': '1906', 'start_time': datetime.datetime(2026, 12, 27, 0, 0), 'package_start_time': datetime.datetime(2026, 12, 27, 0, 0), 'type': 'FUTURE', 'status': 'PASS', 'months': 12, 'created_date': datetime.datetime(2026, 12, 27, 12, 17, 29, 835000)}
+{'id_tail': '4450', 'start_time': datetime.datetime(2026, 12, 27, 0, 0), 'package_start_time': datetime.datetime(2026, 12, 27, 0, 0), 'type': 'FUTURE', 'status': 'PASS', 'months': 12, 'created_date': datetime.datetime(2026, 12, 27, 13, 41, 28, 22000)}
+{'id_tail': '3889', 'start_time': datetime.datetime(2026, 12, 27, 0, 0), 'package_start_time': datetime.datetime(2026, 12, 27, 0, 0), 'type': 'FUTURE', 'status': 'PASS', 'months': 12, 'created_date': datetime.datetime(2026, 12, 27, 14, 56, 45, 881000)}
+{'id_tail': '9297', 'start_time': datetime.datetime(2026, 12, 27, 0, 0), 'package_start_time': datetime.datetime(2026, 12, 27, 0, 0), 'type': 'FUTURE', 'status': 'PASS', 'months': 12, 'created_date': datetime.datetime(2026, 12, 27, 16, 7, 13, 833000)}
+{'id_tail': '6050', 'start_time': datetime.datetime(2026, 12, 27, 0, 0), 'package_start_time': datetime.datetime(2026, 12, 27, 0, 0), 'type': 'FUTURE', 'status': 'PASS', 'months': 7, 'created_date': datetime.datetime(2026, 12, 27, 17, 20, 21, 546000)}
+{'id_tail': '1217', 'start_time': datetime.datetime(2026, 12, 27, 0, 0), 'package_start_time': datetime.datetime(2026, 12, 27, 0, 0), 'type': 'FUTURE', 'status': 'PASS', 'months': 11, 'created_date': datetime.datetime(2026, 12, 27, 17, 21, 43, 313000)}
+{'id_tail': '3345', 'start_time': datetime.datetime(2026, 12, 27, 0, 0), 'package_start_time': datetime.datetime(2026, 12, 27, 0, 0), 'type': 'FUTURE', 'status': 'PASS', 'months': 6, 'created_date': datetime.datetime(2026, 12, 27, 17, 24, 5, 696000)}
+{'id_tail': '4241', 'start_time': datetime.datetime(2026, 12, 28, 0, 0), 'package_start_time': datetime.datetime(2026, 12, 28, 0, 0), 'type': 'FUTURE', 'status': 'PASS', 'months': 12, 'created_date': datetime.datetime(2026, 12, 28, 10, 24, 50, 744000)}
+{'id_tail': '7313', 'start_time': datetime.datetime(2026, 12, 28, 0, 0), 'package_start_time': datetime.datetime(2026, 12, 28, 0, 0), 'type': 'FUTURE', 'status': 'PASS', 'months': 12, 'created_date': datetime.datetime(2026, 12, 28, 10, 25, 25, 287000)}
+{'id_tail': '3954', 'start_time': datetime.datetime(2026, 12, 28, 0, 0), 'package_start_time': datetime.datetime(2026, 12, 28, 0, 0), 'type': 'FUTURE', 'status': 'PASS', 'months': 12, 'created_date': datetime.datetime(2026, 12, 28, 10, 25, 59, 322000)}
+{'id_tail': '4001', 'start_time': datetime.datetime(2026, 12, 28, 0, 0), 'package_start_time': datetime.datetime(2026, 12, 28, 0, 0), 'type': 'FUTURE', 'status': 'PASS', 'months': 12, 'created_date': datetime.datetime(2026, 12, 28, 10, 26, 27, 59000)}
+{'id_tail': '7362', 'start_time': datetime.datetime(2026, 12, 28, 0, 0), 'package_start_time': datetime.datetime(2026, 12, 28, 0, 0), 'type': 'FUTURE', 'status': 'PASS', 'months': 12, 'created_date': datetime.datetime(2026, 12, 28, 11, 53, 15, 524000)}
+{'id_tail': '1858', 'start_time': datetime.datetime(2026, 12, 28, 0, 0), 'package_start_time': datetime.datetime(2026, 12, 28, 0, 0), 'type': 'FUTURE', 'status': 'PASS', 'months': 12, 'created_date': datetime.datetime(2026, 12, 28, 11, 56, 19, 598000)}
+{'id_tail': '2226', 'start_time': datetime.datetime(2026, 12, 28, 0, 0), 'package_start_time': datetime.datetime(2026, 12, 28, 0, 0), 'type': 'FUTURE', 'status': 'PASS', 'months': 12, 'created_date': datetime.datetime(2026, 12, 28, 12, 0, 9, 541000)}
+{'id_tail': '1057', 'start_time': datetime.datetime(2026, 12, 28, 0, 0), 'package_start_time': datetime.datetime(2026, 12, 28, 0, 0), 'type': 'FUTURE', 'status': 'PASS', 'months': 6, 'created_date': datetime.datetime(2026, 12, 28, 12, 36, 44, 398000)}
+{'id_tail': '1634', 'start_time': datetime.datetime(2026, 12, 28, 0, 0), 'package_start_time': datetime.datetime(2026, 12, 28, 0, 0), 'type': 'FUTURE', 'status': 'PASS', 'months': 4, 'created_date': datetime.datetime(2026, 12, 28, 12, 37, 51, 617000)}
+{'id_tail': '3249', 'start_time': datetime.datetime(2026, 12, 28, 0, 0), 'package_start_time': datetime.datetime(2026, 12, 28, 0, 0), 'type': 'FUTURE', 'status': 'PASS', 'months': 3, 'created_date': datetime.datetime(2026, 12, 28, 13, 9, 16, 471000)}
+(24 rows)
+--- Q5 FLEXIBLE day=26 detail (masked) ---
+{'id_tail': '8209', 'start_time': datetime.datetime(2026, 12, 26, 0, 0), 'package_start_time': datetime.datetime(2026, 12, 26, 0, 0), 'type': 'FUTURE', 'status': 'PASS', 'months': 12, 'created_date': datetime.datetime(2026, 12, 26, 17, 11, 2, 831000)}
+{'id_tail': '4594', 'start_time': datetime.datetime(2026, 12, 26, 0, 0), 'package_start_time': datetime.datetime(2026, 12, 26, 0, 0), 'type': 'FUTURE', 'status': 'PASS', 'months': 12, 'created_date': datetime.datetime(2026, 12, 26, 18, 14, 18, 732000)}
+{'id_tail': '4065', 'start_time': datetime.datetime(2026, 12, 26, 0, 0), 'package_start_time': datetime.datetime(2026, 12, 26, 0, 0), 'type': 'FUTURE', 'status': 'PASS', 'months': 6, 'created_date': datetime.datetime(2026, 12, 26, 18, 21, 3, 625000)}
+{'id_tail': '1393', 'start_time': datetime.datetime(2026, 12, 26, 0, 0), 'package_start_time': datetime.datetime(2026, 12, 26, 0, 0), 'type': 'FUTURE', 'status': 'PASS', 'months': 12, 'created_date': datetime.datetime(2026, 12, 26, 21, 42, 27, 307000)}
+(4 rows)
+--- Q6 allocate total since swap ---
+{'n': 24}
+(1 rows)
+--- Q7 allocate by status/type ---
+{'allocate_status': 'NORMAL', 'account_type': 'AGENT', 'n': 1}
+{'allocate_status': 'NORMAL', 'account_type': 'USER', 'n': 23}
+(2 rows)
+--- Q8 allocate detail (masked id tail4) ---
+{'id_tail': '4402', 'account_type': 'USER', 'allocate_status': 'NORMAL', 'total_flow': Decimal('70.000'), 'created_date': datetime.datetime(2026, 12, 26, 17, 11, 2, 778000)}
+{'id_tail': '1553', 'account_type': 'USER', 'allocate_status': 'NORMAL', 'total_flow': Decimal('80.000'), 'created_date': datetime.datetime(2026, 12, 26, 18, 14, 18, 722000)}
+{'id_tail': '5329', 'account_type': 'USER', 'allocate_status': 'NORMAL', 'total_flow': Decimal('150.000'), 'created_date': datetime.datetime(2026, 12, 26, 18, 21, 3, 616000)}
+{'id_tail': '0977', 'account_type': 'USER', 'allocate_status': 'NORMAL', 'total_flow': Decimal('80.000'), 'created_date': datetime.datetime(2026, 12, 27, 10, 36, 12, 753000)}
+{'id_tail': '1665', 'account_type': 'USER', 'allocate_status': 'NORMAL', 'total_flow': Decimal('583.500'), 'created_date': datetime.datetime(2026, 12, 27, 10, 37, 37, 400000)}
+{'id_tail': '8977', 'account_type': 'USER', 'allocate_status': 'NORMAL', 'total_flow': Decimal('592.500'), 'created_date': datetime.datetime(2026, 12, 27, 10, 38, 37, 878000)}
+{'id_tail': '8866', 'account_type': 'USER', 'allocate_status': 'NORMAL', 'total_flow': Decimal('60.000'), 'created_date': datetime.datetime(2026, 12, 27, 12, 17, 29, 825000)}
+{'id_tail': '8498', 'account_type': 'USER', 'allocate_status': 'NORMAL', 'total_flow': Decimal('339.000'), 'created_date': datetime.datetime(2026, 12, 27, 13, 41, 28, 8000)}
+{'id_tail': '5154', 'account_type': 'USER', 'allocate_status': 'NORMAL', 'total_flow': Decimal('35.700'), 'created_date': datetime.datetime(2026, 12, 27, 14, 56, 45, 872000)}
+{'id_tail': '7650', 'account_type': 'USER', 'allocate_status': 'NORMAL', 'total_flow': Decimal('182.400'), 'created_date': datetime.datetime(2026, 12, 27, 16, 7, 13, 821000)}
+{'id_tail': '6113', 'account_type': 'AGENT', 'allocate_status': 'NORMAL', 'total_flow': Decimal('0.000'), 'created_date': datetime.datetime(2026, 12, 27, 17, 16, 8, 112000)}
+{'id_tail': '8706', 'account_type': 'USER', 'allocate_status': 'NORMAL', 'total_flow': Decimal('135.800'), 'created_date': datetime.datetime(2026, 12, 27, 17, 20, 21, 535000)}
+{'id_tail': '2482', 'account_type': 'USER', 'allocate_status': 'NORMAL', 'total_flow': Decimal('501.900'), 'created_date': datetime.datetime(2026, 12, 27, 17, 21, 43, 304000)}
+{'id_tail': '6001', 'account_type': 'USER', 'allocate_status': 'NORMAL', 'total_flow': Decimal('6000.000'), 'created_date': datetime.datetime(2026, 12, 27, 17, 24, 5, 684000)}
+{'id_tail': '1201', 'account_type': 'USER', 'allocate_status': 'NORMAL', 'total_flow': Decimal('256.500'), 'created_date': datetime.datetime(2026, 12, 28, 10, 24, 50, 734000)}
+{'id_tail': '4273', 'account_type': 'USER', 'allocate_status': 'NORMAL', 'total_flow': Decimal('324.000'), 'created_date': datetime.datetime(2026, 12, 28, 10, 25, 25, 277000)}
+{'id_tail': '9266', 'account_type': 'USER', 'allocate_status': 'NORMAL', 'total_flow': Decimal('205.500'), 'created_date': datetime.datetime(2026, 12, 28, 10, 25, 59, 300000)}
+{'id_tail': '6657', 'account_type': 'USER', 'allocate_status': 'NORMAL', 'total_flow': Decimal('250.500'), 'created_date': datetime.datetime(2026, 12, 28, 10, 26, 27, 49000)}
+{'id_tail': '0018', 'account_type': 'USER', 'allocate_status': 'NORMAL', 'total_flow': Decimal('80.000'), 'created_date': datetime.datetime(2026, 12, 28, 11, 53, 15, 513000)}
+{'id_tail': '3121', 'account_type': 'USER', 'allocate_status': 'NORMAL', 'total_flow': Decimal('225.000'), 'created_date': datetime.datetime(2026, 12, 28, 11, 56, 19, 589000)}
+{'id_tail': '6273', 'account_type': 'USER', 'allocate_status': 'NORMAL', 'total_flow': Decimal('126.000'), 'created_date': datetime.datetime(2026, 12, 28, 12, 0, 9, 528000)}
+{'id_tail': '2322', 'account_type': 'USER', 'allocate_status': 'NORMAL', 'total_flow': Decimal('135.000'), 'created_date': datetime.datetime(2026, 12, 28, 12, 36, 44, 389000)}
+{'id_tail': '2898', 'account_type': 'USER', 'allocate_status': 'NORMAL', 'total_flow': Decimal('144.000'), 'created_date': datetime.datetime(2026, 12, 28, 12, 37, 51, 608000)}
+{'id_tail': '4513', 'account_type': 'USER', 'allocate_status': 'NORMAL', 'total_flow': Decimal('117.000'), 'created_date': datetime.datetime(2026, 12, 28, 13, 9, 16, 462000)}
+(24 rows)
+DB-READONLY-DONE (zero writes)
+db rc=0
+guard-msg 2026-12-26 info (since 17:00): 0
+guard-msg 2026-12-26 error (since 17:00): 0
+guard-msg 2026-12-27 info (full day): 0
+guard-msg 2026-12-27 error (full day): 0
+guard-msg 2026-12-28 info (full day): 0
+guard-msg 2026-12-28 error (full day): 0
+LIB-CLEANED
+== done; output=/tmp/utc-guard2-obs-guard2-20261228.txt ==

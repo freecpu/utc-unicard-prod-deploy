@@ -1,0 +1,67 @@
+== tmp clean 20261228 (verify-then-delete) ==
+2026-12-28 13:23:25 CST
+ROLLBACK-GUARD-OK (jar bak d78ff168 + fe bak×2 ee3eec79, all match anchors; backups NOT in /tmp, untouched)
+dist-upload verify: OK=65 FAILED=0
+DELETED dir /tmp/dist-00329ee-upload (65 files, SUMS 65/65 OK)
+removed '/tmp/fe-new-css.bin'
+removed '/tmp/fe-new-js.bin'
+removed '/tmp/fe-old-js.bin'
+removed '/tmp/probe-utc-http.sh'
+removed '/tmp/probe-utc-runtime.sh'
+removed '/tmp/probe-utc-traffic.sh'
+removed '/tmp/recon-utc-precheck.sh'
+removed '/tmp/run-before-probes.sh'
+removed '/tmp/utc-http-before.txt'
+removed '/tmp/utc-recon-20261226.txt'
+removed '/tmp/utc-runtime-before.txt'
+removed '/tmp/utc-traffic-pre-swap.txt'
+removed '/tmp/analyze-error-delta.sh'
+removed '/tmp/compare-utc-http.sh'
+removed '/tmp/apply-swap-be.sh'
+removed '/tmp/apply-swap-fe.sh'
+removed '/tmp/run-after-probes-be.sh'
+removed '/tmp/run-before2-probes.sh'
+removed '/tmp/run-convergence-be.sh'
+removed '/tmp/run-swap-be.sh'
+removed '/tmp/run-swap-fe.sh'
+removed '/tmp/verify-upload-be.sh'
+removed '/tmp/verify-upload-fe.sh'
+removed '/tmp/fe-staging-check.txt'
+removed '/tmp/fe-upload-check.txt'
+removed '/tmp/utc-errdelta-after-swap.txt'
+removed '/tmp/utc-errdelta-steady10.txt'
+removed '/tmp/utc-http-after.txt'
+removed '/tmp/utc-http-before2.txt'
+removed '/tmp/utc-runtime-after.txt'
+removed '/tmp/utc-runtime-before2.txt'
+removed '/tmp/utc-swap-be-20261226.txt'
+removed '/tmp/utc-swap-fe-20261226.txt'
+removed '/tmp/utc-traffic-after-swap-long.txt'
+removed '/tmp/utc-traffic-after-swap.txt'
+removed '/tmp/utc-traffic-pre-swap-ctrl.txt'
+removed '/tmp/xxl-registry-lines.txt'
+removed '/tmp/dist-00329ee-SHA256SUMS.txt'
+removed '/tmp/observe-natural-triggers.sh'
+removed '/tmp/utc-natural-obs-obs-20261228.txt'
+removed '/tmp/observe-guard2-natural-flow.sh'
+removed '/tmp/utc-guard2-obs-guard2-20261228.txt'
+removed '/tmp/tmp-inventory-20261228.sh'
+removed '/tmp/utc-tmpinv-20261228.txt'
+== post-clean: /tmp runyd regular files remaining ==
+/tmp/tmp-clean-20261228.sh
+/tmp/utc-tmpclean-20261228.txt
+== post-clean: live jar (expect e81c25d1…) ==
+e81c25d15619e8672f0fd824cfc37fc09a368b47de2061e2ed87031d57d15343  /data/apps/ryd-utc-admin/ryd-utc-admin.jar
+== post-clean: live dist index (expect e0675d75…) + file count (expect 186) ==
+e0675d75d7b411dfc7d22ada5340c78da8dbf1f2d4b30333fd9e453fe0ef55c2  /data/html/ryd-utc-admin/dist/index.html
+186
+== post-clean: rollback backups still in place ==
+-rw-r--r-- 1 runyd runyd 108579003 Dec 14 00:39 /data/apps/ryd-utc-admin/ryd-utc-admin.jar.bak-20261226-pre-f6c9389
+drwxr-xr-x 4 nlxq nlxq 70 Nov 24 12:22 /data/html/ryd-utc-admin/dist.old-G2-20261226
+drwxr-xr-x 4 nlxq nlxq 70 Nov 24 12:22 /data/html/ryd-utc-admin/dist.pre-G2-20261226
+== post-clean: service ==
+MainPID=697940
+NRestarts=0
+ExecMainStartTimestamp=Sat 2026-12-26 17:05:21 CST
+ActiveState=active
+== done; output=/tmp/utc-tmpclean-20261228.txt ==

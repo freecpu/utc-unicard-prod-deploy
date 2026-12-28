@@ -1,0 +1,148 @@
+== tmp inventory 20261228 (read-only) ==
+2026-12-28 13:20:33 CST
+== A. /tmp top-level listing ==
+total 3344
+drwxrwxrwt. 13 root  root     4096 2026-12-28 13:20 .
+dr-xr-xr-x. 19 root  root      247 2026-11-03 12:35 ..
+drwxr-xr-x   3 root  root       21 2026-12-16 11:53 15e5b375-d5db-4489-ac86-bd2805ef6fb2
+lrwxrwxrwx   1 root  root       57 2026-12-14 17:14 aliyun_assist_service.sock -> /usr/local/share/aliyun-assist/aliyun_assist_service.sock
+-rw-r--r--   1 runyd runyd    7412 2026-12-26 16:55 analyze-error-delta.sh
+-rw-r--r--   1 runyd runyd    3891 2026-12-26 16:55 apply-swap-be.sh
+-rw-r--r--   1 runyd runyd    5424 2026-12-26 16:55 apply-swap-fe.sh
+-rw-r--r--   1 runyd runyd    4846 2026-12-26 16:55 compare-utc-http.sh
+-rw-r--r--   1 runyd runyd    6055 2026-12-26 16:56 dist-00329ee-SHA256SUMS.txt
+drwx---rwx   4 runyd runyd      70 2026-12-26 16:56 dist-00329ee-upload
+-rw-r--r--   1 runyd runyd  411184 2026-12-26 17:09 fe-new-css.bin
+-rw-r--r--   1 runyd runyd 1386403 2026-12-26 17:09 fe-new-js.bin
+-rw-r--r--   1 runyd runyd 1386384 2026-12-26 17:09 fe-old-js.bin
+-rw-r--r--   1 runyd runyd    2025 2026-12-26 17:09 fe-staging-check.txt
+-rw-r--r--   1 runyd runyd    2025 2026-12-26 16:56 fe-upload-check.txt
+drwxr-xr-x   2 root  root       33 2026-12-26 17:05 hsperfdata_root
+drwxr-xr-x   2 runyd runyd       6 2026-12-25 15:30 hsperfdata_runyd
+-rw-r--r--   1 runyd runyd    4420 2026-12-28 13:17 observe-guard2-natural-flow.sh
+-rw-r--r--   1 runyd runyd    5308 2026-12-28 12:37 observe-natural-triggers.sh
+-rw-r--r--   1 runyd runyd    8457 2026-12-26 16:40 probe-utc-http.sh
+-rw-r--r--   1 runyd runyd    9745 2026-12-26 16:40 probe-utc-runtime.sh
+-rw-r--r--   1 runyd runyd    6458 2026-12-26 16:40 probe-utc-traffic.sh
+-rw-r--r--   1 runyd runyd    2511 2026-12-26 16:40 recon-utc-precheck.sh
+-rw-r--r--   1 runyd runyd    1360 2026-12-26 16:55 run-after-probes-be.sh
+-rw-r--r--   1 runyd runyd     691 2026-12-26 16:55 run-before2-probes.sh
+-rw-r--r--   1 runyd runyd     330 2026-12-26 16:40 run-before-probes.sh
+-rw-r--r--   1 runyd runyd    1504 2026-12-26 17:10 run-convergence-be.sh
+-rw-r--r--   1 runyd runyd     543 2026-12-26 16:57 run-swap-be.sh
+-rw-r--r--   1 runyd runyd     220 2026-12-26 16:55 run-swap-fe.sh
+drwx------   3 root  root       17 2026-11-03 12:42 systemd-private-e7fb0afd1ec6479584c8ccdf643e94af-chronyd.service-kaFmew
+drwx------   3 root  root       17 2023-02-09 10:40 systemd-private-e7fb0afd1ec6479584c8ccdf643e94af-dbus-broker.service-Z9goVE
+drwx------   3 root  root       17 2023-02-18 23:07 systemd-private-e7fb0afd1ec6479584c8ccdf643e94af-openresty.service-f1fxcT
+drwx------   3 root  root       17 2023-02-09 10:40 systemd-private-e7fb0afd1ec6479584c8ccdf643e94af-systemd-logind.service-yo9dfu
+-rw-r--r--   1 runyd runyd    2383 2026-12-28 13:20 tmp-inventory-20261228.sh
+drwx------   2 root  root        6 2026-12-25 11:04 undertow.8001.142169693283967565
+drwx------   2 root  root        6 2026-12-26 17:05 undertow.8001.8198514133156076432
+drwx------   2 root  root        6 2026-12-26 17:05 undertow-docbase.8001.657476873059667714
+-rw-r--r--   1 runyd runyd    1453 2026-12-26 17:05 utc-errdelta-after-swap.txt
+-rw-r--r--   1 runyd runyd     582 2026-12-26 17:14 utc-errdelta-steady10.txt
+-rw-r--r--   1 runyd runyd   12506 2026-12-28 13:17 utc-guard2-obs-guard2-20261228.txt
+-rw-r--r--   1 runyd runyd    2577 2026-12-26 17:05 utc-http-after.txt
+-rw-r--r--   1 runyd runyd    2579 2026-12-26 16:56 utc-http-before2.txt
+-rw-r--r--   1 runyd runyd    2439 2026-12-26 16:40 utc-http-before.txt
+-rw-r--r--   1 runyd runyd    5685 2026-12-28 12:37 utc-natural-obs-obs-20261228.txt
+-rw-r--r--   1 runyd runyd    4157 2026-12-26 16:40 utc-recon-20261226.txt
+-rw-r--r--   1 runyd runyd    2292 2026-12-26 17:05 utc-runtime-after.txt
+-rw-r--r--   1 runyd runyd    2131 2026-12-26 16:56 utc-runtime-before2.txt
+-rw-r--r--   1 runyd runyd    1902 2026-12-26 16:40 utc-runtime-before.txt
+-rw-r--r--   1 runyd runyd    2562 2026-12-26 17:05 utc-swap-be-20261226.txt
+-rw-r--r--   1 runyd runyd    1241 2026-12-26 17:09 utc-swap-fe-20261226.txt
+-rw-r--r--   1 runyd runyd      97 2026-12-28 13:20 utc-tmpinv-20261228.txt
+-rw-r--r--   1 runyd runyd    1977 2026-12-26 17:14 utc-traffic-after-swap-long.txt
+-rw-r--r--   1 runyd runyd    1704 2026-12-26 17:05 utc-traffic-after-swap.txt
+-rw-r--r--   1 runyd runyd    1396 2026-12-26 17:14 utc-traffic-pre-swap-ctrl.txt
+-rw-r--r--   1 runyd runyd    1830 2026-12-26 16:40 utc-traffic-pre-swap.txt
+-rw-r--r--   1 runyd runyd     614 2026-12-26 16:55 verify-upload-be.sh
+-rw-r--r--   1 runyd runyd     836 2026-12-26 16:55 verify-upload-fe.sh
+-rw-r--r--   1 runyd runyd       0 2026-12-26 17:14 xxl-registry-lines.txt
+== B. /tmp regular files sha256 (sh/txt/log/json only, maxdepth 1) ==
+93a0ece1e4ae213418504dd55562ec7841bec892d6b0d9cd3b9d6095ef893ab2  /tmp/analyze-error-delta.sh
+446d1673da6c991180c01a7c9464f5d694a634b62b4500059152b33ef931b020  /tmp/apply-swap-be.sh
+272eab77c507bd07fee48ead1b678a4d7dbc36d685ec5b3ae2d2879f185f0c5a  /tmp/apply-swap-fe.sh
+33bc27b6d543600dca448918f460c4df80abade3b0764fa520fa3e037c999db4  /tmp/compare-utc-http.sh
+c1f3e4d392ca00b0c83dbe9ab0807d9970a04b00e0f771e21a9d918685305a23  /tmp/dist-00329ee-SHA256SUMS.txt
+eec662d8f0c2e3fbb90a3b88df54ef0625a91e304fbb333d1bcf19be2235f9bd  /tmp/fe-staging-check.txt
+eec662d8f0c2e3fbb90a3b88df54ef0625a91e304fbb333d1bcf19be2235f9bd  /tmp/fe-upload-check.txt
+cc7ef31f67053e8b55dce758f24f33d72c400180308d11713be6e81aa55b2b45  /tmp/observe-guard2-natural-flow.sh
+3052360e68125cb28108608e7db7bcc90392e4954cc507439e39724286f306b0  /tmp/observe-natural-triggers.sh
+efbaa579ee6abb96844a9fc520a0536429345dc8cff8aa5640c7efb8ee5eedbe  /tmp/probe-utc-http.sh
+6a1c101d37c01fab1568abf7db2c24022f88c3366b9601fde6eb9a50f7ae3968  /tmp/probe-utc-runtime.sh
+e60b9b2f5de6d7680b404c9c2064ec52ca41f500ade2c715394c7aed066b1353  /tmp/probe-utc-traffic.sh
+f485bf8867bfd0e339b003ccdf6ddcfca809dbd196869abd13b27ac7570c9c50  /tmp/recon-utc-precheck.sh
+36ba617aa0ec5b102b584f1fce4d23bda10602a9ec3bc6e5e395cf2298847f6a  /tmp/run-after-probes-be.sh
+1a041b6e5e3e2b9108f13824f98a45132bf6e84965f60081cab78b90f23f9f34  /tmp/run-before2-probes.sh
+7b1122327a2aa04110d64c16608487c6a47c01fe85c597104f961ed6299ba843  /tmp/run-before-probes.sh
+83ce3f5c192033cd53502387c8a8684b80933d01f08bc746c656dec7917443e2  /tmp/run-convergence-be.sh
+f6d56276cf4b8f59acc91945c8e7a02acbe26c12bb1695d31b224bcbabb52b2b  /tmp/run-swap-be.sh
+f9568ba95bbd4e1e314de8252bc013bf110d44d640cb711301a473a8917eab8b  /tmp/run-swap-fe.sh
+bbc9db1658a04e7d564e65f55a7dd5eaee91fe857ca15625d54d0d11cebc0fbf  /tmp/tmp-inventory-20261228.sh
+676e1cc967dbe381089732182f8b77c009c3fc0b6d80b572b77c5daee988fca5  /tmp/utc-errdelta-after-swap.txt
+57418ae75e5d3aeaf46cc6aaf62ad7f4a2ab7c38e293709b79cedf74cb7ca46c  /tmp/utc-errdelta-steady10.txt
+1dba97a99334bcf4025c889bc9a6597fb7e09a9ded770958768ce27a418644c0  /tmp/utc-guard2-obs-guard2-20261228.txt
+ae7ba952acb27b516bcf7c3454476002d824b7946ca35d79d03d348345a78c12  /tmp/utc-http-after.txt
+82a60c5144802d3953080a6a9020fdf26ef6b6c1b10676872e689755537e5b31  /tmp/utc-http-before2.txt
+5f5c58815cfcea29352818df14cd4de5d081392dc5f78f7e5366c5574bfd717e  /tmp/utc-http-before.txt
+7ea747e83988cf5b66a2974d9502ecca1be83c035e399fad02a604676ad785fd  /tmp/utc-natural-obs-obs-20261228.txt
+812b9f99c9020afbaa4b4ed0defe51d2926c5a9710befedcff24d9069718c838  /tmp/utc-recon-20261226.txt
+2807e981ec4ab1a21716fb413f4881d9ea04dfcc8fe193d7f772aedc61d0b697  /tmp/utc-runtime-after.txt
+dbe0821364a4c5e972e60e9b660d828a28caa9e6cf6a44b336ef30d0c811fc5c  /tmp/utc-runtime-before2.txt
+fa2346afce7b902af31e0e5f24310df8342b8fae38ea1acc4babb077c1bf235f  /tmp/utc-runtime-before.txt
+8b2196d4b6656bd9c7dc70a3796a598d7f792d80b351081979a661b6d26c68f2  /tmp/utc-swap-be-20261226.txt
+57d522b85491982119fe4299b1656230601439dd6355eb56c3d9bbc3dbd89e1b  /tmp/utc-swap-fe-20261226.txt
+d72f08c08e84341cd02a99024b1ec3691624fe3423f5a037052cf7db759f91aa  /tmp/utc-tmpinv-20261228.txt
+04589727ef128ea2fb0b8733d0d208cacfb8c1dc26d626209ec1a614fa18b596  /tmp/utc-traffic-after-swap-long.txt
+003f8febdb61d571a24ebcb01bf042b683a9c7712004d8ac2023ef7e02d9b409  /tmp/utc-traffic-after-swap.txt
+93eba4fa5cc9594776f1226e627c3dfeb37f0b5bbb536e5c825ffe9665d4a905  /tmp/utc-traffic-pre-swap-ctrl.txt
+27aa5d1e514d65a5e9772b5d46c81bfb3e9cf5f26b11ed48806cc882a6514568  /tmp/utc-traffic-pre-swap.txt
+77ad792e256604e3393168002782216e0d619730525b3d5221c97c44467cdc53  /tmp/verify-upload-be.sh
+376d42c71d9a8d80351dff948d9d591e49d7c706dc7c43062d6f3696012f0e5c  /tmp/verify-upload-fe.sh
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  /tmp/xxl-registry-lines.txt
+== C. dist upload staging dirs ==
+find: ‘/tmp/systemd-private-e7fb0afd1ec6479584c8ccdf643e94af-openresty.service-f1fxcT’: Permission denied
+find: ‘/tmp/systemd-private-e7fb0afd1ec6479584c8ccdf643e94af-chronyd.service-kaFmew’: Permission denied
+/tmp/dist-00329ee-upload
+find: ‘/tmp/systemd-private-e7fb0afd1ec6479584c8ccdf643e94af-dbus-broker.service-Z9goVE’: Permission denied
+find: ‘/tmp/systemd-private-e7fb0afd1ec6479584c8ccdf643e94af-systemd-logind.service-yo9dfu’: Permission denied
+find: ‘/tmp/undertow.8001.8198514133156076432’: Permission denied
+find: ‘/tmp/undertow.8001.142169693283967565’: Permission denied
+find: ‘/tmp/undertow-docbase.8001.657476873059667714’: Permission denied
+find: ‘/tmp/systemd-private-e7fb0afd1ec6479584c8ccdf643e94af-openresty.service-f1fxcT’: Permission denied
+find: ‘/tmp/systemd-private-e7fb0afd1ec6479584c8ccdf643e94af-chronyd.service-kaFmew’: Permission denied
+/tmp/dist-00329ee-upload
+find: ‘/tmp/systemd-private-e7fb0afd1ec6479584c8ccdf643e94af-dbus-broker.service-Z9goVE’: Permission denied
+find: ‘/tmp/systemd-private-e7fb0afd1ec6479584c8ccdf643e94af-systemd-logind.service-yo9dfu’: Permission denied
+find: ‘/tmp/undertow.8001.8198514133156076432’: Permission denied
+find: ‘/tmp/undertow.8001.142169693283967565’: Permission denied
+find: ‘/tmp/undertow-docbase.8001.657476873059667714’: Permission denied
+-- /tmp/dist-00329ee-upload file count:
+65
+-- /tmp/dist-00329ee-upload SHA256SUMS head:
+/tmp/dist-00329ee-SHA256SUMS.txt
+== D. rollback backups in place (sha vs anchor) ==
+-- jar backup (expect d78ff168b7d2b40e813c608fc814326d96fb54c88a169f1e8dd93dd36f7246f7 / 108579003):
+d78ff168b7d2b40e813c608fc814326d96fb54c88a169f1e8dd93dd36f7246f7  /data/apps/ryd-utc-admin/ryd-utc-admin.jar.bak-20261226-pre-f6c9389
+108579003 2026-12-14 00:39:17.628786729 +0800 runyd:runyd 644
+-- live jar (expect e81c25d15619e8672f0fd824cfc37fc09a368b47de2061e2ed87031d57d15343 / 108581900):
+e81c25d15619e8672f0fd824cfc37fc09a368b47de2061e2ed87031d57d15343  /data/apps/ryd-utc-admin/ryd-utc-admin.jar
+-- fe backups index.html (expect ee3eec79… / 685):
+ee3eec792c503d3f8fcdf0f7fae01d560aaf085a306807fa95304e593d089185  /data/html/ryd-utc-admin/dist.pre-G2-20261226/index.html
+-- dist.pre-G2-20261226 file count:
+146
+ee3eec792c503d3f8fcdf0f7fae01d560aaf085a306807fa95304e593d089185  /data/html/ryd-utc-admin/dist.old-G2-20261226/index.html
+-- dist.old-G2-20261226 file count:
+146
+-- live dist index.html (expect e0675d75d7b411dfc7d22ada5340c78da8dbf1f2d4b30333fd9e453fe0ef55c2 / 685):
+e0675d75d7b411dfc7d22ada5340c78da8dbf1f2d4b30333fd9e453fe0ef55c2  /data/html/ryd-utc-admin/dist/index.html
+-- live dist file count (expect 186):
+186
+== E. service health (read-only) ==
+MainPID=697940
+NRestarts=0
+ExecMainStartTimestamp=Sat 2026-12-26 17:05:21 CST
+ActiveState=active
+== done; output=/tmp/utc-tmpinv-20261228.txt ==
