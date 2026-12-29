@@ -1,0 +1,28 @@
+# ax-page-probe.sh 输出（2026-12-29 22:31，UTC 机只读；-02 页面级判据・新入口引用闭包口径）
+# 注：Vite/esbuild 产物中文为大写 hex 转义（\u5361\u9000\u56DE=卡退回、\u5173\u95ED\u5361=关闭卡）；
+#     close_page_close_api=0 非假阴性——API 定义在共享 chunk flowPackage.f7fa7631.js（见 ax-final-verify 输出）。
+== 1. close page reachable from new entry ==
+new_entry_refs_f5dd80d7=1
+== 2. all new-dist files containing escaped 卡退回 ==
+/data/html/ryd-utc-admin/dist/assets/index.4278777c.js
+/data/html/ryd-utc-admin/dist/assets/index.f83da389.js
+/data/html/ryd-utc-admin/dist/assets/index.fcda8d7a.js
+/data/html/ryd-utc-admin/dist/assets/index.baca3df2.js
+== 3. none of them referenced by new entry ==
+ref_by_new_entry index.4278777c.js = 0
+ref_by_new_entry index.f83da389.js = 0
+ref_by_new_entry index.fcda8d7a.js = 0
+ref_by_new_entry index.baca3df2.js = 0
+== 4. close page content markers (index.f5dd80d7.js) ==
+close_page_guanbika=1
+close_page_elttransfer=0
+close_page_close_api=0
+close_page_guard_text=1
+close_page_katuihui=0
+== 5. old live page had 卡退回 (control) ==
+old_entry_refs_4278777c=1
+old_page_katuihui=1
+== 6. served 200 ==
+new_close_page http=200
+old_page http=200
+== DONE ==

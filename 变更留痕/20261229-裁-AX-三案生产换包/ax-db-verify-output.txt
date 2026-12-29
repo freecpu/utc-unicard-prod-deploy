@@ -1,0 +1,34 @@
+# ax-db-verify.sh 输出（2026-12-29 22:35 前后，threeants 机 ryd_utc 只读 SELECT；凭据机内取不回显零落盘）
+# 通道照 scripts/read-prod-agentflow.sh 先例；仅 SELECT；utf8mb4；临时目录随退出清理
+database=ryd_utc username_len=4 password_len=11
+connect=OK
+== A. -02 sys_menu id=285 (id parent_id name url perms type icon order_num) ==
+285     71      关闭卡  /mall/terminal/close    NULL    LEAF    NULL    2
+== B. parent 71 in place ==
+71      0       设备管理        BRANCH
+== C. url uniqueness + MAX(id) + role_menu count ==
+1
+285
+0
+== D. B1-1 three patch rows (id agent_id terminal_id) ==
+891405956716429309      192119028208    499378458915528705
+891405956716429310      192119028208    499378679640776706
+891405956716429311      192119028208    499378764806119426
+== E. holding rows per card (expect 2 each) ==
+499378458915528705      2
+499378679640776706      2
+499378764806119426      2
+== F. fat rows exist for the three cards ==
+499378458915528705      1
+499378679640776706      2
+499378764806119426      1
+== DONE ==
+
+# 补证（ax-db3.sh）：allocated 列为 bit(1)，直出为二进制字节不可显（D 段末列「空」系假信号）；
+# allocated+0 与 HEX 双路复核：
+id=891405956716429309 allocated_num=1 allocated_hex=1
+id=891405956716429310 allocated_num=1 allocated_hex=1
+id=891405956716429311 allocated_num=1 allocated_hex=1
+allocated       bit(1)
+# 注：卡2（499378679640776706）fat=2 行＝同卡多流量账户持有，属既有数据形态；
+#     B1-1 findByTopAgent select distinct 去重口径恰好覆盖此形态（测试机 V3 totalElements=去重行数已验）。

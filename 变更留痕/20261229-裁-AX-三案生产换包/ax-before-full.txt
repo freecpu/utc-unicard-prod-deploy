@@ -1,0 +1,141 @@
+﻿== TIME ==
+2026-12-29T22:06:16+08:00
+== RUNTIME BEFORE ==
+probe_label=before
+probe_ts=2026-12-29T22:06:16+08:00
+host=iZbp14dercyoxmdg9y61idZ
+unit_is_active=active
+unit_main_pid=697940
+unit_exec_start=Sat 2026-12-26 17:05:21 CST
+unit_type=forking
+unit_pid_file=/data/logs/ryd-utc-admin/ryd-utc-admin.pid
+port_listen_count=1
+port_listen_pid=697940
+probe_pid_match=YES
+proc_cmdline_len=137
+proc_cmdline_profile=spring.profiles.active=prod
+proc_cmdline_jar=ryd-utc-admin.jar
+proc_etimes_sec=277255
+proc_owner=root
+jar_path=/data/apps/ryd-utc-admin/ryd-utc-admin.jar
+jar_bytes=108581900
+jar_mtime=2026-12-26 16:56:13.250556681 +0800
+jar_sha256=e81c25d15619e8672f0fd824cfc37fc09a368b47de2061e2ed87031d57d15343
+jar_md5=a0cf82fd8ffc83ba2ee9587d7ab310b0
+class_count_outer_classes=51
+inner_lib_bytes=BOOT-INF/lib/utc-common-1.0.0-SNAPSHOT.jar=128340;BOOT-INF/lib/utc-system-1.0.0-SNAPSHOT.jar=17491;BOOT-INF/lib/utc-stock-1.0.0-SNAPSHOT.jar=41530;BOOT-INF/lib/utc-mall-1.0.0-SNAPSHOT.jar=102322;BOOT-INF/lib/utc-unicome-1.0.0-SNAPSHOT.jar=35938;BOOT-INF/lib/utc-job-1.0.0-SNAPSHOT.jar=17255;
+cline_class_FlowAccountCancelListener=1
+cline_class_FlowAccountRemoveTerminalListener=1
+cline_class_CycleUpdatedHandler=1
+cline_class_FlowAccountEvent=1
+cline_class_CacheInitRunner=1
+cline_class_TerminalStatusListener=1
+inner_lib_files_seen=6
+log_root=/data/logs/ryd-utc-admin
+info_log=/data/logs/ryd-utc-admin/ryd-utc-admin/ryd-utc-admin_info.2026-12-29_0.log
+error_log=/data/logs/ryd-utc-admin/ryd-utc-admin/ryd-utc-admin_error.2026-12-29_0.log
+started_marker_count=0
+started_last_line=
+active_profiles_line=
+info_log_lines=174180
+info_log_last_ts=	... 57 common frames om
+error_total_lines=2993
+error_exception_count=315
+error_distinct_types=com.ryd.components.iot.IoTGatewayException,com.ryd.core.exception.RydException,com.ryd.web.advice.RydException,org.springframework.web.util.NestedServletException,RydException,
+error_last_line=	... 57 common frames omitted
+disk_avail=183G
+job_tail_hits=0
+job_tail_last=
+== HTTP BEFORE ==
+# utc-http-probe
+# label=before
+# base=http://127.0.0.1:8001/manage
+# jq=1
+# cols: id  http  bytes  sha256  sha_norm  code  message  datalen  shape
+H01	200	52	7c4509c439b1d29a5dcf6da6c4e0810748de32a2756c2701043289a2faee3c7c	7c4509c439b1d29a5dcf6da6c4e0810748de32a2756c2701043289a2faee3c7c	0	OK	arr:0	code|data|message|success
+H02	200	72	0aba132dedbeb5ed4d18b649764be73205f70eabc81fa1c46ce34b3a2d98c1c2	0aba132dedbeb5ed4d18b649764be73205f70eabc81fa1c46ce34b3a2d98c1c2	-1	请求参数非法	null	code|data|message|success
+H03	200	84	741e0fd5b665e89ffc6c1afa9a57b84dcb4e16aa3d77db7978bd5bc8ed7ba83c	741e0fd5b665e89ffc6c1afa9a57b84dcb4e16aa3d77db7978bd5bc8ed7ba83c	-1	请求体或字段类型非法	null	code|data|message|success
+H04	200	52	7c4509c439b1d29a5dcf6da6c4e0810748de32a2756c2701043289a2faee3c7c	7c4509c439b1d29a5dcf6da6c4e0810748de32a2756c2701043289a2faee3c7c	0	OK	arr:0	code|data|message|success
+H05	200	72	0aba132dedbeb5ed4d18b649764be73205f70eabc81fa1c46ce34b3a2d98c1c2	0aba132dedbeb5ed4d18b649764be73205f70eabc81fa1c46ce34b3a2d98c1c2	-1	请求参数非法	null	code|data|message|success
+H06	200	84	5493c3c00d42f9100a94fc5f2b5142e9c0b4e57bc5ac6e4af1fdda6b5bebed02	5493c3c00d42f9100a94fc5f2b5142e9c0b4e57bc5ac6e4af1fdda6b5bebed02	0	OK	obj:2	code|data|data.content|data.totalElements|message|success
+H07	200	72	0aba132dedbeb5ed4d18b649764be73205f70eabc81fa1c46ce34b3a2d98c1c2	0aba132dedbeb5ed4d18b649764be73205f70eabc81fa1c46ce34b3a2d98c1c2	-1	请求参数非法	null	code|data|message|success
+H08	200	72	3273d2759348e5c633ccfdd920c8a098332090ba151fee55f8cf9a6d2c0640f0	3273d2759348e5c633ccfdd920c8a098332090ba151fee55f8cf9a6d2c0640f0	-1	准入校验失败	null	code|data|message|success
+H09	200	52	7c4509c439b1d29a5dcf6da6c4e0810748de32a2756c2701043289a2faee3c7c	7c4509c439b1d29a5dcf6da6c4e0810748de32a2756c2701043289a2faee3c7c	0	OK	arr:0	code|data|message|success
+H10	404	133	f9a7fef03981117732c2c18dfe1cb460aad692ff980a086ab2c8381b691ef985	38bed4e550a935a416c32b246938b0f8dadbc5a76154962aa87828b8b3c51575	-		-	error|message|path|status|timestamp
+H11	401	77	8c117322209a142a19a208108879410f8c4702a369f8614c2fdf4f3576859ac5	8c117322209a142a19a208108879410f8c4702a369f8614c2fdf4f3576859ac5	1401	Can't Find Jwt Token!	null	code|data|message|success
+H12	500	133	fd1196d25f7512f7b040ee2c5ef92df0d0a204ba7b287031eff1359e0b48aa44	36900dc836d0e6cf1d270670d987f629ecc4473f56758cefffca0a0c3262e5f5	-		-	error|message|path|status|timestamp
+== TRAFFIC BEFORE (21:05-22:05) ==
+probe_label=before
+probe_ts=2026-12-29T22:06:18+08:00
+window=21:05:00 ~ 22:05:00
+info_log=/data/logs/ryd-utc-admin/ryd-utc-admin/ryd-utc-admin_info.2026-12-29_0.log
+info_log_bytes=36429256
+slice_lines=7612
+slice_first_ts=2026-12-29 21:05:00
+slice_last_ts=2026-12-29 22:04:59
+openapi_lines=62
+openapi_by_endpoint=      2 openapi N1;     60 openapi N4;
+openapi_result_counts=     60 结果数=68;
+openapi_minutes_active=60
+openapi_first_last=21:05:00-22:04:00
+openapi_auth_fail=0
+xxl_lines=4
+xxl_minutes=      2 2026-12-29 22:00;      2 2026-12-29 22:01;
+biz_recharge=0
+biz_allocate=0
+biz_Cancel=0
+biz_CycleUpdated=0
+biz_FlowPackage=99
+biz_FlowUpdated=3
+biz_Terminal=11
+biz_UserRecharge=0
+error_level_in_info=22
+
+---- 按分钟 info 行数 ----   1365 2026-12-29 22:04
+   1351 2026-12-29 22:01
+   1322 2026-12-29 22:02
+   1305 2026-12-29 22:03
+   1253 2026-12-29 22:00
+    958 2026-12-29 21:05
+      3 2026-12-29 21:45
+      3 2026-12-29 21:39
+      1 2026-12-29 21:59
+      1 2026-12-29 21:58
+      1 2026-12-29 21:57
+      1 2026-12-29 21:56
+
+---- 按 logger 类名计数（前 15）----   6779 com.ryd.utc.unicome.mq.CardFlowQueryConsumer
+    746 com.ryd.components.iot.distribute.ConsumerImpl
+     62 com.ryd.utc.openapi.service.OpenapiReadService
+     11 com.ryd.components.iot.support.unicome.CellSafetyClient
+     10 com.ryd.utc.unicome.cache.UnicomeAccountCacheImpl
+      2 com.ryd.utc.job.handler.FlowUpdatedHandler
+      1 com.xxl.job.core.thread.JobThread
+      1 com.xxl.job.core.executor.XxlJobExecutor
+
+---- 按日志级别计数 ----   7491 [INFO ]
+     99 [WARN ]
+     22 [ERROR]
+== IMMUTABLE PRE ==
+fdd79fc082f99f087f1c46c2156f73c891a472fbba33b66dd9ffd08f092cf4bc  application-prod.yml
+49d0eb8fa46423ff2592b35f891c9fdaa69ce3853f5efe0d38e6d7a572c4195b  .env
+76bd9f6f635bc4f9e462c9b4b227c9550c34b95a7bd944055311201226333536  custom.env
+2ffe750f0211db65bf2001edd67caf0d6bf051d5bb10a08fac4b4716a82178b9  service.sh
+33f0c5d7d5de0c425efe535280e47e2e10d11d6d148267c9b73da4ec95a63d56  /etc/systemd/system/ryd-utc-admin.service
+== VHOST PRE ==
+db1a0c12470d79d3845fb4a584cbad50dccf9c082cc4e10a48f28e90522c3133  /usr/local/openresty/nginx/conf/servers/ryd-utc.conf
+== NGINX PRE ==
+    PID                  STARTED CMD
+  93674 Sat Feb 18 23:07:00 2023 nginx: master process /usr/local/openresty/nginx/sbin/nginx
+    PID                  STARTED CMD
+ 164900 Mon Oct 26 15:44:47 2026 nginx: worker process
+== DIST PRE ==
+e0675d75d7b411dfc7d22ada5340c78da8dbf1f2d4b30333fd9e453fe0ef55c2  /data/html/ryd-utc-admin/dist/index.html
+016b65c9134bfe074e1a6e80de86711b7c19ce22d1ca3fd8299f84bbd45a3a16  /data/html/ryd-utc-admin/dist/assets/index.7796dc23.js
+293e09e129cfcdad9dcb6f1dd13e88871a0e0ff548b92abfba17efcfdd9734b2  /data/html/ryd-utc-admin/dist/assets/index.293e09e1.css
+186
+drwxr-xr-x 4 nlxq nlxq 70 Dec 26 16:56 /data/html/ryd-utc-admin/dist
+== UPLOAD SHA ==
+ca956d83e42076037875b4ce24c291579880504819dd5c55952334db701fc610  /tmp/ryd-utc-admin.jar.upload
+108583160
+== DONE ==

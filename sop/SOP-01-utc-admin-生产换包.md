@@ -21,10 +21,10 @@
 | systemd | **252**（CentOS Stream 9，2026-12-14 实测更正；旧口径 219/CentOS7 过期）。`systemctl show -p KEY --value` **可用** |
 | `Type` | `forking`，`PIDFile=/data/logs/ryd-utc-admin/ryd-utc-admin.pid` |
 | `Restart` / `StartLimitBurst` | `on-failure` / `3` |
-| 现役 jar sha256 | `e81c25d15619e8672f0fd824cfc37fc09a368b47de2061e2ed87031d57d15343` / 108,581,900 B（2026-12-26 REQ-20261226-01 换包后，commit `f6c9389`，三案同包；上代 `d78ff168…` / 108,579,003 B 现为回滚目标，其上代 `d9e026a1…` 退为回滚的回滚） |
-| 现役 MainPID / 启动时刻 | `697940` / `2026-12-26 17:05:21`（`Started UtcAdminApp` 14.079 s；上代 `2285763` / 12-14 ④轮换重启后） |
+| 现役 jar sha256 | `ca956d83e42076037875b4ce24c291579880504819dd5c55952334db701fc610` / 108,583,160 B（2026-12-29 裁-AX 三案换包后，commit `cb8bbb7`；上代 `e81c25d1…` / 108,581,900 B 现为回滚目标，其上代 `d78ff168…` 退为回滚的回滚） |
+| 现役 MainPID / 启动时刻 | `1363368` / `2026-12-29 22:07:24`（`Started UtcAdminApp` 14.238 s；上代 `697940` / 12-26 三案换包后） |
 | 现役 java 命令行 | `/usr/local/java/bin/java -server -Xmx4G -Xms4G -XX:+UseG1GC -XX:MaxGCPauseMillis=90 -Dspring.profiles.active=prod -jar ryd-utc-admin.jar` |
-| 启动耗时 | 约 **14.1 s**（`Started UtcAdminApp in 14.079 seconds`；历史 14.227 s／14.583 s／14.652 s／13.915 s，同量级） |
+| 启动耗时 | 约 **14.2 s**（`Started UtcAdminApp in 14.238 seconds`；历史 14.079 s／14.227 s／14.583 s／14.652 s／13.915 s，同量级） |
 
 ### ★ 这个 jar 里同时装着什么（换包的真实影响面；2026-11-23 补）
 

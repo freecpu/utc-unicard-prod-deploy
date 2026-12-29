@@ -1,0 +1,16 @@
+# ax-final-verify.sh 输出（2026-12-29 22:33 前后，UTC 机只读；-02 API 引用链终取＋服务健康终确认）
+== flowPackage chunk reference chain ==
+entry_refs_new_flowpkg=1
+entry_refs_old_flowpkg_b2f76586=0
+entry_refs_old_flowpkg_f388f83a=0
+entry_refs_old_flowpkg_8cf7d36f=0
+entry_refs_old_flowpkg_3a474458=0
+new_flowpkg_close_api=1
+new_flowpkg_cancel_api=0
+== service health final ==
+active
+MainPID=1363368
+NRestarts=0
+ExecMainStartTimestamp=Tue 2026-12-29 22:07:24 CST
+LISTEN 0      1000               *:8001             *:*
+== DONE ==
