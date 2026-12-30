@@ -1,0 +1,35 @@
+probe_ts=2026-12-30T11:23:57+08:00
+---- backup_dirs_before_begin ----
+dist.20261026.bak files=64 bytes=2125983
+dist.bak files=64 bytes=2125923
+dist.old-G2 files=65 bytes=2131293
+dist.old-G2-20261124 files=106 bytes=3696293
+dist.old-G2-20261226 files=146 bytes=5265358
+dist.old-G2-20261229 files=186 bytes=6831016
+dist.pre-G2-20261118 files=65 bytes=2131293
+dist.pre-G2-20261124 files=106 bytes=3696293
+dist.pre-G2-20261226 files=146 bytes=5265358
+dist.pre-G2-20261229 files=186 bytes=6831016
+---- backup_dirs_before_end ----
+live_index_sha_before=831931c3a6d4f0f00f52836e3dbf9381a8f00f9d324246928b926315b776cf0e
+live_file_cnt_before=229
+nginx_master_before=93674
+dist.pre-G2-20261229_index_sha=e0675d75d7b411dfc7d22ada5340c78da8dbf1f2d4b30333fd9e453fe0ef55c2
+dist.pre-G2-20261229=deleted_guard_passed
+dist.old-G2-20261229_index_sha=e0675d75d7b411dfc7d22ada5340c78da8dbf1f2d4b30333fd9e453fe0ef55c2
+dist.old-G2-20261229=deleted_guard_passed
+live_index_sha_after=831931c3a6d4f0f00f52836e3dbf9381a8f00f9d324246928b926315b776cf0e
+live_file_cnt_after=229
+nginx_master_after=93674
+http_index_code=200
+target_residual=00
+---- backup_dirs_after_begin ----
+dist.20261026.bak files=64
+dist.bak files=64
+dist.old-G2 files=65
+dist.old-G2-20261124 files=106
+dist.old-G2-20261226 files=146
+dist.pre-G2-20261118 files=65
+dist.pre-G2-20261124 files=106
+dist.pre-G2-20261226 files=146
+---- backup_dirs_after_end ----
