@@ -1,0 +1,32 @@
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+=== b14p-swap 2026-12-30T15:04:51+08:00 ===
+upload: tar_sha MATCH; backslash=0; PROFILE=prod; COMMIT MATCH; 67/67 OK
+precheck: index/js/css/vhost MATCH; nginx_master=93674; live_files=229 (expect 229)
+backup: dist.pre-G2-20261230 已存在校验通过（index MATCH files=229），复用
+staging: dist.new-b14 已存在（首跑残留），删除重建
+staging: 67/67 OK; index_sha MATCH
+merged: same_name=26 files=270 expect=270
+drwxr-xr-x 4 nlxq nlxq 70 Dec 30 14:57 dist
+drwxr-xr-x 4 nlxq nlxq 70 Dec 29 21:22 dist.old-G2-20261230
+drwxr-xr-x 4 nlxq nlxq 70 Dec 29 21:22 dist.pre-G2-20261230
+---- judge 1: served index sha ----
+served_index_sha=8c781bb8876e405590cafefb78daad056e5c86e45ddefdc93c6a718c2a884452
+---- judge 2: new js/css 200 + sha ----
+new_js http=200 sha=45fb3dd039bf77c9fdb362d98277760baca53b04c31c890a7011139344cd1288
+new_css http=200 sha=94df37582ce528b154baab60c97d8fb0c496955ed84abc081dd570e1c3804da2
+---- judge 3: old js 200 + sha（缓存期不 404）----
+old_js http=200 sha=9856fca2ce8cc1974b85273d36ddc60f43ecb86fd03c30a95fc9dea068be98fb
+---- judge 4: vhost sha 不变 ----
+vhost_sha=db1a0c12470d79d3845fb4a584cbad50dccf9c082cc4e10a48f28e90522c3133
+---- judge 5: nginx 零动作 ----
+nginx_master_pid=93674
+Sat Feb 18 23:07:00 2023
+---- live file count ----
+270
+---- ownership ----
+drwxr-xr-x 4 nlxq nlxq 70 Dec 30 14:57 dist
+nlxq:nlxq 644
+=== b14p-swap done 2026-12-30T15:04:51+08:00 ===
+===DONE===
